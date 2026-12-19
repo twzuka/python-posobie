@@ -28,6 +28,253 @@
     }
   ];
 
+  // Подсказки и полный пример используют одни и те же фрагменты.
+  const parts = {
+    start: `from turtle import *
+from random import randint
+
+
+# Переходим к новой фигуре, не оставляя следа
+def move(x, y):
+    penup()
+    goto(x, y)
+    pendown()
+
+
+def rectangle(width, height):
+    begin_fill()
+    for i in range(2):
+        forward(width)
+        left(90)
+        forward(height)
+        left(90)
+    end_fill()`,
+
+    shapes: `def triangle(side, paint):
+    color(paint)
+    begin_fill()
+    for i in range(3):
+        forward(side)
+        left(120)
+    end_fill()
+
+
+def ball(radius, paint):
+    color(paint)
+    begin_fill()
+    circle(radius)
+    end_fill()`,
+
+    background: `# Заснеженная земля
+def draw_landscape():
+    move(-200, -200)
+    color("lightcyan")
+    rectangle(400, 100)
+
+
+def draw_sky():
+    move(-200, -100)
+    color("midnightblue")
+    rectangle(400, 300)`,
+
+    snow: `    # Каждой снежинке выбираем случайные координаты
+    for i in range(40):
+        x = randint(-195, 195)
+        y = randint(-95, 190)
+        move(x, y)
+        ball(2, "white")
+
+    # Два круга образуют месяц
+    move(135, 107)
+    ball(28, "lemonchiffon")
+    move(125, 119)
+    ball(26, "midnightblue")`,
+
+    house: `def draw_window():
+    color("gold")
+    rectangle(20, 20)
+
+
+def draw_house():
+    move(-184, -125)
+    color("mediumpurple")
+    rectangle(102, 170)
+
+    # Снег на крыше
+    move(-189, 45)
+    color("aliceblue")
+    rectangle(112, 10)
+
+    # Три этажа, по три окна на каждом
+    y = -100
+    for i in range(3):
+        move(-173, y)
+        draw_window()
+        move(-143, y)
+        draw_window()
+        move(-113, y)
+        draw_window()
+        y = y + 50`,
+
+    lamp: `def draw_lamp():
+    color("steelblue")
+    move(-63, -135)
+    rectangle(24, 6)
+    move(-54, -130)
+    rectangle(6, 125)
+
+    move(-51, -5)
+    ball(16, "orange")
+    move(-51, -2)
+    ball(13, "lemonchiffon")
+
+    move(-71, 24)
+    triangle(40, "lightseagreen")
+    move(-73, 21)
+    color("steelblue")
+    rectangle(44, 4)`,
+
+    shop: `def draw_shop():
+    move(80, -125)
+    color("coral")
+    rectangle(108, 112)
+    move(74, -13)
+    triangle(120, "crimson")
+
+    # Дверь и витрина
+    move(90, -125)
+    color("purple")
+    rectangle(28, 80)
+    move(128, -83)
+    color("gold")
+    rectangle(50, 38)
+
+    # Чередуем жёлтые и голубые лампочки
+    x = 92
+    for i in range(4):
+        move(x, -23)
+        ball(4, "gold")
+        move(x + 12, -23)
+        ball(4, "cyan")
+        x = x + 24`,
+
+    tree: `def draw_tree():
+    move(5, -141)
+    color("brown")
+    rectangle(14, 35)
+
+    # Три треугольника разного размера
+    move(-44, -115)
+    triangle(112, "darkgreen")
+    move(-32, -60)
+    triangle(88, "green")
+    move(-20, -5)
+    triangle(64, "limegreen")
+
+    # Ёлочные игрушки
+    y = -105
+    for i in range(3):
+        move(-4, y)
+        ball(4, "red")
+        move(12, y + 7)
+        ball(4, "gold")
+        move(28, y)
+        ball(4, "white")
+        y = y + 55
+
+    # Пятиконечная звезда
+    move(-2, 54)
+    color("gold")
+    begin_fill()
+    for i in range(5):
+        forward(28)
+        right(144)
+    end_fill()
+    move(12, 45)
+    ball(6, "gold")`,
+
+    gift: `def draw_gift(x, y):
+    move(x, y)
+    color("red")
+    rectangle(24, 22)
+
+    # Лента и бант
+    color("gold")
+    move(x, y + 15)
+    rectangle(24, 4)
+    move(x + 10, y)
+    rectangle(4, 22)
+    move(x + 8, y + 22)
+    ball(4, "gold")
+    move(x + 16, y + 22)
+    ball(4, "gold")`
+  };
+
+  const objects = [
+    {
+      title: 'Как нарисовать фонарь с бирюзовым колпаком?',
+      hint: 'Сделай основание и столб из двух прямоугольников. Нарисуй оранжевый круг, а внутри него светлый круг поменьше. Чтобы оба центра совпали, подними начало второго круга на три шага.',
+      code: parts.lamp, call: stages[2].calls[0]
+    },
+    {
+      title: 'Как нарисовать магазин с гирляндой?',
+      hint: 'Стена, дверь и витрина — прямоугольники. Над ними поставь треугольную крышу. За один проход цикла загораются две лампочки. Четыре повтора дают восемь огней.',
+      code: parts.shop, call: stages[3].calls[0]
+    },
+    {
+      title: 'Как нарисовать ёлку с игрушками и звездой?',
+      hint: 'Начни со ствола. Нарисуй три зелёных треугольника от большого к маленькому. В каждом ряду размести три шарика. Для звезды пять раз повтори шаг вперёд и поворот на 144 градуса.',
+      code: parts.tree, call: stages[4].calls[0]
+    },
+    {
+      title: 'Как спрятать подарок под ёлкой?',
+      hint: 'Координаты x и y задают левый нижний угол коробки. Лента и бант смещаются вместе с ней. Попробуй изменить числа в вызове на уровне 3 и предложи напарнику найти подарок за 10 секунд.',
+      code: parts.gift, call: stages[4].calls[1]
+    }
+  ];
+
+  const fullModule = [
+    parts.start, parts.shapes, parts.background + '\n\n' + parts.snow,
+    parts.house, ...objects.map(object => object.code)
+  ].join('\n\n\n');
+
+  const firstRun = `from turtle import *
+import city
+
+speed(0)
+
+# Зимний фон
+city.draw_landscape()
+city.draw_sky()
+
+city.draw_house()`;
+
+  const fullProgram = [
+    firstRun,
+    objects[0].call,
+    objects[1].call,
+    '',
+    '# Ёлка и подарок',
+    objects[2].call,
+    objects[3].call,
+    '',
+    'hideturtle()'
+  ].join('\n');
+
+  function codeBlock(label, code) {
+    return `<div class="cb"><div class="fname">${label}</div><pre>${code}</pre></div>`;
+  }
+
+  function objectHint(object) {
+    return `<details class="city-object">
+      <summary>${object.title}</summary>
+      <p>${object.hint}</p>
+      ${codeBlock('Уровень 2 · добавь в city', object.code)}
+      <p>Сохрани <code>city</code>. На уровне 3 добавь этот вызов после фона и дома, если его ещё нет.</p>
+      ${codeBlock('Уровень 3 · вызов', object.call)}
+    </details>`;
+  }
+
   document.write(String.raw`
 <section class="sec" id="ch14" data-c="14">
   <div class="sec-head" data-s>
@@ -44,6 +291,7 @@
     <a href="#city-test">Проверка</a>
     <a href="#city-review">Чек-лист</a>
     <a href="#city-github">GitHub</a>
+    <a href="#city-solution">Готовый код</a>
   </nav>
 
   <div class="grid">
@@ -82,114 +330,51 @@
 
     <div class="card wide" id="city-module" data-s>
       <h3><span class="n">2</span>Уровень 2. Подготовь модуль city</h3>
-      <p>Сохрани модуль под именем <code>city</code> латинскими буквами. В него помести команды подключения и функции рисования. Можно взять свои функции с прошлых занятий.</p>
-      <p>Начни с фона и одного объекта. Открой подсказки по очереди, если нужна помощь. Все три фрагмента идут друг за другом в одном модуле.</p>
+      <p>Открой редактор на уровне 2 проекта «Городская среда». Вставь код из первой подсказки, затем добавь фон и дом. Каждую новую функцию начинай с новой строки без отступа.</p>
+      <p>Нажми <b>«Сохранить»</b> и назови модуль <code>city</code> латинскими буквами. На уровне 3 ты подключишь его командой <code>import city</code>.</p>
       <details>
         <summary>Как перейти к новой фигуре и нарисовать прямоугольник?</summary>
         <p>Функция <code>move</code> поднимает перо перед переходом, чтобы между фигурами не осталось линии. Точка <code>(0, 0)</code> находится в центре рисунка. Чем больше X, тем правее точка. Чем больше Y, тем она выше.</p>
-        <div class="cb"><div class="fname">city.py · начало</div><pre>
-from turtle import *
-
-def move(x, y):
-    penup()
-    goto(x, y)
-    pendown()
-
-def rectangle(width, height):
-    begin_fill()
-    for i in range(2):
-        forward(width)
-        left(90)
-        forward(height)
-        left(90)
-    end_fill()
-</pre></div>
+        ${codeBlock('Уровень 2 · начало модуля city', parts.start)}
         <p>Черепашка смотрит вправо. За один проход она рисует две стороны. После двух проходов прямоугольник замыкается, а черепашка снова смотрит вправо.</p>
       </details>
       <details>
         <summary>Как раскрасить землю и небо?</summary>
         <p>В нашем примере ширина рисунка 400 шагов. Снег начинается в левом нижнем углу и занимает 100 шагов по высоте. Небо начинаем на верхней границе снега, где <code>y = -100</code>.</p>
-        <div class="cb"><div class="fname">city.py · фон</div><pre>
-def draw_landscape():
-    move(-200, -200)
-    color("lightcyan")
-    rectangle(400, 100)
-
-def draw_sky():
-    move(-200, -100)
-    color("midnightblue")
-    rectangle(400, 300)
-</pre></div>
+        ${codeBlock('Уровень 2 · земля и небо', parts.background)}
         <p>Сначала попробуй эти два цвета. Хочешь нарисовать закат? Поменяй цвет неба на <code>"purple"</code> и сравни.</p>
       </details>
       <details>
         <summary>Как нарисовать дом и повторить окна?</summary>
         <p>Для одного окна хватит квадрата со стороной 20. На каждом этаже вызови одну и ту же функцию трижды. Меняй координату X, чтобы окна встали в ряд.</p>
-        <div class="cb"><div class="fname">city.py · дом</div><pre>
-def draw_window():
-    color("gold")
-    rectangle(20, 20)
-
-def draw_house():
-    move(-184, -125)
-    color("mediumpurple")
-    rectangle(102, 170)
-
-    y = -100
-    for i in range(3):
-        move(-173, y)
-        draw_window()
-        move(-143, y)
-        draw_window()
-        move(-113, y)
-        draw_window()
-        y = y + 50
-</pre></div>
-        <p>Нижний ряд начинается на высоте <code>-100</code>, средний на <code>-50</code>, верхний на <code>0</code>. Если убрать прибавление 50, все три ряда совпадут. Попробуй добавить на крышу тонкий прямоугольник из снега.</p>
+        ${codeBlock('Уровень 2 · дом', parts.house)}
+        <p>Нижний ряд начинается на высоте <code>-100</code>, средний на <code>-50</code>, верхний на <code>0</code>. Если убрать прибавление 50, все три ряда совпадут. Снег на крыше рисует команда <code>rectangle(112, 10)</code>. Попробуй изменить толщину снега.</p>
       </details>
-      <div class="note tip"><b class="t">Сохрани модуль</b>Строка <code>def draw_house():</code> учит Python рисовать дом. Сам дом появится, когда ты вызовешь функцию в основной программе.</div>
+      <div class="note tip"><b class="t">Первый запуск</b>Сохрани модуль и <a href="#city-main">проверь фон и дом на уровне 3</a>. Затем вернись сюда за остальными объектами.</div>
+      <h3 id="city-objects">Фонарь, магазин, ёлка и подарок</h3>
+      <p>Для этих объектов нужны <code>move</code> и <code>rectangle</code> из первой подсказки. Ещё две функции, <code>triangle</code> и <code>ball</code>, добавь в модуль один раз. Теперь можешь выбирать, что рисовать дальше.</p>
+      <details>
+        <summary>Общие функции для треугольника и круга</summary>
+        <p>У треугольника укажи длину стороны и цвет, у круга — радиус и цвет. Обе функции рисуют оттуда, где стоит черепашка.</p>
+        ${codeBlock('Уровень 2 · общие фигуры', parts.shapes)}
+      </details>
+      ${objects.map(objectHint).join('')}
+      <details>
+        <summary>Как добавить снегопад и месяц?</summary>
+        <p>Проверь, что в начале модуля есть <code>from random import randint</code>, а ниже определена функция <code>ball</code>. Вставь фрагмент внутрь <code>draw_sky()</code> сразу после <code>rectangle(400, 300)</code>. Сохрани отступы.</p>
+        ${codeBlock('Уровень 2 · внутри draw_sky()', parts.snow)}
+        <p>На каждом повторе <code>randint</code> выбирает координаты снежинки. Для месяца нарисуй светлый круг и закрой его часть кругом цвета неба.</p>
+      </details>
     </div>
 
     <div class="card wide" id="city-main" data-s>
       <h3><span class="n">3</span>Уровень 3. Собери улицу</h3>
-      <p>Открой основную программу. Подключи модуль по имени без <code>.py</code>. После точки напиши имя функции из своего модуля и добавь скобки.</p>
-      <div class="cb"><div class="fname">main.py · первый запуск</div><pre>
-import city
-
-city.draw_landscape()
-city.draw_sky()
-city.draw_house()
-</pre></div>
-      <p><b>До перерыва</b> запусти программу. Если ты взял подсказки выше, на снегу появится фиолетовый дом с девятью окнами. Если выбрал другие имена, используй их в вызовах.</p>
-      <p><b>После перерыва</b> вернись на уровень 2 и напиши ещё две функции. Подумай, из каких простых фигур состоит каждый объект.</p>
-      <ul>
-        <li><code>draw_lamp()</code> — начни с узкого столба возле точки <code>(-54, -130)</code>. Над ним нарисуй лампу командой <code>circle(16)</code> и добавь колпак.</li>
-        <li><code>draw_shop()</code> — начни справа в точке <code>(80, -125)</code>. Нарисуй стену, дверь и витрину. Для крыши трижды повтори шаг вперёд и поворот на 120 градусов.</li>
-      </ul>
-      <p>Сохрани изменения в <code>city</code>. Когда обе функции будут готовы, допиши внизу программы на уровне 3 две строки и запусти её снова.</p>
-      <div class="cb"><div class="fname">main.py · продолжение</div><pre>
-city.draw_lamp()
-city.draw_shop()
-</pre></div>
-      <details>
-        <summary>Как добавить снегопад с помощью randint()?</summary>
-        <p>В начале <code>city</code> рядом с подключением <code>turtle</code> напиши <code>from random import randint</code>. Следующий фрагмент вставь в конец функции <code>draw_sky()</code>. Сохрани отступы внутри функции и цикла.</p>
-        <div class="cb"><div class="fname">Внутри draw_sky()</div><pre>
-    color("white")
-    for i in range(40):
-        x = randint(-195, 195)
-        y = randint(-95, 190)
-        move(x, y)
-        begin_fill()
-        circle(2)
-        end_fill()
-</pre></div>
-        <p>При каждом повторе <code>randint</code> выбирает две координаты. Нижняя граница по Y чуть выше земли. Запусти программу дважды и сравни, где выпал снег.</p>
-      </details>
-      <details>
-        <summary>Игра по желанию. Спрячь подарок</summary>
-        <p>Выбери окно или место под ёлкой. Нарисуй коробку из квадрата, добавь ленту и бант. Дай напарнику 10 секунд на поиски. Если он затрудняется, подскажи координаты. Сначала назови X, потом Y. Подарок на оценку не влияет.</p>
-      </details>
+      <p>Перейди на уровень 3. В редакторе основной программы подключи сохранённый модуль <code>city</code>. После точки напиши имя функции и добавь скобки.</p>
+      ${codeBlock('Уровень 3 · первый запуск', firstRun)}
+      <p><b>До перерыва</b> нажми кнопку запуска. Если ты взял подсказки выше, на снегу появится фиолетовый дом с девятью окнами. Если выбрал другие имена функций, используй их в вызовах.</p>
+      <p><b>После перерыва</b> вернись на уровень 2 и <a href="#city-objects">добавь функции для фонаря и магазина</a>. Сохрани модуль и проверь, что на уровне 3 после <code>city.draw_house()</code> есть эти две строки. Каждый вызов нужен один раз.</p>
+      ${codeBlock('Уровень 3 · после дома', objects.slice(0, 2).map(object => object.call).join('\n'))}
+      <p>Запусти программу снова. Если все три объекта появились, можешь добавить ёлку и подарок по той же схеме. Вызови их после магазина. Поиск подарка — игра по желанию, на оценку она не влияет.</p>
     </div>
 
     <div class="card wide" id="city-test" data-s>
@@ -198,7 +383,7 @@ city.draw_shop()
       <details>
         <summary>Что делать, если Python не находит city или функцию?</summary>
         <ul>
-          <li><code>ModuleNotFoundError</code>. Проверь, сохранил ли ты модуль на уровне 2 под именем <code>city</code>. В основной программе должно быть <code>import city</code>. Если работаешь на компьютере, положи <code>city.py</code> рядом с <code>main.py</code>.</li>
+          <li><code>ModuleNotFoundError</code>. Проверь, сохранил ли ты модуль на уровне 2 под именем <code>city</code>. В основной программе должно быть <code>import city</code>. После изменений на уровне 2 сохрани модуль и снова запусти уровень 3.</li>
           <li><code>AttributeError</code>. Сравни имя после <code>def</code> с именем после точки. Даже одна заглавная буква имеет значение. Сохрани модуль после правки.</li>
           <li><code>IndentationError</code>. Проверь отступы. Сдвинь команды внутри функции на четыре пробела, а команды внутри её цикла ещё на четыре.</li>
         </ul>
@@ -206,7 +391,6 @@ city.draw_shop()
       <details>
         <summary>Куда делся дом и откуда взялась лишняя линия?</summary>
         <p>Если весь экран пуст, проверь, что запустил основную программу и поставил скобки в вызовах. Если виден только фон, вызови функции фона первыми. Если между объектами появилась линия, подними перо перед <code>goto()</code> и опусти его после перехода.</p>
-        <p>При запуске на компьютере окно сразу закрывается? Добавь в начало <code>main.py</code> строку <code>from turtle import *</code>, а в самый конец — <code>exitonclick()</code>. Теперь окно закроется по щелчку.</p>
       </details>
       <p><b>В Лаборатории опубликуй обе работы</b> — модуль <code>city</code> и основную программу. Открой каждую из Лаборатории и убедись, что напарник видит их обе.</p>
     </div>
@@ -237,7 +421,7 @@ city.draw_shop()
         <li>Создай репозиторий. Через <b>Add file → Upload files</b> загрузи <code>city.py</code> и <code>main.py</code> в одну папку. Подпиши изменения и нажми <b>Commit changes</b>.</li>
         <li>Открой README и нажми на карандаш. Опиши свой рисунок, язык программы и способ запуска. Сохрани изменения и проверь, что видны оба файла и README.</li>
       </ol>
-      <div class="note tip"><b class="t">Пример для README</b>Моя программа рисует зимнюю улицу с фонарём и светящимися окнами. Я написал её на Python с помощью turtle. Скачай оба файла в одну папку и запусти main.py.</div>
+      <div class="note tip"><b class="t">Пример для README</b>Моя программа рисует зимнюю улицу с фонарём и светящимися окнами. Я написал её на Python с помощью turtle. На платформе сохрани модуль city на уровне 2 и запусти основную программу на уровне 3.</div>
       <p>В открытый репозиторий загружай только материалы проекта. Чек-лист и отзыв оставь на учебной платформе.</p>
     </div>
 
@@ -269,6 +453,27 @@ city.draw_shop()
     <div class="card wide" data-s>
       <h3>Новогодняя выставка</h3>
       <p>Покажи деталь, по которой сразу видно, что на твоей улице праздник. Прочитай отзыв напарника и выбери одну вещь, которую хочется доработать. Придумай для его города добрую номинацию и объясни свой выбор.</p>
+    </div>
+    <div class="card wide" id="city-solution" data-s>
+      <div class="city-result">
+        <div>
+          <h3>Готовый код «Новогоднего города»</h3>
+          <p>Здесь весь пример с рисунка. Открой два блока по очереди. В первом собраны все функции, во втором — команды, которые рисуют улицу.</p>
+          <p>Если ты уже написал свой код, сначала сохрани его. Для сравнения открой пример рядом со своей работой. Повторно добавлять те же функции не нужно.</p>
+        </div>
+        <img src="assets/winter-city/city.png" alt="${stages.at(-1).alt}" width="800" height="800" loading="lazy">
+      </div>
+      <details>
+        <summary>Уровень 2. Полный код модуля city</summary>
+        <p>Скопируй весь блок в пустой редактор уровня 2. Нажми «Сохранить» и введи имя <code>city</code>. Рисунок появится после запуска уровня 3.</p>
+        ${codeBlock('Уровень 2 · весь модуль city', fullModule)}
+      </details>
+      <details>
+        <summary>Уровень 3. Основная программа целиком</summary>
+        <p>Открой уровень 3. Вставь этот блок в пустой редактор основной программы и запусти её.</p>
+        ${codeBlock('Уровень 3 · вся программа', fullProgram)}
+      </details>
+      <p>При каждом запуске снежинки оказываются в новых местах. Попробуй поменять цвет огней или передвинуть подарок в вызове <code>city.draw_gift(38, -145)</code>.</p>
     </div>
   </div>
   <div class="end nos"><p>Город готов к Новому году?</p><button class="btn donebtn" data-ch="14" type="button"></button></div>
