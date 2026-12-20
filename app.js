@@ -55,7 +55,9 @@ document.querySelectorAll('.stepper').forEach(box=>{
     }else noteEl.innerHTML=data.start||'Нажми «Шаг», и Python выполнит первую строку.';
     const names=Object.keys(vars);
     varsEl.innerHTML=names.length?'<table class="st-vars">'+names.map(n=>{const v=vars[n],t=typeOf(v);return'<tr class="'+((changed||[]).includes(n)?'chg':'')+'"><td>'+n+'</td><td class="v">'+esc(v)+'</td><td><span class="type '+t+'">'+t+'</span></td></tr>'}).join('')+'</table>':'<p class="st-empty">Пока ни одной переменной</p>';
-    outEl.innerHTML=out.length?out.map(o=>o.startsWith('⌨')?'<span class="in">'+esc(o)+'</span>':esc(o)).join('\n'):'<span style="opacity:.5">экран пуст</span>';
+    if (data.frames) {
+      outEl.innerHTML = data.frames[k + 1];
+    } else outEl.innerHTML=out.length?out.map(o=>o.startsWith('⌨')?'<span class="in">'+esc(o)+'</span>':esc(o)).join('\n'):'<span style="opacity:.5">экран пуст</span>';
     cnt.textContent=(k+1)+' / '+data.steps.length;
     bBack.disabled=k<0; bNext.disabled=k>=data.steps.length-1;
     bNext.textContent=k<0?'Запустить ▶':'Шаг ▶';
@@ -93,6 +95,14 @@ document.querySelectorAll('[data-quizset]').forEach(set=>{
 /* ---------- отметки «глава пройдена» ---------- */
 function getDone(){try{return JSON.parse(localStorage.getItem('py-done')||'[]')}catch(e){return[]}}
 function setDone(a){try{localStorage.setItem('py-done',JSON.stringify(a))}catch(e){}}
+// В первой версии модуля Turtle под номером 14 был только город.
+try {
+  if (!localStorage.getItem('py-city-17')) {
+    const old = getDone();
+    if (old.includes('14')) setDone([...new Set(old.map(id => id === '14' ? '17' : id))]);
+    localStorage.setItem('py-city-17', '1');
+  }
+} catch {} // В приватном режиме хранилище может быть недоступно.
 function paintDone(){
   const d=getDone();
   document.querySelectorAll('.chapter-list a[data-ch]').forEach(a=>a.classList.toggle('done',d.includes(a.dataset.ch)));

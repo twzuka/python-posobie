@@ -1,0 +1,163 @@
+(() => {
+  const {lesson, code, svg, trace} = turtleLesson;
+  const square = `for i in range(4):
+    forward(100)
+    left(90)`;
+  const corners = [[110,140],[210,140],[210,40],[110,40],[110,140]];
+  const directions = ['вправо','вверх','влево','вниз','вправо'];
+  function frame(n, turns) {
+    const [x,y] = corners[n];
+    return svg(`Нарисовано сторон — ${n}. Стрелка смотрит ${directions[turns]}`, `
+      <rect x="110" y="40" width="100" height="100" fill="none" stroke="#b0a4ce" stroke-dasharray="4 4"/>
+      <polyline points="${corners.slice(0,n+1).join(' ')}" stroke="#6740bd" stroke-width="4" fill="none"/>
+      <path transform="translate(${x} ${y}) rotate(${-90*turns})" d="M13 0L-8 -8L-4 0L-8 8Z" fill="#bc480e"/>`);
+  }
+  const steps = [], frames = [frame(0,0)];
+  for (let i=0; i<4; i++) {
+    steps.push({line:1, set:{i:String(i)}, note:`Начинается повтор № ${i+1}. Стрелка смотрит ${directions[i]}.`},
+      {line:2, note:i===3 ? 'Вернулись в начало. Квадрат замкнулся, но стрелка пока смотрит вниз.' : `Прочертили сторону № ${i+1}. Длина каждой стороны равна 100.`},
+      {line:3, note:i===3 ? 'Четвёртый поворот вернул исходное направление. В range(4) больше нет чисел.' : `Повернули налево. Следующая сторона пойдёт ${directions[i+1]}.`});
+    frames.push(frame(i,i),frame(i+1,i),frame(i+1,i+1));
+  }
+
+  lesson({
+    number:15, title:'Циклы',
+    intro:'Для фестиваля «Ни дня без прекрасного» нужна эмблема. Начнём с квадрата, превратим его в звезду, а затем соберём узор из нескольких фигур.',
+    goals:['находить повторяющиеся команды','вычислять угол поворота','вкладывать один цикл в другой','изменять размер фигуры'],
+    body:`
+      <div class="card" data-s>
+        <h3><span class="n">1</span>Одна сторона за один повтор</h3>
+        <p>Попробуй продиктовать маршрут вокруг квадрата. Четыре раза прозвучит одно и то же — «пройди 100 шагов, поверни налево». Эти две команды и составят <b>тело цикла</b>.</p>
+        ${code(`from turtle import *
+
+speed(3)
+pensize(4)
+color("indigo")
+${square}
+
+hideturtle()
+exitonclick()`)}
+        <p><code>range(4)</code> даёт числа 0, 1, 2, 3. Переменная <code>i</code> меняется, хотя в самих командах движения её нет.</p>
+        <p>Запусти сначала с <code>speed(3)</code>, чтобы уследить за стрелкой. Для большого узора поставь <code>speed(0)</code> — так рисунок появится сразу, без плавного движения.</p>
+      </div>
+      <div class="card" data-s>
+        <h3><span class="n">2</span>От квадрата к пятиугольнику</h3>
+        <p>Обойди границу правильного многоугольника и вернись в исходное направление. За весь путь ты повернёшься на 360°. Чтобы найти один поворот, раздели 360 на число сторон.</p>
+        <figure>
+          <div class="experiment" role="group" aria-label="Число сторон">
+            ${[3,4,5,6,8].map(n => `<button class="btn" type="button" data-sides="${n}">${n}</button>`).join('')}
+          </div>
+          <div id="polygon-preview"></div>
+          <figcaption id="polygon-caption" aria-live="polite"></figcaption>
+        </figure>
+        <p>Выбери число сторон. В программе квадрата замени число в <code>range</code> и угол в <code>left</code> по подсказке под рисунком. Длину стороны оставь прежней.</p>
+        <div class="note tip"><b class="t">Проверь догадку</b>Если изменить только число повторов на 5, пятая линия ляжет поверх первой. После четырёх поворотов по 90° стрелка уже вернулась на старт.</div>
+      </div>
+      ${trace('Зачем четвёртый поворот?',square,'Пунктир показывает будущий квадрат. Проследи за стрелкой после последней стороны.',steps,frames)}
+      <div class="card" data-s>
+        <h3><span class="n">3</span>Звезда для афиши</h3>
+        <p>Соедини вершины пятиугольника через одну. Теперь каждый поворот вдвое больше, 72° × 2 = 144°. За пять поворотов стрелка сделает два полных оборота.</p>
+        <figure>${svg('Пятиконечная звезда, нарисованная пятью отрезками',`
+          <path d="M85 67H235L113.65 155.17L160 12.51L206.35 155.17Z" stroke="indigo" stroke-width="4" fill="none" stroke-linejoin="round"/>
+          <circle cx="85" cy="67" r="5" fill="#d45519"/>`)}
+          <figcaption>Старт отмечен точкой. Первый отрезок идёт вправо.</figcaption>
+        </figure>
+        ${code(`from turtle import *
+
+color("indigo")
+pensize(4)
+for i in range(5):
+    forward(150)
+    right(144)
+
+hideturtle()
+exitonclick()`)}
+        <p>Попробуй заменить <code>right</code> на <code>left</code>. С какой стороны от первого отрезка теперь находится одиночная вершина?</p>
+      </div>
+      <div class="card" data-s>
+        <h3><span class="n">4</span>Круги разного размера</h3>
+        <p><code>circle(30)</code> рисует окружность радиуса 30. При положительном радиусе центр находится слева от черепашки по ходу движения. Когда она смотрит вправо, центр выше точки старта.</p>
+        <figure>${svg('Семь окружностей касаются в одной нижней точке',Array.from({length:7},(_,i) =>
+          `<circle cx="160" cy="${150-i*10}" r="${10+i*10}" stroke="navy" stroke-width="2" fill="none"/>`).join(''))}
+          <figcaption>Радиус растёт на 10 после каждого круга.</figcaption>
+        </figure>
+        ${code(`from turtle import *
+
+color("navy")
+pensize(2)
+radius = 10
+while radius <= 70:
+    circle(radius)
+    radius = radius + 10
+
+hideturtle()
+exitonclick()`)}
+        <p>После седьмой окружности радиус станет равен 80. Условие ложно, и цикл закончится. Убери знак равенства из условия и предскажи, какой круг исчезнет.</p>
+      </div>
+      <div class="card wide" data-s>
+        <h3><span class="n">5</span>Орнамент из квадратов</h3>
+        <div class="vs"><div>
+          <p>Вынесем квадрат в функцию. Внутренний цикл проводит четыре стороны. Внешний вызывает функцию восемь раз и поворачивает каждый следующий квадрат на 45°.</p>
+          ${code(`from turtle import *
+
+def square(side):
+    for i in range(4):
+        forward(side)
+        left(90)
+
+speed(0)
+color("indigo")
+pensize(2)
+for j in range(8):
+    square(80)
+    left(45)
+
+hideturtle()
+exitonclick()`)}
+        </div><div>
+          <figure>${svg('Восемь квадратов с общей вершиной повёрнуты с шагом 45 градусов',Array.from({length:8},(_,i) =>
+            `<rect x="0" y="-80" width="80" height="80" transform="rotate(${i*45})" stroke="indigo" stroke-width="2" fill="none"/>`).join(''),'-160 -126 320 252')}
+            <figcaption>Общая вершина всех квадратов находится в центре узора.</figcaption>
+          </figure>
+          <p>Сколько раз сработает <code>forward</code>? Восемь квадратов по четыре стороны дают 32 движения, даже если некоторые линии совпадут.</p>
+          <details><summary>Задание. Сделай узор из 12 квадратов</summary>
+            <p>Замени <code>range(8)</code> на <code>range(12)</code> и <code>left(45)</code> на <code>left(30)</code>. Поворот внутри функции оставь равным 90°.</p>
+          </details>
+        </div></div>
+      </div>`,
+    errors:[
+      ['Вместо квадрата получилась прямая','Поворот стоит за циклом. Сначала выполняются все движения вперёд.','Выровняй <code>left(90)</code> и <code>forward(100)</code> под строкой <code>for</code>.'],
+      ['Видна только одна фигура','Каждая следующая копия идёт по прежнему следу.','Между вызовами функции поверни стрелку или перенеси её с поднятым пером.'],
+      ['Окружность рисуется без конца','Значение радиуса внутри <code>while</code> не меняется.','Останови программу и помести увеличение радиуса внутрь цикла.'],
+      ['На рисунке осталась стрелка','Команда <code>speed(0)</code> меняет только скорость.','Если задание требует скрыть исполнителя, добавь <code>hideturtle()</code> перед <code>exitonclick()</code>.']
+    ],
+    quiz:[
+      ['Сколько повторов даёт range(5)?',['4','5','6'],1,'Числа от 0 до 4 дают пять повторов.'],
+      ['Какой поворот нужен для правильного шестиугольника?',['60°','90°','120°'],0,'360° делим на 6.'],
+      ['Какой поворот нужен для пятиконечной звезды из урока?',['72°','90°','144°'],2,'Соединяем вершины через одну. Поворот равен 72° × 2.'],
+      ['Что делает speed(0)?',['останавливает цикл','убирает плавное движение','прячет стрелку'],1,'Черепашка рисует с максимальной скоростью.'],
+      ['Какой радиус будет у третьей окружности из примера?',['20','40','30'],2,'Сначала 10, затем 20, затем 30.'],
+      ['Функцию квадрата вызвали 6 раз. Сколько было движений вперёд?',['24','10','6'],0,'Каждый вызов выполняет четыре движения.']
+    ],
+    summary:['В тело цикла помещай весь повторяющийся фрагмент, включая поворот.','Для обхода границы правильного многоугольника дели 360° на число сторон.','В узоре один цикл строит фигуру, другой меняет её положение или направление.']
+  });
+
+  const buttons = document.querySelectorAll('#ch15 [data-sides]');
+  function draw(n) {
+    const angle = 360/n;
+    const radius = 50/Math.sin(Math.PI/n);
+    const points = Array.from({length:n},(_,i) => {
+      const a = (2*i-1)*Math.PI/n;
+      return [radius*Math.sin(a),radius*Math.cos(a)];
+    });
+    const r = radius + 18;
+    document.getElementById('polygon-preview').innerHTML = svg(`Правильный многоугольник, сторон — ${n}`,
+      `<polygon points="${points.join(' ')}" stroke="#6740bd" fill="#eee8ff" stroke-width="3"/>
+       <circle cx="${points[0][0]}" cy="${points[0][1]}" r="5" fill="#d45519"/>`,
+      `${-r*16/9} ${-r} ${r*32/9} ${2*r}`);
+    document.getElementById('polygon-caption').textContent = `360° ÷ ${n} = ${angle}° · range(${n}) и left(${angle})`;
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(Number(b.dataset.sides)===n)));
+  }
+  buttons.forEach(b => b.onclick = () => draw(Number(b.dataset.sides)));
+  draw(5);
+})();

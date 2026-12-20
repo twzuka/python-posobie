@@ -1,6 +1,6 @@
 # Пособие по Python
 
-Основы программирования на Python для начинающих: от первой строчки кода до функций и модулей.
+Основы программирования на Python для начинающих: от первой строчки кода до рисунков в Turtle и собственного города.
 
 **Открыть пособие:** https://twzuka.github.io/python-posobie/
 
@@ -19,7 +19,10 @@
 11. Функции внутри функций и отладка
 12. Модули `random` и `time`
 13. Свои модули
-14. [Проект «Новогодний город»](https://twzuka.github.io/python-posobie/#ch14) — рисунок в `turtle`, модуль `city` и [чек-лист взаимопроверки](https://twzuka.github.io/python-posobie/#city-review)
+14. [Turtle. Линейные алгоритмы](https://twzuka.github.io/python-posobie/#ch14)
+15. [Turtle. Циклы](https://twzuka.github.io/python-posobie/#ch15)
+16. [Turtle. Условный оператор](https://twzuka.github.io/python-posobie/#ch16)
+17. [Проект «Новогодний город»](https://twzuka.github.io/python-posobie/#ch17) — рисунок в `turtle`, модуль `city` и [чек-лист взаимопроверки](https://twzuka.github.io/python-posobie/#city-review)
 
 В каждой главе есть объяснение с примерами, пошаговый разбор программ, частые ошибки и вопросы для самопроверки.
 

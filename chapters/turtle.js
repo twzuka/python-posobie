@@ -1,0 +1,55 @@
+// Общие элементы трёх уроков Turtle. Кнопки, поиск и тесты обслуживает app.js.
+const turtleLesson = (() => {
+  const list = items => items.map(item => `<li>${item}</li>`).join('');
+  const code = source => `<div class="cb"><pre>${source.replaceAll('&','&amp;').replaceAll('<','&lt;')}</pre></div>`;
+  const svg = (label, body, view = '0 0 320 180') =>
+    `<svg role="img" aria-label="${label}" viewBox="${view}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+
+  function trace(title, source, start, steps, frames) {
+    const data = {code:source.split('\n'), start, steps, frames};
+    return `<div class="wide" data-s><div class="stepper">
+      <div class="st-top"><h3>${title}</h3><span class="st-badge">Запусти по шагам</span></div>
+      <div class="st-body">
+        <div class="st-code"></div>
+        <div class="st-side">
+          <div class="st-out"></div>
+          <div><h4>Переменные</h4><div class="st-vars-box"></div></div>
+          <div><h4>Что сейчас происходит</h4><p class="st-note" aria-live="polite"></p></div>
+        </div>
+      </div>
+      <div class="st-ctrl"><button class="btn" type="button">◀ Назад</button><button class="btn main" type="button">Шаг ▶</button><button class="btn" type="button">↺ Сначала</button><span class="st-count"></span></div>
+      <script type="application/json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
+    </div></div>`;
+  }
+
+  function lesson({number, title, intro, goals, body, errors, quiz, summary}) {
+    document.write(`<section class="sec turtle" id="ch${number}" data-c="${number}">
+      <div class="sec-head">
+        <div class="sec-num">${number}</div>
+        <div><span class="code">Глава ${number} · Модуль 4, урок ${number-13}</span>
+          <h2>Turtle. ${title}</h2><p>${intro}</p></div>
+      </div>
+      <ul class="goals nos">${list(goals)}</ul>
+      <div class="grid">
+        ${body}
+        <div class="card wide" data-s><h3>Частые ошибки</h3>
+          <div class="errs">${errors.map(([msg, why, fix]) => `
+            <div class="err-item"><div class="msg">${msg}</div><div class="body">
+            <p><b>Почему</b>${why}</p><p><b>Как исправить</b>${fix}</p></div></div>`).join('')}
+          </div>
+        </div>
+        <div class="wide" data-quizset data-s>
+          <div class="card"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
+          <div class="grid">${quiz.map(([question, options, answer, why]) => `
+            <div class="quiz" data-answer="${answer}"><p class="q">${question}</p>
+              <div class="opts">${options.map((option, i) => `<button type="button" data-k="${i}">${option}</button>`).join('')}</div>
+              <div class="why"><b></b>${why}</div></div>`).join('')}
+          </div>
+        </div>
+        <div class="card sum wide" data-s><h3>Коротко о главе</h3><ul>${list(summary)}</ul></div>
+      </div>
+      <div class="end nos"><p>Разобрался со всем в этой главе?</p><button class="btn donebtn" data-ch="${number}" type="button"></button></div>
+    </section>`);
+  }
+  return {lesson, code, svg, trace};
+})();

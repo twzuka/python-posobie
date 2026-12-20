@@ -215,3 +215,20 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;text-align:center}
   .sec-num{width:52px;height:52px;font-size:21px;border-radius:15px}
   .cb pre{font-size:14px}
 }
+
+/* Модуль Turtle */
+.sec[data-c="14"]{--ch:#08766b;--ch-soft:#dcf5ef}
+.sec[data-c="15"]{--ch:#6740bd;--ch-soft:#eee8ff}
+.sec[data-c="16"]{--ch:#ae4910;--ch-soft:#ffecdf}
+.turtle .st-out{padding:0;background:var(--panel-2);white-space:normal}
+.turtle svg{display:block;width:100%;max-width:340px;margin:auto;height:auto}
+.turtle .cb pre{padding-top:40px}
+.turtle .st-note{min-height:5em}
+.turtle .quiz,.turtle .wide{min-width:0}
+.turtle .card,.turtle .quiz,.turtle .opts button{overflow-wrap:anywhere}
+.turtle summary{font-weight:600;color:var(--ch);cursor:pointer}
+.turtle figure{margin:12px 0;text-align:center;background:var(--panel-2);border-radius:12px;padding:10px}
+.turtle figcaption{font-size:15px}
+.turtle [data-quizset] > .card{margin-bottom:12px}
+.turtle .experiment{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.turtle .experiment [aria-pressed=true]{background:var(--ch);color:white}
