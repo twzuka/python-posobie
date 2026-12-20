@@ -232,3 +232,13 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;text-align:center}
 .turtle [data-quizset] > .card{margin-bottom:12px}
 .turtle .experiment{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 .turtle .experiment [aria-pressed=true]{background:var(--ch);color:white}
+.turtle [id]{scroll-margin-top:calc(var(--header-height) + 16px)}
+.turtle .practice details{border-top:1px solid var(--line);padding:10px 0}
+.turtle .practice details[open] summary{margin-bottom:10px}
+.turtle .practice details + p{margin-top:12px}
+.turtle .practice .vs{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;align-items:start}
+.turtle .practice .vs > *{min-width:0}
+.turtle .practice .vs p{margin-bottom:10px;font-size:inherit}
+.turtle .practice .experiment .btn{padding:8px 12px}
+.turtle .practice figure{margin:0}
+.turtle .practice .note{margin-top:10px}
