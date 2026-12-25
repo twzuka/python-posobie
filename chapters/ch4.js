@@ -164,6 +164,39 @@ print(change % 10, 'монет по 1 руб.')
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Обычная запись и короткая</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Посчитай символы в имени. На вводе «Лев» нужен ответ 3.</p><div class="cb"><pre>
+name = input('Имя: ')
+size = ___(name)
+print(size)
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+name = input('Имя: ')
+size = len(name)
+print(size)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Сократи три строки до одной. Назови порядок вызовов от чтения до печати. Почему «Лев » с пробелом даст 4?</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+print(len(input('Имя: ')))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Пользователь вводит целое число минут, программа выводит секунды. Напиши сначала с переменной, потом одной строкой. Запускай версии отдельно. Для 3 минут обе дадут 180.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+minutes = int(input('Минут: '))
+print(minutes * 60)
+
+# Короткий вариант для отдельного запуска
+print(int(input('Минут: ')) * 60)
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

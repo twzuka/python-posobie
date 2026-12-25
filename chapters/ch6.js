@@ -212,6 +212,58 @@ if price &gt;= 500:
       <p>Теперь попробуй 600 без карты. В каких случаях на экране вообще ничего не будет?</p>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Одна рекомендация покупателю</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Нужен ровно один приз. Проверь 499 → открытка, 500 → чай, 900 → набор.</p><div class="cb"><pre>
+price = int(input('Сумма: '))
+if price &gt;= 900:
+    print('Набор')
+___ price &gt;= 500:
+    print('Чай')
+else:
+    print('Открытка')
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+price = int(input('Сумма: '))
+if price &gt;= 900:
+    print('Набор')
+elif price &gt;= 500:
+    print('Чай')
+else:
+    print('Открытка')
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Для покупки от 900 спроси про карту. С ней дай набор, без неё чай. Для 899 программа не должна спрашивать про карту.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+price = int(input('Сумма: '))
+if price &gt;= 900:
+    if input('Карта? ') == 'да':
+        print('Набор')
+    else:
+        print('Чай')
+elif price &gt;= 500:
+    print('Чай')
+else:
+    print('Открытка')
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Подбери размер коробки. До 3 товаров включительно нужна маленькая, от 4 до 8 средняя, от 9 большая. Проверь 3, 4, 8 и 9. Вводим только положительные количества.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+count = int(input('Товаров: '))
+if count &lt;= 3:
+    print('Маленькая')
+elif count &lt;= 8:
+    print('Средняя')
+else:
+    print('Большая')
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

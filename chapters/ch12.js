@@ -204,6 +204,54 @@ print('Старт!')
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Игра на скорость</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Сделай обычный кубик от 1 до 6. Предскажи диапазон, затем брось несколько раз. Почему два одинаковых числа подряд допустимы?</p><div class="cb"><pre>
+from random import randint
+number = randint(1, ___)
+print(number)
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+from random import randint
+number = randint(1, 6)
+print(number)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Пусть кубик выдаёт от 1 до 3. Спроси догадку и сравни с броском. Временно поставь number = 2, проверь ввод 2 и 1. Потом верни случайный выбор.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+from random import randint
+number = randint(1, 3)
+guess = int(input('Твой вариант: '))
+if guess == number:
+    print('Угадал')
+else:
+    print('Выпало', number)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Покажи случайную цифру от 1 до 9. Игрок должен повторить её за 5 секунд или быстрее. Для цифры 4 проверь правильный ввод за 5 и 6 секунд и ошибочный за 1 секунду. Выигрыш только в первом случае. Для точной проверки временно задай elapsed вручную.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+from random import randint
+from time import time
+
+number = randint(1, 9)
+print(number)
+start = time()
+answer = int(input('Повтори: '))
+end = time()
+elapsed = end - start
+if answer == number and elapsed &lt;= 5:
+    print('Успел!')
+else:
+    print('Попробуй ещё')
+print(round(elapsed, 2))
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

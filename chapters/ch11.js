@@ -218,6 +218,52 @@ print(delivery(501))
 </pre></div><details><summary>Сверить диагноз</summary><p>Должно получиться 50, 0, 0. Сейчас второй ответ 50. Вставь перед условием внутри функции <code>print(price, price &gt; 500)</code>. При 500 увидишь False. Добавь равенство к сравнению, убери временный вывод и повтори все три проверки.</p></details>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Проверка расчёта</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Дополни расчёт скорости. Для 60 метров за 8 секунд ожидается 7.5. Что потерялось бы при целочисленном делении?</p><div class="cb"><pre>
+def speed(meters, seconds):
+    return meters ___ seconds
+
+print(speed(60, 8))
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+def speed(meters, seconds):
+    return meters / seconds
+
+print(speed(60, 8))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Спроси время до вызова функции. Для 0 или −1 покажи «Проверь время», для 10 жди 6.0. В какой ветке нельзя вызывать функцию?</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+def speed(meters, seconds):
+    return meters / seconds
+
+t = float(input('Секунд: '))
+if t &lt;= 0:
+    print('Проверь время')
+else:
+    print(speed(60, t))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Раздели стоимость поездки поровну. Вынеси деление в функцию. Проверь 90 рублей на 2 пассажиров → 45.0 и на 0 пассажиров → сообщение об ошибке. Посмотри значения перед вызовом в отладчике.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+def share(cost, count):
+    return cost / count
+
+cost = float(input('Стоимость: '))
+count = int(input('Пассажиров: '))
+if count &gt; 0:
+    print(share(cost, count))
+else:
+    print('Проверь число пассажиров')
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

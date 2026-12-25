@@ -164,6 +164,40 @@ print(text.find('уют'))
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Разбор отзыва</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Приведи буквы к нижнему регистру. Почему ответ 0, хотя ещё один «чай» начинается с позиции 6?</p><div class="cb"><pre>
+text = '  Чай и чай  '
+text = text.strip().___()
+print(text.find('чай'))
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+text = '  Чай и чай  '
+text = text.strip().lower()
+print(text.find('чай'))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Замени слово поиска на «сок». Убедись, что ответ −1. Верни «чай» и выведи первые три символа отдельным срезом.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+text = '  Чай и чай  '.strip().lower()
+print(text.find('сок'))
+print(text.find('чай'))
+print(text[:3])
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Запроси отзыв, убери внешние пробелы и найди первое «суп» при любом регистре. Для «  Был СУП » жди 4, для «Хлеб» жди −1. Объясни, почему во втором случае нельзя брать найденное число как начало слова.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+review = input('Отзыв: ')
+review = review.strip().lower()
+print(review.find('суп'))
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

@@ -204,6 +204,51 @@ while i < 3:
       <p>Назови строку, которая меняет промокод. Что случится при первой ошибке, если убрать эту строку? Счётчик сам по себе цикл не остановит, пока он не участвует в условии.</p>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Сколько товаров в заказе?</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Вводи цены по одной. Ноль завершает заказ и не считается товаром. Для 50, 30, 0 нужен ответ 2.</p><div class="cb"><pre>
+count = 0
+price = int(input('Цена: '))
+while price != 0:
+    count += ___
+    price = int(input('Цена: '))
+print(count)
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+count = 0
+price = int(input('Цена: '))
+while price != 0:
+    count += 1
+    price = int(input('Цена: '))
+print(count)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Вместо количества посчитай сумму. Проверь 50, 30, 0 → 80 и один 0 → 0.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+total = 0
+price = int(input('Цена: '))
+while price != 0:
+    total += price
+    price = int(input('Цена: '))
+print(total)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Спрашивай код до слова «май» и выведи количество ошибок. При «май» сразу жди 0, при «март», «июнь», «май» жди 2. Объясни отличие от числа попыток.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+errors = 0
+code = input('Код: ')
+while code != 'май':
+    errors += 1
+    code = input('Код: ')
+print(errors)
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

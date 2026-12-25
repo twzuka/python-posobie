@@ -177,6 +177,49 @@ else:
       <p>При ответе «да» сравни 499, 500 и 501. Для <code>and</code> скидка появляется ровно на 500. При «нет» и 500 работает только <code>or</code>.</p>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Подарок за покупку</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Подарок полагается при покупке от 500 рублей. Из 499, 500 и 501 подарок получат последние двое.</p><div class="cb"><pre>
+price = int(input('Сумма: '))
+if price ___ 500:
+    print('Подарок')
+else:
+    print('Без подарка')
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+price = int(input('Сумма: '))
+if price &gt;= 500:
+    print('Подарок')
+else:
+    print('Без подарка')
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Измени условие. Подарок за покупку от 500 теперь получают только владельцы карты. Проверь 500 с картой и без неё.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+price = int(input('Сумма: '))
+card = input('Карта? ')
+if price &gt;= 500 and card == 'да':
+    print('Подарок')
+else:
+    print('Без подарка')
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Бесплатная доставка положена при покупке от 800 или по слову «старт». Для 799 и «старт» жди «Бесплатно», для 799 без кода «Платно», для 800 без кода «Бесплатно».</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+price = int(input('Сумма: '))
+promo = input('Код: ')
+if price &gt;= 800 or promo == 'старт':
+    print('Бесплатно')
+else:
+    print('Платно')
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

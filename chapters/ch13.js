@@ -226,6 +226,58 @@ else:
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Два файла в одной папке</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Заполни пропуск в replies.py. В main.py подключи replies и напечатай результат replies.reply("Маша"). Запусти main.py. Жди «Привет, Маша».</p><div class="cb"><pre>
+def reply(name):
+    ___ 'Привет, ' + name
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><div class="fname">replies.py</div><pre>
+def reply(name):
+    return 'Привет, ' + name
+</pre></div><div class="cb"><div class="fname">main.py</div><pre>
+import replies
+print(replies.reply('Маша'))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Добавь в модуль функцию hours(), которая вернёт «С 9 до 17». Вызови её отдельно из main.py и проверь, что приветствие больше не печатается само.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><div class="fname">replies.py</div><pre>
+def reply(name):
+    return 'Привет, ' + name
+
+def hours():
+    return 'С 9 до 17'
+</pre></div><div class="cb"><div class="fname">main.py</div><pre>
+import replies
+print(replies.hours())
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Напиши модуль справочной с функцией ответа и основную программу с вводом. Проверь сначала вызовы без ввода, потом диалог. Для «адрес» нужен «Зал 3», для «?» подсказка.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><div class="fname">info.py</div><pre>
+def answer(text):
+    if text == 'адрес':
+        return 'Зал 3'
+    return 'Спроси адрес'
+</pre></div><div class="cb"><div class="fname">main.py</div><pre>
+import info
+question = input('Вопрос: ')
+print(info.answer(question))
+</pre></div></details>
+      </div>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Проект «Автоответчик»</h3>
+      <ol><li>Выпиши из задания три общих запроса. На ментальной карте покажи файлы и функции. На схему отведи до пяти минут.</li><li>Реализуй распознавание всех трёх запросов. Добавь две собственные функции. Используй свой модуль из основной программы.</li><li>Вызови каждую функцию отдельно с известным ответом. Затем пройди весь диалог, включая незнакомый запрос. Убери проверочную печать.</li><li>Опубликуй проект в Лаборатории и открой задание «Проект „Автоответчик“. Оценивание».</li></ol>
+      <h4>Взаимопроверка в паре</h4>
+      <p>Открой проект напарника. Сделай свою копию чек-листа из задания на платформе и заполни её по результатам проверки. Выбери доступ «Все, у кого есть ссылка» с ролью «Читатель». В комментарии к проекту напарника приложи ссылку на заполненную копию и оставь отзыв. Каждый в паре проверяет работу другого.</p>
+      <p>Назови удачный ответ бота и предложи один конкретный тест. Например, «На вопрос про адрес я получил номер зала. Что ответит бот, если написать вопрос заглавными буквами?»</p>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

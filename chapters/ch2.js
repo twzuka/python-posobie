@@ -223,6 +223,37 @@ print('Через 5 лет тебе будет', age + 5)
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Билеты на экскурсию</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Введи 3. Получиться должно 270. Если видишь много троек, какой тип остался у ввода?</p><div class="cb"><pre>
+count = ___(input('Билетов? '))
+print(count * 90)
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+count = int(input('Билетов? '))
+print(count * 90)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Запрашивай ещё и цену билета. Цена может быть дробной. Для 2 билетов по 80.5 получится 161.0.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+count = int(input('Билетов? '))
+price = float(input('Цена? '))
+print(count * price)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Узнай у туриста имя и целое число дней. Собери одну строку знаком +. Для Ани и 3 дней выведи «Аня, дней в пути: 3».</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+name = input('Имя? ')
+days = int(input('Дней? '))
+print(name + ', дней в пути: ' + str(days))
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

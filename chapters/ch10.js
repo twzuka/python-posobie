@@ -248,6 +248,47 @@ print(total(3, 25))
       <p>Ответы 60 и 75. Поменяй внешнюю цену на 10. Изменится только первый ответ. При вызове <code>total(3)</code> возникнет <code>TypeError</code>. Сравни число аргументов в вызове с двумя параметрами в определении.</p>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Результат функции</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Верни по два балла за победу. Ожидаются 6 и 10. Если после числа видишь None, проверь, где стоит print.</p><div class="cb"><pre>
+def points(wins):
+    ___ wins * 2
+
+print(points(3))
+print(points(5))
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+def points(wins):
+    return wins * 2
+
+print(points(3))
+print(points(5))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Передавай цену победы вторым аргументом. За 3 победы по 5 баллов нужно получить 15, а по 0 баллов — 0.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+def points(wins, value):
+    return wins * value
+
+print(points(3, 5))
+print(points(3, 0))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Напиши функцию, которая возвращает стоимость занятий с разовой доплатой 50 за материалы. Количество занятий и цену одного передай параметрами. Проверь пары (2, 100) → 250 и (1, 80) → 130.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+def cost(count, price):
+    return count * price + 50
+
+print(cost(2, 100))
+print(cost(1, 80))
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

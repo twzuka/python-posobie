@@ -220,6 +220,45 @@ while action != 'off':
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Проверка логина</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Найди, сколько в логине цифр. Ожидается 2.</p><div class="cb"><pre>
+count = 0
+for letter in 'a2b3':
+    if letter ___ '0123456789':
+        count += 1
+print(count)
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+count = 0
+for letter in 'a2b3':
+    if letter in '0123456789':
+        count += 1
+print(count)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Вместо цифр считай запрещённые символы @ и #. Для @cat# жди 2, для cat жди 0.</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+count = 0
+for letter in input('Логин: '):
+    if letter in '@#':
+        count += 1
+print(count)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Выведи номера мест в кинозале. В нём три ряда по два кресла. Нумерация с 1. Проверь шесть строк от «1 1» до «3 2».</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+for row in range(3):
+    for seat in range(2):
+        print(row + 1, seat + 1)
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

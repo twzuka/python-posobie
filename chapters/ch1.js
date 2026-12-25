@@ -156,6 +156,32 @@ print((2 + 3) * 4)
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Практика. Калькулятор для кассы</h3>
+      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <div class="attempt">
+        <h4>1. Заполни пропуск</h4><p>Три билета по 40 рублей и один сок за 15. Замени ___ знаком действия. Проверь сумму 135.</p><div class="cb"><pre>
+print(3 ___ 40 + 15)
+</pre></div>
+        <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
+print(3 * 40 + 15)
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>2. Измени пример</h4><p>Теперь сок нужен каждому из троих. Куда поставишь скобки, чтобы получить 165 рублей?</p>
+        <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
+print(3 * (40 + 15))
+</pre></div></details>
+      </div>
+      <div class="attempt">
+        <h4>3. Напиши самостоятельно</h4><p>Сделай калькулятор для похода в кино. Два билета по 90, два стакана сока по 30, у тебя 300 рублей. Выведи стоимость и сдачу на разных строках. Проверь 240 и 60.</p>
+        <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
+print(2 * (90 + 30))
+print(300 - 2 * (90 + 30))
+</pre></div></details>
+      </div>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
