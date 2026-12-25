@@ -196,6 +196,14 @@ while i < 3:
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Одна попытка или один проход?</h3>
+      <div class="route-map">Первый ввод → проверка условия → если истина, выполняем тело и возвращаемся к проверке ↺<br>Если ложь → переходим к строке за циклом.</div>
+      <p>В примере с промокодом первый ввод сделан до цикла. Внутри спрашиваем заново после каждой ошибки. Попытки считаем с 1, проходы тела с 0.</p>
+      <table><thead><tr><th scope="col">Ответы по порядку</th><th scope="col">Проходов тела</th><th scope="col">Попыток</th><th scope="col">Проверок</th></tr></thead><tbody><tr><td>лето</td><td>0</td><td>1</td><td>1</td></tr><tr><td>май → лето</td><td>1</td><td>2</td><td>2</td></tr><tr><td>май → июнь → лето</td><td>2</td><td>3</td><td>3</td></tr></tbody></table>
+      <p>Назови строку, которая меняет промокод. Что случится при первой ошибке, если убрать эту строку? Счётчик сам по себе цикл не остановит, пока он не участвует в условии.</p>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
@@ -216,7 +224,13 @@ while x < 20:
     x *= 2
 print(x)
 </pre></div><div class="opts"><button data-k="a">16</button><button data-k="b">20</button><button data-k="c">32</button></div><div class="why"><b></b>1 → 2 → 4 → 8 → 16 → 32. При 16 условие ещё верно, поэтому удваиваем до 32.</div></div>
-        <div class="quiz" data-answer="a"><p class="q">Какой цикл будет бесконечным?</p><div class="opts"><button data-k="a">i = 0; while i &lt; 5: print(i)</button><button data-k="b">i = 0; while i &lt; 5: i += 1</button><button data-k="c">i = 9; while i &lt; 5: print(i)</button></div><div class="why"><b></b>В первом <code>i</code> не меняется. Третий не выполнится ни разу: 9 &lt; 5 сразу ложно.</div></div>
+        <div class="quiz" data-answer="a"><p class="q">Какой цикл будет бесконечным? Ответь без запуска.</p><div class="opts"><button data-k="a"><code class="choice-code">i = 0
+while i &lt; 5:
+    print(i)</code></button><button data-k="b"><code class="choice-code">i = 0
+while i &lt; 5:
+    i += 1</code></button><button data-k="c"><code class="choice-code">i = 9
+while i &lt; 5:
+    print(i)</code></button></div><div class="why"><b></b>В первом <code>i</code> не меняется. Третий не выполнится ни разу: 9 &lt; 5 сразу ложно.</div></div>
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 total = 0
 n = 1

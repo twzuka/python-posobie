@@ -12,6 +12,13 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
+    <div class="card wide" data-s>
+      <h3>Первый запуск</h3>
+      <p>На Python пишут игры, чат-ботов и программы для расчёта цен. Начнём с кассы. Открой задание «Онбординг. Первые программы» на платформе.</p>
+      <ol><li>В редакторе, где пишут команды, набери <code>print(3 * 20)</code>. Сколько стоят три билета по 20 рублей?</li>
+      <li>Запусти программу. В консоли, где появляются ответы программы, найди <b>60</b>.</li>
+      <li>Замени 3 на 4 и запусти снова. Если видишь старый ответ, проверь, что изменил команду в редакторе и повторил запуск.</li></ol>
+    </div>
     <div class="card" data-s>
       <h3><span class="n">1</span>Алгоритм и программа</h3>
       <p><b>Алгоритм</b> — это точная последовательность действий, которая приводит к цели. Рецепт, инструкция к шкафу из ИКЕА, маршрут до школы — всё это алгоритмы.</p>
@@ -82,22 +89,23 @@ print('Итого:', 150 * 3, 'рублей')
         <tr><td><code>-</code></td><td>вычитание</td><td><code>7 - 2</code></td><td>5</td></tr>
         <tr><td><code>*</code></td><td>умножение</td><td><code>7 * 2</code></td><td>14</td></tr>
         <tr><td><code>/</code></td><td>деление</td><td><code>7 / 2</code></td><td>3.5</td></tr>
-        <tr><td><code>//</code></td><td>целая часть от деления</td><td><code>7 // 2</code></td><td>3</td></tr>
+        <tr><td><code>//</code></td><td>деление с округлением вниз</td><td><code>7 // 2</code></td><td>3</td></tr>
         <tr><td><code>%</code></td><td>остаток от деления</td><td><code>7 % 2</code></td><td>1</td></tr>
         <tr><td><code>**</code></td><td>степень</td><td><code>2 ** 10</code></td><td>1024</td></tr>
       </table></div>
-      <div class="note warn"><b class="t">Осторожно</b>Обычное деление <code>/</code> всегда даёт дробь: <code>10 / 2</code> → <code>5.0</code>, а не <code>5</code>. Дробная часть в Python отделяется <b>точкой</b>, а не запятой.</div>
+      <div class="note warn"><b class="t">Осторожно</b>При делении целых чисел <code>/</code> даёт число типа <code>float</code> даже при делении нацело. <code>10 / 2</code> → <code>5.0</code>, а не <code>5</code>. Дробная часть в Python отделяется <b>точкой</b>, а не запятой.</div>
     </div>
 
     <div class="card" data-s>
       <h3><span class="n">7</span>// и % — как это понять</h3>
+      <p>Для целых чисел <code>//</code> округляет частное вниз, к меньшему целому или оставляет точный целый ответ. Так, <code>-7 // 2</code> даёт <b>−4</b>, потому что −3,5 лежит между −4 и −3.</p>
       <p>Вспомни деление с остатком из младшей школы. Разделим 17 конфет на 5 друзей:</p>
       <div class="analogy"><span class="ico">🍬</span><div>Каждому достанется по <b>3</b> конфеты — это <code>17 // 5</code>. И <b>2</b> конфеты останутся лишними — это <code>17 % 5</code>.</div></div>
       <p>Эти два знака очень часто пригождаются:</p>
       <ul>
         <li><code>n % 2</code> равно 0 — число <b>чётное</b>, равно 1 — <b>нечётное</b>;</li>
         <li><code>n % 10</code> — <b>последняя цифра</b> числа: <code>1234 % 10</code> → 4;</li>
-        <li><code>n // 10</code> — число <b>без последней цифры</b>: <code>1234 // 10</code> → 123;</li>
+        <li><code>n // 10</code> для положительного целого — число <b>без последней цифры</b>: <code>1234 // 10</code> → 123;</li>
         <li>минуты в часы: <code>135 // 60</code> → 2 часа, <code>135 % 60</code> → 15 минут.</li>
       </ul>
     </div>
@@ -151,9 +159,16 @@ print((2 + 3) * 4)
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
+    <div class="card wide" data-s>
+      <h3>Первый запуск</h3>
+      <p>На Python пишут игры, чат-ботов и программы для расчёта цен. Начнём с кассы. Открой задание «Онбординг. Первые программы» на платформе.</p>
+      <ol><li>В редакторе, где пишут команды, набери <code>print(3 * 20)</code>. Сколько стоят три билета по 20 рублей?</li>
+      <li>Запусти программу. В консоли, где появляются ответы программы, найди <b>60</b>.</li>
+      <li>Замени 3 на 4 и запусти снова. Если видишь старый ответ, проверь, что изменил команду в редакторе и повторил запуск.</li></ol>
+    </div>
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 print(7 // 2)
-</pre></div><div class="opts"><button data-k="a">3.5</button><button data-k="b">3</button><button data-k="c">1</button></div><div class="why"><b></b><code>//</code> — целая часть от деления. 7 = 2 · 3 + 1, целая часть — 3. Дробь 3.5 дал бы знак <code>/</code>, а 1 — это остаток <code>%</code>.</div></div>
+</pre></div><div class="opts"><button data-k="a">3.5</button><button data-k="b">3</button><button data-k="c">1</button></div><div class="why"><b></b><code>//</code> — деление с округлением вниз. 7 = 2 · 3 + 1, целая часть — 3. Дробь 3.5 дал бы знак <code>/</code>, а 1 — это остаток <code>%</code>.</div></div>
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 print('5 * 2', 5 * 2)
 </pre></div><div class="opts"><button data-k="a">10 10</button><button data-k="b">5 * 2 10</button><button data-k="c">5 * 25 * 2</button></div><div class="why"><b></b>Первый аргумент в кавычках — это текст, он печатается как есть. Второй — вычисление, получается 10. Между ними пробел.</div></div>
@@ -177,7 +192,7 @@ print(17 % 5)
         <li>Код выполняется сверху вниз, пишется с начала строки, буква в букву.</li>
         <li><code>print()</code> печатает аргументы; несколько аргументов разделяются запятой и печатаются через пробел.</li>
         <li>Текст — в кавычках, числа и вычисления — без.</li>
-        <li><code>/</code> даёт дробь, <code>//</code> — целую часть, <code>%</code> — остаток, <code>**</code> — степень.</li>
+        <li><code>/</code> для целых даёт <code>float</code>, <code>//</code> округляет частное вниз, <code>%</code> — остаток, <code>**</code> — степень.</li>
       </ul>
     </div>
   </div>

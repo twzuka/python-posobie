@@ -54,20 +54,25 @@ from random import randint
 dice = randint(1, 6)
 print('На кубике выпало:', dice)
 </pre><div class="out">На кубике выпало: 4</div></div>
-      <p>При каждом запуске число будет разным — у тебя может выпасть не 4.</p>
+      <p>Может выпасть любое число из диапазона. Даже две четвёрки подряд возможны.</p>
       <div class="note warn"><b class="t">Не перепутай</b>В <code>randint(1, 6)</code> число 6 <b>может</b> выпасть. А в <code>range(1, 6)</code> последнее число не входит. Это разные функции с разными правилами.</div>
     </div>
 
     <div class="card" data-s>
       <h3><span class="n">4</span>Где пригодится random</h3>
-      <p><b>Жеребьёвка</b> — случайная пара команд:</p>
+      <p><b>Жеребьёвка</b> — случайная пара разных команд. Если второй номер совпал с первым, разыграем только его ещё раз. С одной командой такой цикл никогда бы не закончился.</p>
       <div class="cb"><pre>
 from random import randint
 
 total = int(input('Сколько команд? '))
-team1 = randint(1, total)
-team2 = randint(1, total)
-print('Играют команды', team1, 'и', team2)
+if total < 2:
+    print('Нужны хотя бы две команды')
+else:
+    team1 = randint(1, total)
+    team2 = randint(1, total)
+    while team2 == team1:
+        team2 = randint(1, total)
+    print('Играют команды', team1, 'и', team2)
 </pre></div>
       <p><b>Распределение по командам</b> — каждому игроку случайная команда 1 или 2:</p>
       <div class="cb"><pre>
@@ -87,9 +92,9 @@ while name != 'off':
         <tr><th>Функция</th><th>Что делает</th></tr>
         <tr><td><code>time()</code></td><td>сколько секунд прошло с 1 января 1970 года — огромное дробное число</td></tr>
         <tr><td><code>sleep(сек)</code></td><td>ставит программу на паузу на указанное число секунд</td></tr>
-        <tr><td><code>round(x, n)</code></td><td>округляет до n знаков после точки (встроенная, подключать не нужно)</td></tr>
+        <tr><td><code>round(x, n)</code></td><td>округляет до n знаков после точки. Это встроенная функция. Она не дописывает нули для вывода</td></tr>
       </table></div>
-      <p>Само число из <code>time()</code> бесполезно, но <b>разница</b> двух таких чисел — это сколько секунд прошло между ними:</p>
+      <p>Для секундомера нужна <b>разница</b> двух таких чисел — это сколько секунд прошло между ними:</p>
       <div class="cb"><pre>
 from time import time, sleep
 
@@ -144,7 +149,7 @@ print('Старт!')
         "start":"Компьютер загадывает случайное число. Допустим, выпало 7. Игрок пробует 5, потом 8, потом 7.",
         "steps":[
           {"line":1,"note":"Подключаем функцию <code>randint</code> из модуля <code>random</code>."},
-          {"line":3,"set":{"secret":"7"},"note":"<code>randint(1, 10)</code> вернула случайное число — в этот раз 7. При другом запуске будет другое."},
+          {"line":3,"set":{"secret":"7"},"note":"<code>randint(1, 10)</code> вернула случайное число — в этот раз 7. При новом запуске может выпасть и 7, и другое число."},
           {"line":4,"set":{"guess":"5"},"out":"⌨ Угадай число от 1 до 10: 5","note":"Первая попытка — 5."},
           {"line":5,"note":"5 != 7? Да — в цикл."},
           {"line":6,"note":"5 &lt; 7? Да."},
@@ -183,7 +188,7 @@ print('Старт!')
           {"line":6,"set":{"start":"1000.25"},"note":"Засекаем момент старта. На самом деле <code>time()</code> вернёт что-то вроде 1761650000.25, но важна только разница."},
           {"line":7,"out":"⌨ Enter — стоп","note":"Программа ждёт, пока тренер нажмёт Enter. В это время пловец плывёт."},
           {"line":8,"set":{"end":"1012.75"},"note":"Засекаем момент остановки — на 12,5 секунды позже."},
-          {"line":9,"out":"Время: 12.5 с","note":"1012.75 − 1000.25 = 12.5 секунды. <code>round</code> оставил 2 знака после точки."}
+          {"line":9,"out":"Время: 12.5 с","note":"1012.75 − 1000.25 = 12.5 секунды. <code>round</code> округляет до сотых. Лишний ноль при печати не добавляется, поэтому видим 12.5."}
         ]}</script>
       </div>
     </div>
@@ -208,7 +213,7 @@ print('Старт!')
 print(round(3.14159, 2))
 </pre></div><div class="opts"><button data-k="a">3.14</button><button data-k="b">3.1</button><button data-k="c">3</button></div><div class="why"><b></b>Второй аргумент — число знаков после точки: два.</div></div>
         <div class="quiz" data-answer="c"><p class="q">Что делает <code>sleep(3)</code>?</p><div class="opts"><button data-k="a">возвращает 3</button><button data-k="b">выключает компьютер через 3 секунды</button><button data-k="c">ставит программу на паузу на 3 секунды</button></div><div class="why"><b></b>Программа «засыпает» на указанное число секунд, потом продолжает работу.</div></div>
-        <div class="quiz" data-answer="b"><p class="q">Как узнать, сколько секунд прошло между двумя моментами?</p><div class="opts"><button data-k="a">напечатать time()</button><button data-k="b">вычесть: end − start</button><button data-k="c">sleep(end)</button></div><div class="why"><b></b>Одно значение <code>time()</code> бесполезно, важна разница между концом и началом.</div></div>
+        <div class="quiz" data-answer="b"><p class="q">Как узнать, сколько секунд прошло между двумя моментами?</p><div class="opts"><button data-k="a">напечатать time()</button><button data-k="b">вычесть: end − start</button><button data-k="c">sleep(end)</button></div><div class="why"><b></b>Запомни время старта, затем вычти его из времени финиша.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Свой файл назвали <code>random.py</code>. Что будет?</p><div class="opts"><button data-k="a">import random подключит твой файл вместо настоящего модуля</button><button data-k="b">ничего страшного</button><button data-k="c">Python переименует файл сам</button></div><div class="why"><b></b>Python сначала ищет модуль рядом с программой. Не называй файлы как модули стандартной библиотеки.</div></div>
       </div>
     </div>
@@ -218,7 +223,7 @@ print(round(3.14159, 2))
       <ul>
         <li>Стандартная библиотека — встроенные команды плюс модули, которые нужно подключать.</li>
         <li><code>import random</code> → <code>random.randint()</code>; <code>from random import randint</code> → <code>randint()</code>.</li>
-        <li><code>randint(a, b)</code> — случайное целое, обе границы включительно; <code>random()</code> — дробь от 0 до 1.</li>
+        <li><code>randint(a, b)</code> — случайное целое, обе границы включительно; <code>random()</code> — число от 0 включительно до 1 исключительно.</li>
         <li><code>time()</code> — текущее время в секундах; разница двух значений — сколько прошло. <code>sleep(сек)</code> — пауза.</li>
         <li><code>round(x, n)</code> — округление до n знаков после точки.</li>
       </ul>

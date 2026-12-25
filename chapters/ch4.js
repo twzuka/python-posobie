@@ -40,10 +40,10 @@ mass = int(input('Вес чемодана: '))
 
     <div class="card" data-s>
       <h3><span class="n">3</span>Что можно вкладывать</h3>
-      <p>Внутрь другой команды можно положить только ту, что <b>возвращает значение</b> — выдаёт результат, который можно использовать дальше.</p>
+      <p>Вложить один вызов в другой можно. Проверь, подходит ли результат внутреннего вызова внешней команде.</p>
       <div class="tbl-wrap"><table class="tbl">
-        <tr><th>Возвращают значение</th><th>Не возвращают</th></tr>
-        <tr><td><code>input()</code> — строку<br><code>int()</code>, <code>str()</code> — новое значение<br><code>len()</code>, <code>find()</code> — число<br><code>lower()</code> — строку<br><code>5 * 3</code> — число</td><td><code>print()</code> — просто печатает и ничего не отдаёт</td></tr>
+        <tr><th>Дают данные для работы</th><th>Возвращает None</th></tr>
+        <tr><td><code>input()</code> — строку<br><code>int()</code>, <code>str()</code> — новое значение<br><code>len()</code>, <code>find()</code> — число<br><code>lower()</code> — строку<br><code>5 * 3</code> — число</td><td><code>print()</code> — печатает и возвращает <code>None</code></td></tr>
       </table></div>
       <p>Если вложить <code>print</code>, получится странное: <code>print(print('a'))</code> напечатает <code>a</code>, а потом <code>None</code> — «ничего».</p>
     </div>
@@ -85,13 +85,13 @@ print('Символов:', good + bad + ideas)
     <div class="card" data-s>
       <h3><span class="n">6</span>Комментарии</h3>
       <p><b>Комментарий</b> — пояснение в коде, которое Python пропускает. Он нужен людям, а не компьютеру.</p>
-      <p>Однострочный комментарий начинается с <code>#</code>. Всё, что правее решётки, Python не выполняет:</p>
+      <p>В <code>print('#1')</code> решётка внутри строки, на экране появится #1. Вне строки с <code>#</code> начинается комментарий до конца строки.</p>
       <div class="cb"><pre>
 price = int(input('Стоимость путёвки: '))
 # кэшбэк — 5% от стоимости
 print('Кэшбэк:', price * 0.05)  # 0.05 это 5%
 </pre></div>
-      <p>Длинное пояснение в начале программы пишут в тройных кавычках:</p>
+      <p>Тройные кавычки создают строку, которая может занять несколько строк кода. В начале файла такая строка может служить описанием программы. Для комментария из нескольких строк ставь <code>#</code> в начале каждой.</p>
       <div class="cb"><pre>
 '''
 Программа считает, сколько монет по 10 и по 1 рублю
@@ -183,8 +183,8 @@ print(len('abc' + 'de'))
         <div class="quiz" data-answer="a"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 # print('A')
 print('B')  # print('C')
-</pre></div><div class="opts"><button data-k="a">B</button><button data-k="b">A B C</button><button data-k="c">B C</button></div><div class="why"><b></b>Всё правее <code>#</code> — комментарий. Выполнится только <code>print('B')</code>.</div></div>
-        <div class="quiz" data-answer="c"><p class="q">Какую команду бессмысленно вкладывать в другую?</p><div class="opts"><button data-k="a">input()</button><button data-k="b">len()</button><button data-k="c">print()</button></div><div class="why"><b></b><code>print</code> ничего не возвращает, у него нет результата, который можно передать дальше.</div></div>
+</pre></div><div class="opts"><button data-k="a">B</button><button data-k="b">A B C</button><button data-k="c">B C</button></div><div class="why"><b></b>В этом примере всё правее <code>#</code> — комментарий. Выполнится только <code>print('B')</code>.</div></div>
+        <div class="quiz" data-answer="c"><p class="q">Какой вызов после печати возвращает None?</p><div class="opts"><button data-k="a">input()</button><button data-k="b">len()</button><button data-k="c">print()</button></div><div class="why"><b></b><code>print()</code> возвращает <code>None</code>. Напечатанный текст туда не попадает.</div></div>
       </div>
     </div>
 
@@ -192,9 +192,9 @@ print('B')  # print('C')
       <h3>Коротко о главе</h3>
       <ul>
         <li>Одну команду можно вложить в другую: <code>int(input())</code>. Выполняются изнутри наружу.</li>
-        <li>Вкладывать можно команды, которые возвращают значение. <code>print</code> — нельзя.</li>
+        <li>Внутренний <code>print()</code> вернёт <code>None</code>, поэтому обычно печать оставляют на конец.</li>
         <li>Короткий код хорош, пока он понятный. Не больше двух-трёх вложений в строке.</li>
-        <li><code>#</code> — комментарий на одну строку, <code>'''…'''</code> — длинное пояснение.</li>
+        <li><code>#</code> — комментарий на одну строку, <code>'''…'''</code> — запись строки в тройных кавычках.</li>
       </ul>
     </div>
   </div>

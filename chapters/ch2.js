@@ -110,7 +110,7 @@ score = score + 5
       <p><b>Правила</b> — без них будет ошибка:</p>
       <ul>
         <li>можно использовать буквы, цифры и знак <code>_</code>;</li>
-        <li>имя <b>не может начинаться с цифры</b>;</li>
+        <li>начни с буквы или <code>_</code>. Имена <code>age</code> и <code>Age</code> разные. Ключевые слова Python, например <code>if</code> и <code>for</code>, заняты языком. Имя <code>print</code> допустимо, но тогда ты перекроешь команду печати;</li>
         <li>пробелы нельзя — вместо них <code>_</code>;</li>
         <li>большие и маленькие буквы различаются: <code>Age</code> и <code>age</code> — две разные переменные.</li>
       </ul>
@@ -168,7 +168,8 @@ print('Привет,', name)
     </div>
 
     <div class="card" data-s>
-      <h3><span class="n">8</span>Из текста в число: int(), float(), str()</h3>
+      <h3><span class="n">8</span>Преобразование типов с помощью int(), float(), str()</h3>
+      <p>Сравни <code>int(' -5 ')</code> → −5 и <code>int('+5')</code> → 5. Готовое число <code>int(3.9)</code> даёт 3, а <code>int(-3.9)</code> даёт −3. Дробная часть отбрасывается в сторону нуля. В строке <code>'3.9'</code> есть точка, поэтому сначала понадобится <code>float()</code>. Обратный путь в текст даёт <code>str(5)</code> → <code>'5'</code>.</p>
       <p>Чтобы считать с введёнными числами, строку нужно превратить в число:</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Функция</th><th>Делает</th><th>Пример</th></tr>
@@ -217,7 +218,7 @@ print('Через 5 лет тебе будет', age + 5)
         <div class="err-item"><div class="msg">NameError: name 'scor' is not defined</div><div class="body"><p><b>Почему</b>Опечатка в имени, или переменную используют раньше, чем создали. Python читает сверху вниз и про неё ещё не знает.</p><p><b>Как исправить</b>Проверь имя буква в букву и что присваивание стоит <b>выше</b>.</p></div></div>
         <div class="err-item"><div class="msg">NameError: name 'Привет' is not defined</div><div class="body"><p><b>Код</b><code>print(Привет)</code></p><p><b>Почему</b>Забыли кавычки — Python решил, что <code>Привет</code> это имя переменной.</p><p><b>Как исправить</b><code>print('Привет')</code>.</p></div></div>
         <div class="err-item"><div class="msg">TypeError: can only concatenate str (not "int") to str</div><div class="body"><p><b>Код</b><code>print('Итого: ' + 5)</code> или <code>input()</code> без <code>int()</code>, а потом <code>+ 1</code></p><p><b>Почему</b>Складывают строку и число.</p><p><b>Как исправить</b>Переведи строку в число через <code>int()</code> или число в строку через <code>str()</code>. Либо передай в <code>print</code> через запятую.</p></div></div>
-        <div class="err-item"><div class="msg">ValueError: invalid literal for int() with base 10: '250 руб'</div><div class="body"><p><b>Почему</b><code>int()</code> умеет переводить только строку из цифр. Буквы, пробелы, дробь <code>'3.5'</code> или пустой ввод <code>''</code> дадут эту ошибку.</p><p><b>Как исправить</b>Вводи только цифры. Для дробей используй <code>float()</code>.</p></div></div>
+        <div class="err-item"><div class="msg">ValueError: invalid literal for int() with base 10: '250 руб'</div><div class="body"><p><b>Почему</b>В строке для <code>int()</code> допустимы знак + или − и пробелы по краям. Буквы, пустая строка и запись <code>'3.5'</code> не подходят.</p><p><b>Как исправить</b>Убери «руб». Для дробной цены используй <code>float('3.5')</code>.</p></div></div>
         <div class="err-item"><div class="msg">SyntaxError: invalid decimal literal</div><div class="body"><p><b>Код</b><code>1st = 5</code></p><p><b>Почему</b>Имя переменной начинается с цифры.</p><p><b>Как исправить</b>Назови иначе: <code>first = 5</code>.</p></div></div>
       </div>
     </div>
@@ -260,7 +261,7 @@ print(int('12') + 3)
         <li><code>x += 1</code> — коротко от <code>x = x + 1</code>.</li>
         <li>Имя: буквы, цифры, <code>_</code>, не с цифры, без пробелов. Лучше понятные английские слова.</li>
         <li>Типы: <code>int</code> — целое, <code>float</code> — дробь, <code>str</code> — текст.</li>
-        <li><code>input()</code> всегда возвращает строку. Для вычислений оборачивай в <code>int()</code>.</li>
+        <li><code>input()</code> всегда возвращает строку. Для целого числа используй <code>int()</code>, для дробного — <code>float()</code>.</li>
       </ul>
     </div>
   </div>

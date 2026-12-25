@@ -189,6 +189,29 @@ elif x > 0:
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Какие проверки пройдёт покупатель?</h3>
+      <p>Возьми <code>price = 600</code> и <code>card = 'да'</code>. Проследи каждый путь от начала до конца, затем запусти три варианта отдельно с этими двумя строками в начале.</p>
+      <div class="paths"><div><h4>Два if</h4><p class="route-map">Сумма ≥ 500? → да → скидка ↘<br>Нет или уже дали скидку → карта? → да → бонус</p><div class="cb"><pre>
+if price &gt;= 500:
+    print('Скидка')
+if card == 'да':
+    print('Бонус')
+</pre></div><p>Обе проверки независимы. Будут скидка и бонус.</p></div><div><h4>Цепочка</h4><p class="route-map">Сумма ≥ 500? → да → скидка → конец<br>Нет ↓ карта? → да → бонус, нет → полная цена</p><div class="cb"><pre>
+if price &gt;= 500:
+    print('Скидка')
+elif card == 'да':
+    print('Бонус')
+else:
+    print('Полная цена')
+</pre></div><p>Только скидка. После первого совпадения остальные ветки пропускаются.</p></div><div><h4>Вложенная проверка</h4><p class="route-map">Сумма ≥ 500? → нет → конец<br>Да ↓ карта? → да → подарок</p><div class="cb"><pre>
+if price &gt;= 500:
+    if card == 'да':
+        print('Подарок')
+</pre></div><p>Только подарок. При 400 с картой сюда даже не дойдём. Какие два варианта всё ещё дают бонус?</p></div></div>
+      <p>Теперь попробуй 600 без карты. В каких случаях на экране вообще ничего не будет?</p>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">

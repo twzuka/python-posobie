@@ -94,7 +94,7 @@ exitonclick()`)}
           </div>
           <figcaption id="signal-caption" aria-live="polite"></figcaption>
         </figure>
-        <p>В функции <code>lamp</code> параметр <code>y</code> задаёт высоту, <code>name</code> хранит русское название сигнала, а <code>paint</code> — цвет для Turtle.</p>
+        <p>В <code>lamp</code> передаём выбранный цвет через <code>signal</code>. Параметр <code>y</code> задаёт высоту, <code>name</code> хранит русское название сигнала, а <code>paint</code> — цвет для Turtle.</p>
         <div class="note tip"><b class="t">Предскажи результат</b>Попробуй ввести «желтый» через е. В программе ниже <code>replace("ё", "е")</code> приводит оба варианта к одинаковому написанию.</div>
       </div>
       <div class="card wide" data-s>
@@ -102,7 +102,7 @@ exitonclick()`)}
         <div class="vs"><div>
         ${code(`from turtle import *
 
-def lamp(y, name, paint):
+def lamp(y, name, paint, signal):
     penup()
     goto(0, y)
     if signal == name:
@@ -114,10 +114,10 @@ signal = input("Цвет светофора? ")
 signal = signal.strip().lower()
 signal = signal.replace("ё", "е")
 
-if signal in ("красный", "желтый", "зеленый"):
-    lamp(70, "красный", "red")
-    lamp(0, "желтый", "yellow")
-    lamp(-70, "зеленый", "green")
+if signal == "красный" or signal == "желтый" or signal == "зеленый":
+    lamp(70, "красный", "red", signal)
+    lamp(0, "желтый", "yellow", signal)
+    lamp(-70, "зеленый", "green", signal)
 else:
     print("Такого сигнала нет")
 

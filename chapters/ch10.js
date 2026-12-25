@@ -140,7 +140,7 @@ print(result)
         <tr><td>Можно сохранить в переменную</td><td class="bad">нет (будет None)</td><td class="ok">да</td></tr>
         <tr><td>Можно использовать в if и расчётах</td><td class="bad">нет</td><td class="ok">да</td></tr>
       </table></div>
-      <p>Частая ошибка — функция печатает результат, но не возвращает его:</p>
+      <p>Частая ошибка — функция печатает результат, и возвращает None вместо числа.</p>
       <div class="cb"><pre>
 def double(n):
     print(n * 2)
@@ -230,6 +230,24 @@ None</div></div>
       </div>
     </div>
 
+    <div class="card wide" data-s>
+      <h3>Откуда берётся число?</h3>
+      <p>Угадай две цены. В первой функции <code>price</code> читается снаружи. Во второй цена передаётся явно, поэтому её легко поменять для одного заказа.</p>
+      <div class="cb"><pre>
+price = 20
+
+def cost(count):
+    return count * price
+
+def total(count, unit_price):
+    return count * unit_price
+
+print(cost(3))
+print(total(3, 25))
+</pre></div>
+      <p>Ответы 60 и 75. Поменяй внешнюю цену на 10. Изменится только первый ответ. При вызове <code>total(3)</code> возникнет <code>TypeError</code>. Сравни число аргументов в вызове с двумя параметрами в определении.</p>
+    </div>
+
     <div class="wide" data-quizset data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
@@ -249,7 +267,7 @@ def double(n):
 
 x = double(5)
 print(x)
-</pre></div><div class="opts"><button data-k="a">10, потом None</button><button data-k="b">10, потом 10</button><button data-k="c">ошибка</button></div><div class="why"><b></b>Функция печатает 10, но ничего не возвращает, поэтому в <code>x</code> попадает <code>None</code>.</div></div>
+</pre></div><div class="opts"><button data-k="a">10, потом None</button><button data-k="b">10, потом 10</button><button data-k="c">ошибка</button></div><div class="why"><b></b>Функция печатает 10, и возвращает <code>None</code>, поэтому в <code>x</code> попадает <code>None</code>.</div></div>
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 def check(age):
     if age >= 12:

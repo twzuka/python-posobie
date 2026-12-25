@@ -76,8 +76,9 @@ greet('Маша')  # из модуля tools
     </div>
 
     <div class="card" data-s>
-      <h3><span class="n">5</span>В модуле — только функции</h3>
-      <p>При <code>import</code> Python <b>выполняет весь файл модуля</b>. Команды <code>def</code> просто запоминают функции, а вот <code>print</code> или <code>input</code> вне функций сработают сразу.</p>
+      <h3><span class="n">5</span>Что произойдёт при импорте</h3>
+      <p><b>Папка проекта</b> содержит два соседних файла. Проследи путь вопроса и ответа.</p><div class="route-map"><code>main.py</code> → <code>tools.greet(user)</code> → <code>tools.py</code> → <code>return</code> → <code>main.py</code></div>
+      <p>При первом <code>import tools</code> в этом запуске Python выполняет команды файла <code>tools.py</code> сверху вниз. При повторном импорте использует уже загруженный модуль. В нём можно хранить импорты, функции и константы вроде <code>PRICE = 50</code> (значение договорились не менять). Команды <code>def</code> просто запоминают функции, а вот <code>print</code> или <code>input</code> вне функций сработают сразу.</p>
       <div class="cb"><div class="fname">tools.py</div><pre>
 def greet(name):
     return 'Привет, ' + name + '!'
@@ -138,7 +139,7 @@ print('Проверка:', greet('тест'))  # лишнее!
     </div>
 
     <div class="card wide" data-s>
-      <h3><span class="n">7</span>Проект: автоответчик кружка робототехники</h3>
+      <h3><span class="n">7</span>Пример для тренировки. Автоответчик кружка робототехники</h3>
       <p>Программа принимает вопрос, понимает, о чём он, и печатает ответ. Всё, что работает с вопросами, выносим в модуль <code>replies</code>.</p>
       <div class="vs">
         <div><div class="cb"><div class="fname">replies.py</div><pre>
@@ -208,7 +209,7 @@ else:
           {"line":10,"note":"Модуль подключён, продолжаем main.py. Вызываем <code>tools.greet('Маша')</code>."},
           {"line":2,"set":{"name":"'Маша'"},"note":"Снова в функции, теперь <code>name = 'Маша'</code>."},
           {"line":3,"note":"Возвращает <code>'Привет, Маша!'</code>."},
-          {"line":10,"set":{"name":null},"out":"Привет, Маша!","note":"Вот что мы хотели. Вывод: в модуле держим только функции."}
+          {"line":10,"set":{"name":null},"out":"Привет, Маша!","note":"Вот что мы хотели. Проверочный вызов лучше перенести в основную программу."}
         ]}</script>
       </div>
     </div>
@@ -221,7 +222,7 @@ else:
         <div class="err-item"><div class="msg">NameError: name 'get_topic' is not defined</div><div class="body"><p><b>Почему</b>Подключили <code>import replies</code>, а функцию вызывают без имени модуля.</p><p><b>Как исправить</b>Пиши <code>replies.get_topic(…)</code> или подключай так: <code>from replies import get_topic</code>.</p></div></div>
         <div class="err-item"><div class="msg">SyntaxError: invalid syntax  (import bot-answers)</div><div class="body"><p><b>Почему</b>В имени модуля дефис: Python читает его как минус.</p><p><b>Как исправить</b>Переименуй файл в <code>bot_answers.py</code> и пиши <code>import bot_answers</code>.</p></div></div>
         <div class="err-item"><div class="msg">ModuleNotFoundError: No module named 'tools.py'; 'tools' is not a package</div><div class="body"><p><b>Почему</b>Написали <code>import tools.py</code> — с расширением.</p><p><b>Как исправить</b>В <code>import</code> имя пишется без <code>.py</code>: <code>import tools</code>.</p></div></div>
-        <div class="err-item"><div class="msg">При запуске печатается что-то лишнее</div><div class="body"><p><b>Почему</b>В модуле остались команды вне функций — они выполняются при <code>import</code>.</p><p><b>Как исправить</b>Оставь в модуле только <code>def</code>, а проверочные вызовы перенеси в главную программу.</p></div></div>
+        <div class="err-item"><div class="msg">При запуске печатается что-то лишнее</div><div class="body"><p><b>Почему</b>В модуле остались команды вне функций — они выполняются при <code>import</code>.</p><p><b>Как исправить</b>Проверочные вызовы и диалог с пользователем перенеси в главную программу.</p></div></div>
       </div>
     </div>
 
@@ -232,7 +233,7 @@ else:
         <div class="quiz" data-answer="c"><p class="q">Модуль сохранён в файле <code>shop_prices.py</code>. Как его подключить?</p><div class="opts"><button data-k="a">import shop_prices.py</button><button data-k="b">import "shop_prices"</button><button data-k="c">import shop_prices</button></div><div class="why"><b></b>В <code>import</code> пишем имя файла без расширения и без кавычек.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Подключили <code>import tools</code>. Как вызвать из него функцию <code>square</code>?</p><div class="opts"><button data-k="a">tools.square(5)</button><button data-k="b">square(5)</button><button data-k="c">square.tools(5)</button></div><div class="why"><b></b>Сначала имя модуля, потом точка и имя функции.</div></div>
         <div class="quiz" data-answer="b"><p class="q">Какое имя подходит для модуля?</p><div class="opts"><button data-k="a">мои функции.py</button><button data-k="b">my_functions.py</button><button data-k="c">my-functions.py</button></div><div class="why"><b></b>Латиница, без пробелов и дефисов. Подчёркивание можно.</div></div>
-        <div class="quiz" data-answer="c"><p class="q">В модуле есть строка <code>print('Привет')</code> вне функций. Что будет при <code>import</code>?</p><div class="opts"><button data-k="a">ничего, print в модулях не работает</button><button data-k="b">ошибка</button><button data-k="c">«Привет» напечатается сразу при подключении</button></div><div class="why"><b></b>При <code>import</code> выполняется весь файл модуля. Поэтому в модуле держат только функции.</div></div>
+        <div class="quiz" data-answer="c"><p class="q">В модуле есть строка <code>print('Привет')</code> вне функций. Что будет при <code>import</code>?</p><div class="opts"><button data-k="a">ничего, print в модулях не работает</button><button data-k="b">ошибка</button><button data-k="c">«Привет» напечатается сразу при подключении</button></div><div class="why"><b></b>При первом импорте выполняются команды верхнего уровня, в том числе этот вызов печати.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Для чего нужна mind map?</p><div class="opts"><button data-k="a">разбить идею проекта на части и спланировать работу</button><button data-k="b">ускорить программу</button><button data-k="c">найти ошибки в коде</button></div><div class="why"><b></b>Ментальная карта помогает увидеть, из каких частей состоит проект и какие функции нужны.</div></div>
       </div>
     </div>
@@ -244,7 +245,7 @@ else:
         <li>Модуль и главная программа лежат в одной папке.</li>
         <li>Вызов: <code>модуль.функция()</code>. С <code>from модуль import функция</code> — просто <code>функция()</code>, лучше с комментарием.</li>
         <li>Имя модуля — латиницей, через <code>_</code>, не как у стандартных модулей.</li>
-        <li>При <code>import</code> выполняется весь модуль, поэтому в нём — только функции.</li>
+        <li>При первом импорте выполняются команды модуля. Запуск диалога оставляй в главной программе.</li>
         <li>Mind map помогает разбить проект на части до того, как писать код.</li>
       </ul>
     </div>

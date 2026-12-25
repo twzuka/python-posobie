@@ -101,7 +101,7 @@ print('Спасибо, что выбрали нас!')
       <p>Правила записи:</p>
       <ul>
         <li>после условия ставится <b>двоеточие</b> <code>:</code>;</li>
-        <li>команды внутри <code>if</code> пишутся с <b>отступом в 4 пробела</b> (или <kbd>Tab</kbd>);</li>
+        <li>команды внутри <code>if</code> пишутся с одинаковым отступом на одном уровне. Обычно берут <b>4 пробела</b>. Не смешивай пробелы и табуляцию;</li>
         <li>строка без отступа уже не относится к <code>if</code> и выполняется всегда.</li>
       </ul>
     </div>
@@ -168,6 +168,13 @@ else:
         <div class="err-item"><div class="msg">TypeError: '&gt;' not supported between instances of 'str' and 'int'</div><div class="body"><p><b>Код</b><code>age = input()</code>, потом <code>if age &gt; 12:</code></p><p><b>Почему</b>Строку нельзя сравнивать с числом на больше-меньше.</p><p><b>Как исправить</b><code>age = int(input())</code>.</p></div></div>
         <div class="err-item"><div class="msg">Ошибки нет, но условие никогда не срабатывает</div><div class="body"><p><b>Код</b><code>if input() == 5:</code></p><p><b>Почему</b><code>input</code> возвращает строку <code>'5'</code>, а <code>'5' == 5</code> всегда False. Или ответ ввели с большой буквы.</p><p><b>Как исправить</b>Сравнивай строку со строкой (<code>== '5'</code>) или число с числом (<code>int(input()) == 5</code>). Для текста используй <code>.lower()</code>.</p></div></div>
       </div>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Когда нужны оба условия</h3>
+      <p>«Дай скидку, если есть карта и сумма покупки от 500 рублей». Переведи «от» как <code>&gt;=</code>, «и» как <code>and</code>. Получится <code>card == 'да' and price &gt;= 500</code>. Что изменится, если достаточно карты или большой покупки?</p>
+      <table><thead><tr><th scope="col">Есть карта</th><th scope="col">Сумма ≥ 500</th><th scope="col">and (оба)</th><th scope="col">or (хотя бы одно)</th></tr></thead><tbody><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr></tbody></table>
+      <p>При ответе «да» сравни 499, 500 и 501. Для <code>and</code> скидка появляется ровно на 500. При «нет» и 500 работает только <code>or</code>.</p>
     </div>
 
     <div class="wide" data-quizset data-s>

@@ -124,6 +124,14 @@ for attempt in range(3):
 
     <div class="card wide" data-s>
       <h3><span class="n">7</span>Конструкции внутри друг друга</h3>
+      <p>Представь дом с двумя рядами окон. Сколько раз сработает печать? Проследи, как при каждом новом <code>i</code> счётчик <code>j</code> снова начинает с нуля.</p>
+      <div class="cb"><pre>
+for i in range(2):
+    for j in range(3):
+        print(i, j)
+</pre></div>
+      <table><thead><tr><th scope="col">Ряд i</th><th scope="col">Столбец 0</th><th scope="col">Столбец 1</th><th scope="col">Столбец 2</th></tr></thead><tbody><tr><td>0</td><td>0 0</td><td>0 1</td><td>0 2</td></tr><tr><td>1</td><td>1 0</td><td>1 1</td><td>1 2</td></tr></tbody></table>
+      <p>Читай таблицу слева направо по рядам. Консоль выведет каждую пару на новой строке. Всего 2 × 3 = 6 повторов внутреннего действия. Позже в Turtle на месте печати будет рисунок окна.</p>
       <p>Циклы и условия можно вкладывать как угодно: <code>if</code> в <code>for</code>, <code>for</code> в <code>while</code>. Пример — меню с игрой «Угадай число»:</p>
       <div class="cb"><pre>
 action = input('game — играть, off — выход: ')
