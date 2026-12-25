@@ -8,7 +8,7 @@ const turtleLesson = (() => {
   function trace(title, source, start, steps, frames) {
     const data = {code:source.split('\n'), start, steps, frames};
     return `<div class="wide" data-s><div class="stepper">
-      <div class="st-top"><h3>${title}</h3><span class="st-badge">Запусти по шагам</span></div>
+      <div class="st-top"><h3>${title}</h3><span class="st-badge">Разбор по шагам</span></div>
       <div class="st-body">
         <div class="st-code"></div>
         <div class="st-side">

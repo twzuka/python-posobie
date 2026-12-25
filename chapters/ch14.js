@@ -106,9 +106,10 @@ exitonclick()`)}
       </div>
       <div class="card wide practice" id="turtle-circles" data-s>
         <h3><span class="n">5</span>Практика. Два иллюминатора</h3>
-      <h4>Что помнит черепашка</h4>
+      <p>На платформе заверши рисунок командой <code>exitonclick()</code>. Даже если картинка уже видна, эта строка нужна для автопроверки.</p>
+        <h4>Что помнит черепашка</h4>
         <p>Начни в (0, 0) лицом вправо с опущенным пером. Двигайся по таблице сверху вниз. Какой командой можно изменить место без линии?</p>
-        <table><thead><tr><th scope="col">Команда</th><th scope="col">x, y</th><th scope="col">Куда смотрит</th><th scope="col">Перо</th><th scope="col">Цвет</th></tr></thead><tbody><tr><td>color("blue")</td><td>0, 0</td><td>→ вправо</td><td>внизу</td><td>синий</td></tr><tr><td>penup()</td><td>0, 0</td><td>→ вправо</td><td>вверху</td><td>синий</td></tr><tr><td>goto(0, -30)</td><td>0, −30</td><td>→ вправо</td><td>вверху</td><td>синий</td></tr><tr><td>pendown()</td><td>0, −30</td><td>→ вправо</td><td>внизу</td><td>синий</td></tr><tr><td>circle(30)</td><td>0, −30</td><td>→ вправо</td><td>внизу</td><td>синий</td></tr></tbody></table>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Команда</th><th scope="col">x, y</th><th scope="col">Куда смотрит</th><th scope="col">Перо</th><th scope="col">Цвет</th></tr></thead><tbody><tr><td>color("blue")</td><td>0, 0</td><td>→ вправо</td><td>внизу</td><td>синий</td></tr><tr><td>penup()</td><td>0, 0</td><td>→ вправо</td><td>вверху</td><td>синий</td></tr><tr><td>goto(0, -30)</td><td>0, −30</td><td>→ вправо</td><td>вверху</td><td>синий</td></tr><tr><td>pendown()</td><td>0, −30</td><td>→ вправо</td><td>внизу</td><td>синий</td></tr><tr><td>circle(30)</td><td>0, −30</td><td>→ вправо</td><td>внизу</td><td>синий</td></tr></tbody></table></div>
         <p>Центр круга на 30 шагов слева по ходу движения. При старте вправо он окажется в (0, 0). Если в той же точке старта смотреть вверх, центр сместится в (−30, −30).</p>
         <div class="vs">
           <div>

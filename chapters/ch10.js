@@ -137,10 +137,10 @@ print(result)
       <div class="tbl-wrap"><table class="tbl">
         <tr><th></th><th><code>print</code> в функции</th><th><code>return</code></th></tr>
         <tr><td>Что делает</td><td>показывает на экране</td><td>отдаёт значение программе</td></tr>
-        <tr><td>Можно сохранить в переменную</td><td class="bad">нет (будет None)</td><td class="ok">да</td></tr>
-        <tr><td>Можно использовать в if и расчётах</td><td class="bad">нет</td><td class="ok">да</td></tr>
+        <tr><td>Что сохранит переменная при вызове</td><td>None, если только печатать</td><td>значение после return</td></tr>
+        <tr><td>Можно прибавить 1 к результату?</td><td>К None нельзя</td><td>Да, если вернули число</td></tr>
       </table></div>
-      <p>Частая ошибка — функция печатает результат, и возвращает None вместо числа.</p>
+      <p>Частая ошибка — функция печатает результат и возвращает <code>None</code> вместо числа.</p>
       <div class="cb"><pre>
 def double(n):
     print(n * 2)

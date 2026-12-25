@@ -36,7 +36,7 @@ document.write(String.raw`
         <tr><th>Подключение</th><th>Вызов</th><th>Что значит</th></tr>
         <tr><td><code>import random</code></td><td><code>random.randint(1, 6)</code></td><td>весь модуль; перед функцией пишем имя модуля и точку</td></tr>
         <tr><td><code>from random import randint</code></td><td><code>randint(1, 6)</code></td><td>одна функция; вызываем просто по имени</td></tr>
-        <tr><td><code>from random import *</code></td><td><code>randint(1, 6)</code></td><td>все функции модуля сразу</td></tr>
+        <tr><td><code>from random import *</code></td><td><code>randint(1, 6)</code></td><td>все открытые имена модуля сразу</td></tr>
       </table></div>
       <div class="note tip"><b class="t">Какой выбрать</b><code>import random</code> — сразу видно, откуда функция. <code>from … import randint</code> — короче, если функция нужна часто. Способ со звёздочкой лучше не использовать: непонятно, откуда что взялось.</div>
     </div>
@@ -83,7 +83,7 @@ while name != 'off':
     print(name, '→ команда', randint(1, 2))
     name = input('Имя игрока (off — стоп): ')
 </pre></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Случайное событие с шансом 30%: <code>if random() &lt; 0.3:</code> — условие будет верно примерно в 3 случаях из 10.</div>
+      <div class="note tip"><b class="t">Лайфхак</b>Для события с шансом 30% сначала напиши <code>from random import random</code>. В условии используй <code>if random() &lt; 0.3:</code>. За десять попыток успехов может быть больше или меньше трёх.</div>
     </div>
 
     <div class="card" data-s>
@@ -94,7 +94,7 @@ while name != 'off':
         <tr><td><code>sleep(сек)</code></td><td>ставит программу на паузу на указанное число секунд</td></tr>
         <tr><td><code>round(x, n)</code></td><td>округляет до n знаков после точки. Это встроенная функция. Она не дописывает нули для вывода</td></tr>
       </table></div>
-      <p>Для секундомера нужна <b>разница</b> двух таких чисел — это сколько секунд прошло между ними:</p>
+      <p>Вычти время старта из времени финиша. Разница <code>end - start</code> покажет, сколько прошло секунд.</p>
       <div class="cb"><pre>
 from time import time, sleep
 
@@ -273,7 +273,7 @@ print(round(3.14159, 2))
         <li><code>import random</code> → <code>random.randint()</code>; <code>from random import randint</code> → <code>randint()</code>.</li>
         <li><code>randint(a, b)</code> — случайное целое, обе границы включительно; <code>random()</code> — число от 0 включительно до 1 исключительно.</li>
         <li><code>time()</code> — текущее время в секундах; разница двух значений — сколько прошло. <code>sleep(сек)</code> — пауза.</li>
-        <li><code>round(x, n)</code> — округление до n знаков после точки.</li>
+        <li><code>round(x, n)</code> округляет число. Например, <code>print(round(12.5, 2))</code> покажет 12.5.</li>
       </ul>
     </div>
   </div>

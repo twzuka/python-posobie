@@ -24,11 +24,16 @@ document.write(String.raw`
       </table></div>
       <p>Можно написать четыре <code>if</code> с <code>and</code>:</p>
       <div class="cb"><pre>
+category = input('Категория: ').lower()
+wish = input('Пожелание: ').lower()
 if category == 'молоко' and wish == 'фермерское':
     print('Луговое')
 if category == 'молоко' and wish != 'фермерское':
     print('Простоквашкино')
-# и ещё два таких же для хлеба...
+if category == 'хлеб' and wish == 'цельнозерновой':
+    print('Колосок')
+if category == 'хлеб' and wish != 'цельнозерновой':
+    print('Батон №1')
 </pre></div>
       <p>Работает, но категория проверяется снова и снова, и условия получаются длинными.</p>
     </div>
@@ -191,20 +196,26 @@ elif x > 0:
 
     <div class="card wide" data-s>
       <h3>Какие проверки пройдёт покупатель?</h3>
-      <p>Возьми <code>price = 600</code> и <code>card = 'да'</code>. Проследи каждый путь от начала до конца, затем запусти три варианта отдельно с этими двумя строками в начале.</p>
-      <div class="paths"><div><h4>Два if</h4><p class="route-map">Сумма ≥ 500? → да → скидка ↘<br>Нет или уже дали скидку → карта? → да → бонус</p><div class="cb"><pre>
+      <p>Возьми <code>price = 600</code> и <code>card = 'да'</code>. Проследи каждый путь от начала до конца, затем запусти каждый вариант отдельно. Почему карта иногда даёт дополнительный бонус, а иногда вообще не проверяется?</p>
+      <div class="paths"><div><h4>Два if</h4><svg class="decision" viewBox="0 0 280 244" role="img" aria-label="Обе проверки идут друг за другом. Скидка и бонус независимы."><path d="M12 40l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="45" text-anchor="middle" fill="#1d2230">Сумма ≥ 500?</text><path d="M152 40H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="31" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="24" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="45" text-anchor="middle" fill="#1d2230">Скидка</text><path d="M82 73V103" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="94" text-anchor="middle" fill="#1d2230">нет</text><path d="M12 140l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="145" text-anchor="middle" fill="#1d2230">Карта?</text><path d="M152 140H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="131" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="124" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="145" text-anchor="middle" fill="#1d2230">Бонус</text><path d="M82 173V201" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="194" text-anchor="middle" fill="#1d2230">нет</text><rect x="19" y="205" width="126" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="82" y="226" text-anchor="middle" fill="#1d2230">Конец</text><path d="M230 56V89H87" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><path d="M230 156V221H149" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/></svg><div class="cb"><pre>
+price = 600
+card = 'да'
 if price &gt;= 500:
     print('Скидка')
 if card == 'да':
     print('Бонус')
-</pre></div><p>Обе проверки независимы. Будут скидка и бонус.</p></div><div><h4>Цепочка</h4><p class="route-map">Сумма ≥ 500? → да → скидка → конец<br>Нет ↓ карта? → да → бонус, нет → полная цена</p><div class="cb"><pre>
+</pre></div><p>Обе проверки независимы. Будут скидка и бонус.</p></div><div><h4>Цепочка</h4><svg class="decision" viewBox="0 0 280 244" role="img" aria-label="Если есть скидка, завершаем выбор. Иначе проверяем карту и выбираем бонус или полную цену."><path d="M12 40l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="45" text-anchor="middle" fill="#1d2230">Сумма ≥ 500?</text><path d="M152 40H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="31" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="24" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="45" text-anchor="middle" fill="#1d2230">Скидка</text><path d="M82 73V103" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="94" text-anchor="middle" fill="#1d2230">нет</text><path d="M12 140l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="145" text-anchor="middle" fill="#1d2230">Карта?</text><path d="M152 140H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="131" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="124" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="145" text-anchor="middle" fill="#1d2230">Бонус</text><path d="M82 173V201" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="194" text-anchor="middle" fill="#1d2230">нет</text><rect x="19" y="205" width="126" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="82" y="226" text-anchor="middle" fill="#1d2230">Полная цена</text><path d="M230 56V76" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><rect x="187" y="80" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="101" text-anchor="middle" fill="#1d2230">Конец</text></svg><div class="cb"><pre>
+price = 600
+card = 'да'
 if price &gt;= 500:
     print('Скидка')
 elif card == 'да':
     print('Бонус')
 else:
     print('Полная цена')
-</pre></div><p>Только скидка. После первого совпадения остальные ветки пропускаются.</p></div><div><h4>Вложенная проверка</h4><p class="route-map">Сумма ≥ 500? → нет → конец<br>Да ↓ карта? → да → подарок</p><div class="cb"><pre>
+</pre></div><p>Только скидка. После первого совпадения остальные ветки пропускаются.</p></div><div><h4>Вложенная проверка</h4><svg class="decision" viewBox="0 0 280 244" role="img" aria-label="Только при сумме от 500 проверяем карту. При наличии карты выдаём подарок."><path d="M12 40l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="45" text-anchor="middle" fill="#1d2230">Сумма ≥ 500?</text><path d="M152 40H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="31" text-anchor="middle" fill="#1d2230">нет</text><rect x="187" y="24" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="45" text-anchor="middle" fill="#1d2230">Конец</text><path d="M82 73V103" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="94" text-anchor="middle" fill="#1d2230">да</text><path d="M12 140l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="145" text-anchor="middle" fill="#1d2230">Карта?</text><path d="M152 140H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="131" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="124" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="145" text-anchor="middle" fill="#1d2230">Подарок</text><path d="M82 173V201" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="194" text-anchor="middle" fill="#1d2230">нет</text><rect x="19" y="205" width="126" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="82" y="226" text-anchor="middle" fill="#1d2230">Конец</text></svg><div class="cb"><pre>
+price = 600
+card = 'да'
 if price &gt;= 500:
     if card == 'да':
         print('Подарок')
@@ -301,6 +312,7 @@ else:
     print('не положительное')
 </pre></div><div class="opts"><button data-k="a">большое</button><button data-k="b">маленькое</button><button data-k="c">не положительное</button></div><div class="why"><b></b>3 &gt; 0 — заходим внутрь. 3 &gt; 5 — нет, срабатывает внутренний <code>else</code>.</div></div>
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа при 95 баллах?</p><div class="cb"><pre>
+score = 95
 if score >= 50:
     print('3')
 elif score >= 70:

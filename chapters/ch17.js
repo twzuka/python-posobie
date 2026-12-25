@@ -511,7 +511,7 @@ city.draw_house()`;
       <p>Координаты снежинок выбираются случайно, поэтому рисунок может меняться. Попробуй поменять цвет огней или передвинуть подарок в вызове <code>city.draw_gift(38, -145)</code>.</p>
     </div>
   </div>
-  <div class="end nos"><p>Город готов к Новому году?</p><button class="btn donebtn" data-ch="17" type="button"></button></div>
+  <div class="end nos"><p>Город готов к показу?</p><button class="btn donebtn" data-ch="17" type="button"></button></div>
 </section>
 `);
 

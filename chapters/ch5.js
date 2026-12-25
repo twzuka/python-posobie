@@ -173,7 +173,7 @@ else:
     <div class="card wide" data-s>
       <h3>Когда нужны оба условия</h3>
       <p>«Дай скидку, если есть карта и сумма покупки от 500 рублей». Переведи «от» как <code>&gt;=</code>, «и» как <code>and</code>. Получится <code>card == 'да' and price &gt;= 500</code>. Что изменится, если достаточно карты или большой покупки?</p>
-      <table><thead><tr><th scope="col">Есть карта</th><th scope="col">Сумма ≥ 500</th><th scope="col">and (оба)</th><th scope="col">or (хотя бы одно)</th></tr></thead><tbody><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr></tbody></table>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Есть карта</th><th scope="col">Сумма ≥ 500</th><th scope="col">and (оба)</th><th scope="col">or (хотя бы одно)</th></tr></thead><tbody><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr></tbody></table></div>
       <p>При ответе «да» сравни 499, 500 и 501. Для <code>and</code> скидка появляется ровно на 500. При «нет» и 500 работает только <code>or</code>.</p>
     </div>
 
@@ -218,6 +218,20 @@ else:
     print('Платно')
 </pre></div></details>
       </div>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Проверка перед срезом</h3>
+      <p>Вспомни поиск в отзыве. Что вернёт <code>find()</code> для «Чай», «Мой чай» и «Сок»? Сначала сравни индекс с −1. Позиция 0 означает, что слово нашлось в самом начале.</p>
+      <div class="cb"><pre>
+text = input('Отзыв: ').strip().lower()
+pos = text.find('чай')
+if pos != -1:
+    print(text[pos:pos + 3])
+else:
+    print('Не найдено')
+</pre></div>
+      <p>При индексах 0 и 4 увидишь «чай». Только при −1 появится «Не найдено».</p>
     </div>
 
     <div class="wide" data-quizset data-s>

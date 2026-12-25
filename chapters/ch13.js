@@ -50,7 +50,7 @@ print(tools.square(7))
         <tr><th>Правило</th><th>Пример</th></tr>
         <tr><td>Файл модуля лежит <b>в той же папке</b>, что и главная программа</td><td><code>project/main.py</code><br><code>project/tools.py</code></td></tr>
         <tr><td>В <code>import</code> пишем имя файла <b>без .py</b></td><td><code>import tools</code>, а не <code>import tools.py</code></td></tr>
-        <tr><td>Имя — латиницей, без пробелов и дефисов, можно <code>_</code></td><td><code>bot_answers.py</code> ✅<br><code>bot-answers.py</code> ❌</td></tr>
+        <tr><td>Для учебного проекта начни имя с латинской буквы. Дальше можно добавлять цифры и <code>_</code>. Пробелы, дефисы и ключевые слова не подходят</td><td><code>bot_answers.py</code> ✅<br><code>bot-answers.py</code> ❌</td></tr>
         <tr><td>Имя понятное — по нему видно, что внутри</td><td><code>sport_rules.py</code>, <code>shop_prices.py</code></td></tr>
         <tr><td>Не называй файл как стандартный модуль</td><td><code>random.py</code>, <code>time.py</code> ❌</td></tr>
       </table></div>
@@ -64,12 +64,12 @@ print(tools.square(7))
         <div><div class="cb"><pre>
 import tools
 
-tools.greet('Маша')
+print(tools.greet('Маша'))
 </pre></div><p>Сразу видно: функция живёт в другом файле.</p></div>
         <div><div class="cb"><pre>
 from tools import greet
 
-greet('Маша')  # из модуля tools
+print(greet('Маша'))  # из модуля tools
 </pre></div><p>Короче, но откуда функция — не видно. Помогает комментарий.</p></div>
       </div>
       <div class="note tip"><b class="t">Совет программистов</b>Для своих модулей лучше <code>import имя_модуля</code>. Если выбрал <code>from</code> — оставь комментарий, откуда функция.</div>
@@ -105,7 +105,7 @@ print('Проверка:', greet('тест'))  # лишнее!
         "start":"Сверху — модуль, снизу — главная программа. Запускаем main.py. Пользователь введёт «Маша».",
         "steps":[
           {"line":6,"note":"Python ищет файл <code>tools.py</code> в папке программы и выполняет его."},
-          {"line":2,"note":"В модуле только <code>def</code>: функция <code>greet</code> запоминается, но пока не выполняется. Модуль подключён — возвращаемся в main.py."},
+          {"line":2,"note":"В этом примере в модуле один <code>def</code>. функция <code>greet</code> запоминается, но пока не выполняется. Модуль подключён — возвращаемся в main.py."},
           {"line":8,"set":{"user":"'Маша'"},"out":"⌨ Как тебя зовут? Маша","note":"Пользователь ввёл имя."},
           {"line":9,"note":"<code>tools.greet(user)</code> — «возьми функцию greet из модуля tools». Переходим в другой файл."},
           {"line":2,"set":{"name":"'Маша'"},"note":"Параметр <code>name</code> получил значение аргумента."},
@@ -284,7 +284,7 @@ print(info.answer(question))
         <div class="quiz" data-answer="b"><p class="q">Что такое свой модуль?</p><div class="opts"><button data-k="a">специальная команда Python</button><button data-k="b">обычный файл .py с функциями</button><button data-k="c">папка с картинками</button></div><div class="why"><b></b>Модуль — просто файл с кодом, который можно подключить к другой программе.</div></div>
         <div class="quiz" data-answer="c"><p class="q">Модуль сохранён в файле <code>shop_prices.py</code>. Как его подключить?</p><div class="opts"><button data-k="a">import shop_prices.py</button><button data-k="b">import "shop_prices"</button><button data-k="c">import shop_prices</button></div><div class="why"><b></b>В <code>import</code> пишем имя файла без расширения и без кавычек.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Подключили <code>import tools</code>. Как вызвать из него функцию <code>square</code>?</p><div class="opts"><button data-k="a">tools.square(5)</button><button data-k="b">square(5)</button><button data-k="c">square.tools(5)</button></div><div class="why"><b></b>Сначала имя модуля, потом точка и имя функции.</div></div>
-        <div class="quiz" data-answer="b"><p class="q">Какое имя подходит для модуля?</p><div class="opts"><button data-k="a">мои функции.py</button><button data-k="b">my_functions.py</button><button data-k="c">my-functions.py</button></div><div class="why"><b></b>Латиница, без пробелов и дефисов. Подчёркивание можно.</div></div>
+        <div class="quiz" data-answer="b"><p class="q">Какое имя файла подойдёт для обычного импорта в учебном проекте?</p><div class="opts"><button data-k="a">мои функции.py</button><button data-k="b">my_functions.py</button><button data-k="c">my-functions.py</button></div><div class="why"><b></b>Латиница, без пробелов и дефисов. Подчёркивание можно.</div></div>
         <div class="quiz" data-answer="c"><p class="q">В модуле есть строка <code>print('Привет')</code> вне функций. Что будет при <code>import</code>?</p><div class="opts"><button data-k="a">ничего, print в модулях не работает</button><button data-k="b">ошибка</button><button data-k="c">«Привет» напечатается сразу при подключении</button></div><div class="why"><b></b>При первом импорте выполняются команды верхнего уровня, в том числе этот вызов печати.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Для чего нужна mind map?</p><div class="opts"><button data-k="a">разбить идею проекта на части и спланировать работу</button><button data-k="b">ускорить программу</button><button data-k="c">найти ошибки в коде</button></div><div class="why"><b></b>Ментальная карта помогает увидеть, из каких частей состоит проект и какие функции нужны.</div></div>
       </div>
