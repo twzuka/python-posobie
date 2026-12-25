@@ -53,9 +53,9 @@
       else link.removeAttribute('aria-current');
     });
     const active = links.find(link => link.hash === '#' + id);
-    current.textContent = active
+    current.textContent = active?.dataset.ch
       ? [...active.childNodes].map(node => node.textContent.trim()).filter(Boolean).join(' · ')
-      : 'Оглавление';
+      : id === 'words' ? 'Словарик' : 'Оглавление';
     if (!mobile.matches || open) revealCurrent();
   }
 
@@ -127,6 +127,27 @@
     pagination.append(makePageLink(sections[index - 1] || toc, false));
     if (sections[index + 1]) pagination.append(makePageLink(sections[index + 1], true));
     section.append(pagination);
+    if (!section.dataset.c) return;
+    if (section.querySelector('.city-links')) return;
+    const jump=document.createElement('nav');
+    jump.className='jump';
+    jump.setAttribute('aria-label','В этой главе');
+    const choices=[
+      ['.stepper','По шагам'], ['.attempt','Практика'], ['.practice','Практика'],
+      ['.err-item','Ошибки'], ['[data-quizset]','Проверь себя'], ['.sum','Итоги']
+    ];
+    const anchorNames=new Set();
+    for(const [selector,label] of choices){
+      const item=section.querySelector(selector)?.closest('[data-s]');
+      if(!item || anchorNames.has(item)) continue;
+      anchorNames.add(item);
+      if(!item.id) item.id=section.id+'-'+selector.replace(/[^a-z-]/g,'');
+      const link=document.createElement('a');
+      link.href='#'+item.id;
+      link.textContent=label;
+      jump.append(link);
+    }
+    section.querySelector('.sec-head').after(jump);
   });
 
   function showPage(page) {
@@ -139,44 +160,84 @@
     document.querySelectorAll('.chapter-pagination').forEach(nav => nav.hidden = false);
     document.title = page === toc ? baseTitle : page.querySelector('h2').textContent + ' — ' + baseTitle;
     mark(page.id);
+    paintLine();
   }
 
-  function makeSearchResult(section) {
-    const link = document.createElement('a');
-    link.className = 'search-result';
-    link.href = '#' + section.id;
-    const title = document.createElement('h3');
-    title.textContent = section.querySelector('h2').textContent;
-    const matches = [...section.querySelectorAll('[data-s]')].filter(item => !item.hidden);
-    const excerpt = document.createElement('p');
-    const text = matches[0].textContent.replace(/\s+/g, ' ').trim();
-    excerpt.textContent = text.length > 180 ? text.slice(0, 180) + '…' : text;
-    const action = document.createElement('span');
-    action.textContent = 'Открыть тему →';
-    link.append(title, excerpt, action);
+  const clear=document.getElementById('clear');
+  const line=document.querySelector('.reading-line');
+  function paintLine(){
+    const height=document.documentElement.scrollHeight-innerHeight;
+    line.style.transform='scaleX('+(height>0 ? Math.min(1,Math.max(0,scrollY/height)) : 0)+')';
+  }
+  window.addEventListener('scroll',paintLine,{passive:true});
+  new ResizeObserver(paintLine).observe(main);
+  const compact=s=>s.replace(/\s+/g,' ').trim();
+  const normalize=s=>compact(s).toLowerCase().replaceAll('ё','е');
+  // Index the lessons once. Omit quiz answers, animation data and interface labels.
+  const index=sections.map(section=>{
+    const blocks=[section.querySelector('.sec-head'),...section.querySelectorAll('[data-s]:not(.sec-head)')];
+    const items=blocks.filter(Boolean).map((node,n)=>{
+      if(!node.id) node.id=section.id+'-part-'+n;
+      const copy=node.cloneNode(true);
+      copy.querySelectorAll('script,svg,.copy,.st-ctrl,.why,.opts,.attempt details').forEach(el=>el.remove());
+      copy.querySelectorAll('h2,h3,h4,p,pre,li,td,dt,summary,.st-line').forEach(el=>el.append(' '));
+      const text=compact(copy.textContent);
+      return {node,text,key:normalize(text)};
+    });
+    return {section,items};
+  });
+  function makeSearchResult(section,item,term){
+    const link=document.createElement('a');
+    link.className='search-result';
+    link.href='#'+item.node.id;
+    const title=document.createElement('h3');
+    title.textContent=section.querySelector('h2').textContent;
+    const excerpt=document.createElement('p');
+    const pos=item.key.indexOf(term);
+    const start=Math.max(0,pos-54),end=pos+term.length;
+    const mark=document.createElement('mark');
+    mark.textContent=item.text.slice(pos,end);
+    excerpt.append((start?'…':'')+item.text.slice(start,pos),mark,item.text.slice(end,end+105)+(item.text.length>end+105?'…':''));
+    const action=document.createElement('span');
+    action.textContent='К фрагменту →';
+    link.append(title,excerpt,action);
     return link;
   }
-
+  let savedScroll=0;
   function updateSearch() {
-    const searching = !!search.value.trim();
-    const matches = sections.filter(section => !section.hidden);
-    status.textContent = searching ? (matches.length ? 'Найдено тем: ' + matches.length : 'Ничего не найдено') : '';
-    resultsButton.hidden = !searching || !matches.length;
-    if (searching) {
-      resultList.replaceChildren(...matches.map(makeSearchResult));
-      sections.forEach(section => section.hidden = true);
-      intro.hidden = true;
-      toc.hidden = true;
-      results.hidden = !matches.length;
-      empty.hidden = !!matches.length;
-      document.title = 'Поиск — ' + baseTitle;
-      mark('');
-      current.textContent = 'Результаты поиска';
-      window.scrollTo({top: 0, behavior: 'instant'});
-    } else showPage(selectedPage);
+    const term=normalize(search.value);
+    clear.hidden=!search.value;
+    if(!term){
+      const wasSearching=!results.hidden || !empty.hidden;
+      resultsButton.hidden=true;
+      status.textContent='';
+      showPage(selectedPage);
+      if(wasSearching) window.scrollTo(0,savedScroll);
+      return;
+    }
+    if(results.hidden && empty.hidden) savedScroll=scrollY;
+    const hits=[];
+    for(const {section,items} of index){
+      const item=items.find(i=>i.key.includes(term));
+      if(item) hits.push(makeSearchResult(section,item,term));
+      section.hidden=true;
+    }
+    resultList.replaceChildren(...hits);
+    status.textContent=hits.length?'Найдено тем: '+hits.length:'Ничего не найдено';
+    resultsButton.hidden=!hits.length;
+    intro.hidden=toc.hidden=true;
+    results.hidden=!hits.length;
+    empty.hidden=!!hits.length;
+    document.title='Поиск — '+baseTitle;
+    mark('');
+    current.textContent='Результаты поиска';
+    window.scrollTo(0,0);
   }
-  search.addEventListener('input', updateSearch);
-  document.getElementById('clear').addEventListener('click', updateSearch);
+  search.addEventListener('input',updateSearch);
+  clear.addEventListener('click',()=>{clearSearch();search.focus()});
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && search.value){e.stopPropagation();clearSearch()}
+  });
   resultsButton.addEventListener('click', () => {
     setOpen(false, false);
     if (!results.hidden) focusTarget(results);
@@ -189,6 +250,9 @@
   });
 
   function focusTarget(target) {
+    for(let node=target;node;node=node.parentElement){
+      if(node.tagName==='DETAILS') node.open=true;
+    }
     target.setAttribute('tabindex', '-1');
     target.scrollIntoView({block: 'start', behavior: 'instant'});
     target.focus({preventScroll: true});
@@ -237,8 +301,9 @@
   document.body.classList.add('nav-ready');
   setOpen(false, false);
   showPage(pageFor(hashTarget()) || toc);
+  if(hashTarget()) focusTarget(hashTarget());
   window.addEventListener('load', () => {
     const target = hashTarget();
-    if (target) focusTarget(target);
+    if (target && results.hidden && empty.hidden && !open && !scrollY) focusTarget(target);
   }, {once: true});
 })();

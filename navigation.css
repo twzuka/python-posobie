@@ -98,3 +98,99 @@ main:focus,section.sec:focus,.toc-wrap:focus{outline:none}
   .reading-pane{margin-left:0}
   main.wrap{max-width:none;padding:0}
 }
+/* Reading controls */
+:root{--green:#12693c;--orange:#984900;--red:#b42727;--blue:#2855c6;--violet:#6536bd;--s-str:#12693c;--s-com:#596479;--s-fn:#254fc2;--s-num:#984200}
+.sec[data-c="5"]{--ch:#ac205d}
+.sec[data-c="6"]{--ch:#076e6d}
+.sec[data-c="8"]{--ch:#ae3e1b}
+.sec[data-c="9"]{--ch:#106890}
+.sec[data-c="11"]{--ch:#226c32}
+.sec[data-c="12"]{--ch:#a93710}
+.sec[data-c="13"]{--ch:#0c619e}
+.reading-line{position:absolute;bottom:-1px;left:0;right:0;background:var(--blue);height:3px;transform-origin:left;transform:scaleX(0)}
+.course-meter{padding:0 6px;flex:none}
+.course-meter label{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.course-meter strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.course-meter progress{display:block;width:100%;height:7px;margin-top:6px;border:none;accent-color:var(--green);border-radius:8px;overflow:hidden;background:var(--panel-2)}
+.course-meter progress::-webkit-progress-bar{background:var(--panel-2)}
+.course-meter progress::-webkit-progress-value{background:var(--green)}
+.chapter-list a.done b::after{content:none}
+.chapter-list a.done::after{content:"✓";margin-left:auto;color:var(--green);font-weight:700}
+.start-row,.jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.start-row a,.jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ch);text-decoration:none;font-size:15px;font-weight:600}
+.start-row #resume{background:var(--blue);color:white;padding-inline:18px;border-color:transparent}
+.start-row a:hover,.jump a:hover{border-color:var(--ch);background:var(--ch-soft)}
+main [data-s],main details,main button,main a{scroll-margin-top:calc(var(--header-height) + 16px)}
+.search-result mark{color:var(--fg);background:var(--yellow-soft);font-weight:600}
+main [data-s]:focus{outline:none}
+main [data-s]:focus-visible,.chapter-list a:focus-visible,pre:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+main .grid>*,.paths>*,.vs>*,.quiz,.sec-head>*,.score>*,.chapter-pagination>*{min-width:0}
+main .sec,.chapter-pagination,.toc,.hero,.search-results{overflow-wrap:anywhere}
+.sec code:not(.choice-code){white-space:normal;overflow-wrap:anywhere}
+.sec .tbl td code{white-space:nowrap}
+.sec .tbl-wrap{max-width:100%;overflow-x:auto}
+main .sec .cb pre{padding:12px 14px;overflow:auto;white-space:pre;overflow-wrap:normal;word-break:normal;max-width:100%;scrollbar-width:thin}
+.code-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px;padding:2px 6px 2px 14px;border-bottom:1px solid var(--code-line);background:var(--panel-2);font:600 13px var(--f-mono);color:var(--muted)}
+.code-tools .fname{padding:0;border:0}
+.cb .code-tools .copy{position:static;min-height:40px;min-width:112px;opacity:1;color:var(--blue);background:transparent;font-size:14px;border-color:transparent}
+.cb .code-tools .copy:hover{background:var(--panel);border-color:var(--code-line)}
+.cb .code-tools .copy:focus-visible{outline-offset:-2px}
+.quiz .opts button,.btn,.sec summary{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.quiz .choice-code{display:block;white-space:pre;text-align:left;background:transparent;line-height:1.6;color:inherit;border:none;padding:0;font-size:14px}
+.quiz .opts button[aria-disabled=true]{cursor:default}
+.sec summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--ch)}
+.attempt+.attempt{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.attempt details{padding-inline:12px;border-radius:10px;background:var(--ch-soft)}
+.attempt details[open]{padding-bottom:4px}
+.attempt h4,.paths h4{font-size:17px;margin:12px 0 4px}
+.decision{display:block;width:100%;max-width:320px;margin:auto;font:500 14px var(--f-body)}
+.stepper .st-ctrl{border-top:0;border-bottom:1px solid var(--line)}
+.stepper .step-info{border-bottom:0;padding-bottom:0}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr));gap:14px}
+.route-map{margin-block:12px;background:var(--ch-soft);padding:12px;border-left:4px solid var(--ch);border-radius:0 8px 8px 0;font-size:15px}
+.step-info{font-size:14px;color:var(--muted);margin:0;padding:8px 16px;border-bottom:1px solid var(--line)}
+.st-line{min-width:100%;width:max-content}
+.st-line.done{opacity:1;background:#edf1f7}
+.st-body .st-code{max-height:55vh;overflow:auto}
+.st-out,.st-side,.out{overflow-wrap:anywhere}
+.st-out .in{color:#ffda72}
+.st-vars-box{overflow-x:auto}
+.st-note{min-height:6em}
+.st-ctrl .main{min-width:104px}
+.st-ctrl .btn{padding-inline:12px}
+@media(max-width:1100px){
+  .st-body{grid-template-columns:minmax(0,1fr)}
+  .st-body .st-code{max-height:33vh}
+}
+@media(max-width:600px){
+  .site-title{min-width:0}
+  .sidebar .search input{font-size:16px}
+  .course-meter{padding-inline:4px}
+  .sidebar{gap:10px;padding-top:12px}
+  section.sec{padding-top:12px}
+  .sec-head{gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .sec-head .sec-num{display:none}
+  .sec-head h2{font-size:22px;line-height:1.28}
+  .jump{gap:6px}
+  .jump a{padding-inline:9px;font-size:14px}
+  .sec .card,.sec .quiz{padding:14px}
+  .score{flex-wrap:wrap}
+  .st-ctrl{gap:6px;padding:8px;display:grid;grid-template-columns:1fr 1fr}
+  .st-ctrl .btn{padding-inline:4px;font-size:14px}
+  .st-ctrl .st-count{margin:auto}
+  .st-side{padding:10px;gap:7px}
+  .st-note{min-height:0}
+  .sec .code-tools .copy{min-height:44px}
+  .sec .vs{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:510px){
+  .sidebar{gap:4px;padding-block:6px}
+  .course-meter{display:none}
+  .sidebar .chapter-list{min-height:72px}
+  .sidebar{overflow:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .toc a:hover{transform:none}
+}
+@media print{.start-row,.jump,.code-tools .copy{display:none}}

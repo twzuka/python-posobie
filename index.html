@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="navigation.css?v=4">
 <link rel="stylesheet" href="chapters/ch17.css">
 </head>
 <body>
@@ -23,6 +23,7 @@
     <a class="brand" href="#toc"><span class="brand-prefix">Пособие по </span>Python</a>
     <span class="header-topic" data-current-topic>Оглавление</span>
   </div>
+  <div class="reading-line" aria-hidden="true"></div>
   <button class="topics-toggle" type="button" aria-controls="topics-panel" aria-expanded="false">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Темы
@@ -36,12 +37,16 @@
   </div>
   <div class="search">
       <label for="q" style="position:absolute;left:-9999px">Поиск по пособию</label>
-      <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Поиск по пособию" autocomplete="off">
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Глава, команда или ошибка" autocomplete="off">
       <button id="clear" type="button" aria-label="Очистить поиск" hidden>×</button>
     </div>
   <div class="search-feedback">
     <p id="search-status" role="status" aria-live="polite"></p>
     <button class="search-results-button" type="button" hidden>Показать результаты</button>
+  </div>
+  <div class="course-meter">
+    <label for="course-progress">Пройдено глав <strong id="course-count" role="status"></strong></label>
+    <progress id="course-progress" value="0" max="17"></progress>
   </div>
   <nav class="chapter-list" aria-label="Темы пособия">
       <a href="#toc"><b>≡</b>Оглавление</a>
@@ -77,11 +82,12 @@
   <div class="wrap">
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
     <h1>Пособие по <span>Python</span></h1>
-    <p class="lead">Основы программирования по шагам: от первой строчки кода до рисунков в Turtle и собственного города. В каждой главе есть объяснение с примерами, пошаговый разбор программ, частые ошибки и вопросы для самопроверки.</p>
+    <p class="lead">Основы программирования по шагам: от первой строчки кода до рисунков в Turtle и собственного города. Предскажи результат, разбери пример и напиши свою программу. Запускай код в редакторе на платформе. Пройденные главы можно отмечать внизу страницы.</p>
+    <div class="start-row"><a href="#ch1" id="resume">Начать с первой главы →</a><a href="#words">Словарик</a></div>
     <div class="legend">
       <span class="chip"><i style="background:var(--green)"></i>Лайфхак</span>
       <span class="chip"><i style="background:var(--orange)"></i>Осторожно</span>
-      <span class="chip"><i style="background:var(--yellow)"></i>Запусти по шагам</span>
+      <span class="chip"><i style="background:var(--yellow)"></i>Разбор по шагам</span>
       <span class="chip"><i style="background:var(--red)"></i>Ошибка и как её исправить</span>
     </div>
   </div>
@@ -114,37 +120,37 @@
   </ul>
 </div>
 
-<script src="chapters/ch1.js"></script>
+<script src="chapters/ch1.js?v=4"></script>
 
-<script src="chapters/ch2.js"></script>
+<script src="chapters/ch2.js?v=4"></script>
 
-<script src="chapters/ch3.js"></script>
+<script src="chapters/ch3.js?v=4"></script>
 
-<script src="chapters/ch4.js"></script>
+<script src="chapters/ch4.js?v=4"></script>
 
-<script src="chapters/ch5.js"></script>
+<script src="chapters/ch5.js?v=4"></script>
 
-<script src="chapters/ch6.js"></script>
+<script src="chapters/ch6.js?v=4"></script>
 
-<script src="chapters/ch7.js"></script>
+<script src="chapters/ch7.js?v=4"></script>
 
-<script src="chapters/ch8.js"></script>
+<script src="chapters/ch8.js?v=4"></script>
 
-<script src="chapters/ch9.js"></script>
+<script src="chapters/ch9.js?v=4"></script>
 
-<script src="chapters/ch10.js"></script>
+<script src="chapters/ch10.js?v=4"></script>
 
-<script src="chapters/ch11.js"></script>
+<script src="chapters/ch11.js?v=4"></script>
 
-<script src="chapters/ch12.js"></script>
+<script src="chapters/ch12.js?v=4"></script>
 
-<script src="chapters/ch13.js"></script>
+<script src="chapters/ch13.js?v=4"></script>
 
-<script src="chapters/turtle.js"></script>
-<script src="chapters/ch14.js?v=3"></script>
-<script src="chapters/ch15.js?v=3"></script>
-<script src="chapters/ch16.js?v=3"></script>
-<script src="chapters/ch17.js?v=3"></script>
+<script src="chapters/turtle.js?v=4"></script>
+<script src="chapters/ch14.js?v=4"></script>
+<script src="chapters/ch15.js?v=4"></script>
+<script src="chapters/ch16.js?v=4"></script>
+<script src="chapters/ch17.js?v=4"></script>
 
 <section class="sec" id="words">
   <div class="sec-head">
@@ -165,11 +171,11 @@
     <div data-s><dt>Тип данных</dt><dd>Вид значения: целое число <code>int</code>, дробное <code>float</code>, текст <code>str</code>.</dd></div>
     <div data-s><dt>Строка (str)</dt><dd>Текст в кавычках: <code>'Привет'</code>, <code>'42'</code>.</dd></div>
     <div data-s><dt>Ввод и вывод</dt><dd>Ввод — данные от пользователя (<code>input()</code>), вывод — данные на экран (<code>print()</code>).</dd></div>
-    <div data-s><dt>Интерпретатор</dt><dd>Программа, которая читает твой код и выполняет его строчку за строчкой.</dd></div>
+    <div data-s><dt>Интерпретатор</dt><dd>Программа, которая читает твой код и выполняет инструкции программы в нужном порядке.</dd></div>
     <div data-s><dt>Индекс</dt><dd>Номер символа в строке. Считается с нуля: <code>s[0]</code> — первый символ.</dd></div>
     <div data-s><dt>Срез</dt><dd>Часть строки <code>s[a:b]</code>: с номера a до b, сам b не входит.</dd></div>
     <div data-s><dt>Метод</dt><dd>Функция, которая пишется через точку после значения: <code>s.find('x')</code>, <code>s.lower()</code>.</dd></div>
-    <div data-s><dt>Комментарий</dt><dd>Пояснение после <code>#</code>, которое Python пропускает.</dd></div>
+    <div data-s><dt>Комментарий</dt><dd>Пояснение после <code>#</code> вне строки, которое Python пропускает.</dd></div>
     <div data-s><dt>Логический тип (bool)</dt><dd>Тип с двумя значениями: <code>True</code> (истина) и <code>False</code> (ложь).</dd></div>
     <div data-s><dt>Условие</dt><dd>Выражение, которое бывает верным или неверным: <code>age &gt;= 12</code>.</dd></div>
     <div data-s><dt>Условный оператор</dt><dd>Команда <code>if</code> / <code>elif</code> / <code>else</code>, которая выбирает, какие команды выполнить.</dd></div>
@@ -183,7 +189,7 @@
     <div data-s><dt>break</dt><dd>Команда, которая сразу прерывает ближайший цикл.</dd></div>
     <div data-s><dt>Отладчик</dt><dd>Инструмент, который выполняет программу по шагам и показывает значения переменных. Помогает искать ошибки.</dd></div>
     <div data-s><dt>Стандартная библиотека</dt><dd>Набор готовых инструментов, который устанавливается вместе с Python: встроенные функции и модули.</dd></div>
-    <div data-s><dt>Модуль</dt><dd>Файл .py с функциями. Бывают стандартные (<code>random</code>, <code>time</code>) и свои.</dd></div>
+    <div data-s><dt>Модуль</dt><dd>Файл .py с кодом, который можно подключить к программе. Бывают стандартные (<code>random</code>, <code>time</code>) и свои.</dd></div>
     <div data-s><dt>import</dt><dd>Команда подключения модуля: <code>import random</code> или <code>from random import randint</code>.</dd></div>
     <div data-s><dt>Ошибка (исключение)</dt><dd>Сообщение Python о том, что он не смог выполнить строку. Последняя строка сообщения говорит, что именно не так.</dd></div>
     <div data-s><dt>Turtle</dt><dd>Модуль Python для рисования. Черепашка выполняет команды, например <code>forward(50)</code> и <code>left(90)</code>.</dd></div>
@@ -199,7 +205,7 @@
 <footer><div class="wrap">Пособие для начинающих программистов на Python</div></footer>
 </div>
 
-<script src="app.js?v=2"></script>
-<script src="navigation.js"></script>
+<script src="app.js?v=4"></script>
+<script src="navigation.js?v=4"></script>
 </body>
 </html>
