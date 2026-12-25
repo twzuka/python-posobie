@@ -50,11 +50,11 @@ print(tools.square(7))
         <tr><th>Правило</th><th>Пример</th></tr>
         <tr><td>Файл модуля лежит <b>в той же папке</b>, что и главная программа</td><td><code>project/main.py</code><br><code>project/tools.py</code></td></tr>
         <tr><td>В <code>import</code> пишем имя файла <b>без .py</b></td><td><code>import tools</code>, а не <code>import tools.py</code></td></tr>
-        <tr><td>Для учебного проекта начни имя с латинской буквы. Дальше можно добавлять цифры и <code>_</code>. Пробелы, дефисы и ключевые слова не подходят</td><td><code>bot_answers.py</code> ✅<br><code>bot-answers.py</code> ❌</td></tr>
+        <tr><td>Начни имя файла с латинской буквы. Дальше можно добавлять цифры и <code>_</code>. Пробелы, дефисы и ключевые слова не подходят</td><td><code>bot_answers.py</code> ✅<br><code>bot-answers.py</code> ❌</td></tr>
         <tr><td>Имя понятное — по нему видно, что внутри</td><td><code>sport_rules.py</code>, <code>shop_prices.py</code></td></tr>
         <tr><td>Не называй файл как стандартный модуль</td><td><code>random.py</code>, <code>time.py</code> ❌</td></tr>
       </table></div>
-      <div class="note tip"><b class="t">На учебной платформе</b>Модуль — это сохранённый проект: нажми «Сохранить» и дай ему понятное латинское имя. Потом подключай его по этому имени.</div>
+      <div class="note tip"><b class="t">Проверь имя файла</b>Если файл называется <code>tools.py</code>, напиши в <code>main.py</code> команду <code>import tools</code>. При ошибке <code>ModuleNotFoundError</code> проверь, что оба файла сохранены в одной папке и имя модуля совпадает с именем в команде.</div>
     </div>
 
     <div class="card" data-s>
@@ -271,11 +271,16 @@ print(info.answer(question))
     </div>
 
     <div class="card wide" data-s>
-      <h3>Проект «Автоответчик»</h3>
-      <ol><li>Выпиши из задания три общих запроса. На ментальной карте покажи файлы и функции. На схему отведи до пяти минут.</li><li>Реализуй распознавание всех трёх запросов. Добавь две собственные функции. Используй свой модуль из основной программы.</li><li>Вызови каждую функцию отдельно с известным ответом. Затем пройди весь диалог, включая незнакомый запрос. Убери проверочную печать.</li><li>Опубликуй проект в Лаборатории и открой задание «Проект „Автоответчик“. Оценивание».</li></ol>
-      <h4>Взаимопроверка в паре</h4>
-      <p>Открой проект напарника. Сделай свою копию чек-листа из задания на платформе и заполни её по результатам проверки. Выбери доступ «Все, у кого есть ссылка» с ролью «Читатель». В комментарии к проекту напарника приложи ссылку на заполненную копию и оставь отзыв. Каждый в паре проверяет работу другого.</p>
-      <p>Назови удачный ответ бота и предложи один конкретный тест. Например, «На вопрос про адрес я получил номер зала. Что ответит бот, если написать вопрос заглавными буквами?»</p>
+      <h3>Своя справочная для музея</h3>
+      <p>Собери программу из двух файлов. Посетители будут спрашивать, где находится музей, в какие часы он открыт и сколько стоит вход.</p>
+      <ol>
+        <li>Нарисуй схему проекта. Отметь, какой файл ведёт диалог, а какой готовит ответы.</li>
+        <li>Создай <code>museum.py</code>. Напиши в нём три функции, которые возвращают адрес, часы работы и цену билета. Данные музея придумай сам.</li>
+        <li>В той же папке создай <code>main.py</code>. Подключи модуль через <code>import museum</code>, запроси команду и выведи результат нужной функции. Для неизвестной команды покажи подсказку.</li>
+        <li>Придумай ещё два вопроса посетителей и добавь для них функции. Например, куда сдать рюкзак и где найти кафе?</li>
+      </ol>
+      <h4>Как проверить оба файла</h4>
+      <p>Сначала запусти <code>museum.py</code>. Если там только определения функций, программа завершится без вывода. Затем запусти <code>main.py</code> несколько раз. Проверь «адрес», «часы», «цена», две новые команды и «?». Только в последнем случае должна появиться подсказка.</p>
     </div>
 
     <div class="wide" data-quizset data-s>
@@ -284,7 +289,7 @@ print(info.answer(question))
         <div class="quiz" data-answer="b"><p class="q">Что такое свой модуль?</p><div class="opts"><button data-k="a">специальная команда Python</button><button data-k="b">обычный файл .py с функциями</button><button data-k="c">папка с картинками</button></div><div class="why"><b></b>Модуль — просто файл с кодом, который можно подключить к другой программе.</div></div>
         <div class="quiz" data-answer="c"><p class="q">Модуль сохранён в файле <code>shop_prices.py</code>. Как его подключить?</p><div class="opts"><button data-k="a">import shop_prices.py</button><button data-k="b">import "shop_prices"</button><button data-k="c">import shop_prices</button></div><div class="why"><b></b>В <code>import</code> пишем имя файла без расширения и без кавычек.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Подключили <code>import tools</code>. Как вызвать из него функцию <code>square</code>?</p><div class="opts"><button data-k="a">tools.square(5)</button><button data-k="b">square(5)</button><button data-k="c">square.tools(5)</button></div><div class="why"><b></b>Сначала имя модуля, потом точка и имя функции.</div></div>
-        <div class="quiz" data-answer="b"><p class="q">Какое имя файла подойдёт для обычного импорта в учебном проекте?</p><div class="opts"><button data-k="a">мои функции.py</button><button data-k="b">my_functions.py</button><button data-k="c">my-functions.py</button></div><div class="why"><b></b>Латиница, без пробелов и дефисов. Подчёркивание можно.</div></div>
+        <div class="quiz" data-answer="b"><p class="q">Какое имя файла подойдёт для обычного импорта в Python?</p><div class="opts"><button data-k="a">мои функции.py</button><button data-k="b">my_functions.py</button><button data-k="c">my-functions.py</button></div><div class="why"><b></b>Латиница, без пробелов и дефисов. Подчёркивание можно.</div></div>
         <div class="quiz" data-answer="c"><p class="q">В модуле есть строка <code>print('Привет')</code> вне функций. Что будет при <code>import</code>?</p><div class="opts"><button data-k="a">ничего, print в модулях не работает</button><button data-k="b">ошибка</button><button data-k="c">«Привет» напечатается сразу при подключении</button></div><div class="why"><b></b>При первом импорте выполняются команды верхнего уровня, в том числе этот вызов печати.</div></div>
         <div class="quiz" data-answer="a"><p class="q">Для чего нужна mind map?</p><div class="opts"><button data-k="a">разбить идею проекта на части и спланировать работу</button><button data-k="b">ускорить программу</button><button data-k="c">найти ошибки в коде</button></div><div class="why"><b></b>Ментальная карта помогает увидеть, из каких частей состоит проект и какие функции нужны.</div></div>
       </div>
