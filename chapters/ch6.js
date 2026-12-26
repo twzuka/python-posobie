@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch6" data-c="6">
-  <div class="sec-head">
+  <div class="sec-head" id="ch6-part-0">
     <div class="sec-num">06</div>
     <div><span class="code">Глава 06</span><h2>Сложные условия: вложенный if и elif</h2><p>Что делать, когда вариантов больше двух: условие внутри условия и цепочка if – elif – else.</p></div>
   </div>
@@ -12,7 +12,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch6-options" data-old="ch6-part-1" data-s>
       <h3><span class="n">1</span>Когда вариантов много</h3>
       <p>Магазин советует товар по категории и пожеланию покупателя:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -38,7 +38,7 @@ if category == 'хлеб' and wish != 'цельнозерновой':
       <p>Работает, но категория проверяется снова и снова, и условия получаются длинными.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch6-nested" data-old="ch6-part-2" data-s>
       <h3><span class="n">2</span>Условие внутри условия</h3>
       <p>Удобнее сначала проверить категорию, а <b>уже внутри</b> — пожелание. Это <b>вложенный условный оператор</b>:</p>
       <div class="cb"><pre>
@@ -55,11 +55,11 @@ if category == 'хлеб':
     else:
         print('Батон №1')
 </pre></div>
-      <p>Новых правил нет — просто внутренний <code>if</code> получает <b>ещё 4 пробела</b>, всего 8.</p>
+      <p>В нашем примере внутренний <code>if</code> получает <b>ещё 4 пробела</b>, всего 8.</p>
       <div class="note tip"><b class="t">Лайфхак</b>Следи за отступами: по ним видно, какой <code>else</code> к какому <code>if</code> относится. <code>else</code> всегда стоит ровно под своим <code>if</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch6-order" data-old="ch6-part-3" data-s>
       <h3><span class="n">3</span>Порядок проверок важен</h3>
       <p>Задача: на завтрак советуем кашу. Для других приёмов пищи спрашиваем, хочет ли человек поесть плотно: если да — плов, иначе — котлету.</p>
       <div class="cb"><pre>
@@ -77,7 +77,7 @@ else:
       <div class="note tip"><b class="t">Как придумать порядок</b>Сначала проверяй то, что делит варианты на большие группы (категория, приём пищи), а внутри — детали.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch6-elif" data-old="ch6-part-4" data-s>
       <h3><span class="n">4</span>Цепочка if – elif – else</h3>
       <p><code>elif</code> — сокращение от «else if», «иначе если». Он нужен, когда вариантов больше двух:</p>
       <div class="cb"><pre>
@@ -100,7 +100,7 @@ else:
       </ol>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch6-priority" data-old="ch6-part-5" data-s>
       <h3><span class="n">5</span>Порядок в elif: от строгого к мягкому</h3>
       <p>Оценка по баллам. Найди ошибку:</p>
       <div class="cb"><pre>
@@ -114,7 +114,7 @@ elif score >= 90:
       <div class="note warn"><b class="t">Правило</b>В цепочке с <code>&gt;=</code> начинай с самого большого порога: сначала 90, потом 70, потом 50.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch6-choice" data-old="ch6-part-6" data-s>
       <h3><span class="n">6</span>Несколько if или elif?</h3>
       <div class="vs">
         <div><p><b>Отдельные if</b> — проверяются <b>все</b>, может сработать несколько:</p><div class="cb"><pre>
@@ -136,7 +136,7 @@ elif x > 0:
       <div class="note tip"><b class="t">Как выбрать</b>Варианты исключают друг друга (завтрак / обед / ужин) — бери <code>elif</code>. Проверки независимые — отдельные <code>if</code>.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch6-trace" data-old="ch6-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Цепочка elif по шагам</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -160,7 +160,7 @@ elif x > 0:
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch6-levels" data-old="ch6-part-8" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Вложенный if по шагам</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -185,16 +185,12 @@ elif x > 0:
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch6-errors" data-old="ch6-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">SyntaxError: invalid syntax</div><div class="body"><p><b>Код</b><code>elif</code> или <code>else</code> без <code>if</code> перед ними</p><p><b>Почему</b><code>elif</code> и <code>else</code> не могут стоять сами по себе — только сразу после ветки <code>if</code>. Часто причина в том, что между ними затесалась строка без отступа.</p><p><b>Как исправить</b>Проверь, что <code>if</code>, <code>elif</code> и <code>else</code> стоят на одном уровне и между ними нет «лишних» строк.</p></div></div>
-        <div class="err-item"><div class="msg">IndentationError: unindent does not match any outer indentation level</div><div class="body"><p><b>Почему</b>Отступы сбились: например, 4 пробела, потом 8, потом 6.</p><p><b>Как исправить</b>Используй отступы, кратные 4: 4, 8, 12. Не смешивай пробелы и <kbd>Tab</kbd>.</p></div></div>
-        <div class="err-item"><div class="msg">Ошибки нет, но срабатывает не та ветка</div><div class="body"><p><b>Почему</b>Неправильный порядок условий в <code>elif</code> (например, <code>&gt;= 50</code> раньше <code>&gt;= 90</code>) или <code>else</code> стоит не под тем <code>if</code>.</p><p><b>Как исправить</b>Проверь порядок от строгого к мягкому и выравнивание <code>else</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="else align order"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch6-path" data-old="ch6-part-10" data-s>
       <h3>Какие проверки пройдёт покупатель?</h3>
       <p>Возьми <code>price = 600</code> и <code>card = 'да'</code>. Проследи каждый путь от начала до конца, затем запусти каждый вариант отдельно. Почему карта иногда даёт дополнительный бонус, а иногда вообще не проверяется?</p>
       <div class="paths"><div><h4>Два if</h4><svg class="decision" viewBox="0 0 280 244" role="img" aria-label="Обе проверки идут друг за другом. Скидка и бонус независимы."><path d="M12 40l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="45" text-anchor="middle" fill="#1d2230">Сумма ≥ 500?</text><path d="M152 40H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="31" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="24" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="45" text-anchor="middle" fill="#1d2230">Скидка</text><path d="M82 73V103" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="94" text-anchor="middle" fill="#1d2230">нет</text><path d="M12 140l70 -33 70 33 -70 33Z" fill="#dcf3f2" stroke="#076e6d"/><text x="82" y="145" text-anchor="middle" fill="#1d2230">Карта?</text><path d="M152 140H183" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="169" y="131" text-anchor="middle" fill="#1d2230">да</text><rect x="187" y="124" width="86" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="230" y="145" text-anchor="middle" fill="#1d2230">Бонус</text><path d="M82 173V201" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><text x="62" y="194" text-anchor="middle" fill="#1d2230">нет</text><rect x="19" y="205" width="126" height="32" rx="8" stroke="#2855c6" fill="#e6edff"/><text x="82" y="226" text-anchor="middle" fill="#1d2230">Конец</text><path d="M230 56V89H87" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/><path d="M230 156V221H149" fill="none" stroke="#5d6577" stroke-width="1.5" marker-end="url(#ah)"/></svg><div class="cb"><pre>
@@ -223,7 +219,7 @@ if price &gt;= 500:
       <p>Теперь попробуй 600 без карты. В каких случаях на экране вообще ничего не будет?</p>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch6-practice" data-old="ch6-attempt" data-s>
       <h3>Практика. Одна рекомендация покупателю</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -275,7 +271,7 @@ else:
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch6-quiz" data-old="ch6-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -324,10 +320,10 @@ elif score >= 90:
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch6-summary" data-old="ch6-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
-        <li><code>if</code> можно вложить в <code>if</code>: внутренний получает ещё 4 пробела отступа.</li>
+        <li><code>if</code> можно вложить в <code>if</code>: для внутреннего увеличиваем отступ. В примерах добавляем четыре пробела.</li>
         <li>Сначала проверяй то, что делит варианты на большие группы, а внутри — детали.</li>
         <li><code>if – elif – else</code>: условия проверяются сверху вниз, срабатывает только первая верная ветка.</li>
         <li>С порогами <code>&gt;=</code> начинай с самого большого.</li>

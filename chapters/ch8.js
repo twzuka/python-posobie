@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch8" data-c="8">
-  <div class="sec-head">
+  <div class="sec-head" id="ch8-part-0">
     <div class="sec-num">08</div>
     <div><span class="code">Глава 08</span><h2>Цикл for</h2><p>Как перебрать все символы строки, повторить действие нужное число раз с range() и досрочно выйти из цикла через break.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch8-letters" data-old="ch8-part-1" data-s>
       <h3><span class="n">1</span>Перебор строки</h3>
       <p>Строка — это <b>последовательность</b> символов, которые стоят по порядку. Цикл <code>for</code> берёт их по одному, с первого до последнего:</p>
       <div class="cb"><pre>
@@ -29,7 +29,7 @@ y</div></div>
       <div class="note tip"><b class="t">Почему это удобно</b>Не нужен счётчик и не нужно знать длину строки: Python сам знает, где начало и где конец. Сколько символов — столько и шагов.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch8-for" data-old="ch8-part-2" data-s>
       <h3><span class="n">2</span>Как записать for</h3>
       <div class="cb"><pre>
 for letter in 'кот':
@@ -43,7 +43,7 @@ for letter in 'кот':
       </ul>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch8-in" data-old="ch8-part-3" data-s>
       <h3><span class="n">3</span>Оператор in</h3>
       <p><code>in</code> работает и без цикла: проверяет, есть ли символ или слово в строке. Ответ — <code>True</code> или <code>False</code>.</p>
       <div class="cb"><pre>
@@ -63,7 +63,7 @@ for symbol in login:
 </pre></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch8-range" data-old="ch8-part-4" data-s>
       <h3><span class="n">4</span>Повторить n раз: range()</h3>
       <p><code>range()</code> создаёт последовательность чисел, а <code>for</code> перебирает её. Так удобно повторить действие нужное число раз:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -82,7 +82,7 @@ print('Все желания учтены!')
       <div class="note tip"><b class="t">Лайфхак</b>Люди считают с единицы, а <code>range</code> — с нуля. Для «человеческого» номера печатай <code>i + 1</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch8-choose" data-old="ch8-part-5" data-s>
       <h3><span class="n">5</span>for или while?</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Ситуация</th><th>Цикл</th></tr>
@@ -107,7 +107,7 @@ for i in range(5):
       <p>С <code>for</code> короче, и нельзя забыть <code>i += 1</code>.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch8-break" data-old="ch8-part-6" data-s>
       <h3><span class="n">6</span>break — выйти досрочно</h3>
       <p>Вход в аккаунт: даём 3 попытки. Но если пароль верный с первого раза, спрашивать ещё два раза глупо. <code>break</code> сразу <b>прерывает цикл</b>:</p>
       <div class="cb"><pre>
@@ -122,7 +122,7 @@ for attempt in range(3):
       <div class="note warn"><b class="t">Осторожно</b><code>break</code> можно писать только внутри цикла. Обычно он стоит внутри <code>if</code>: «если случилось то-то — хватит».</div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch8-nested" data-old="ch8-part-7" data-s>
       <h3><span class="n">7</span>Конструкции внутри друг друга</h3>
       <p>Представь дом с двумя рядами окон. Сколько раз сработает печать? Проследи, как при каждом новом <code>i</code> счётчик <code>j</code> снова начинает с нуля.</p>
       <div class="cb"><pre>
@@ -146,7 +146,7 @@ while action != 'off':
       <p>Читаем по отступам: <code>while</code> крутит меню, пока не введут «off». Внутри него <code>if</code> запускает игру, а в игре <code>for</code> даёт 3 попытки. <code>break</code> выходит только из <b>ближайшего</b> цикла — из <code>for</code>, а меню продолжает работать.</p>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch8-trace" data-old="ch8-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>for перебирает строку</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -181,7 +181,7 @@ while action != 'off':
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch8-stop" data-old="ch8-part-9" data-s>
       <div class="stepper">
         <div class="st-top"><h3>range() и break</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -210,17 +210,12 @@ while action != 'off':
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch8-errors" data-old="ch8-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">TypeError: 'int' object is not iterable</div><div class="body"><p><b>Код</b><code>for i in 5:</code></p><p><b>Почему</b>Число нельзя перебирать — это не последовательность.</p><p><b>Как исправить</b><code>for i in range(5):</code></p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError: 'break' outside loop</div><div class="body"><p><b>Почему</b><code>break</code> стоит не внутри цикла — например, сбился отступ.</p><p><b>Как исправить</b>Сдвинь <code>break</code> внутрь <code>for</code> или <code>while</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Цикл сделал на один шаг меньше</div><div class="body"><p><b>Код</b><code>for i in range(1, 5):</code> — хотели 1…5</p><p><b>Почему</b>Последнее число в <code>range</code> не входит: получится 1, 2, 3, 4.</p><p><b>Как исправить</b><code>range(1, 6)</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Цикл не остановился после правильного ответа</div><div class="body"><p><b>Почему</b>Забыли <code>break</code>: <code>for … in range(3)</code> всегда делает все 3 шага.</p><p><b>Как исправить</b>Добавь <code>break</code> в ветку, где ответ верный.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="iterable break range stop"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch8-practice" data-old="ch8-attempt" data-s>
       <h3>Практика. Проверка логина</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -259,7 +254,7 @@ for row in range(3):
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch8-quiz" data-old="ch8-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="a"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -293,7 +288,7 @@ print('x' in 'Python')
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch8-summary" data-old="ch8-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li><code>for x in строка:</code> — перебирает символы по одному, счётчик не нужен.</li>

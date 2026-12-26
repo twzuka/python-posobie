@@ -1,4 +1,4 @@
-/* Navigation shared by the two independently hosted learning sites. */
+/* Маршрут, поиск, закладки и история чтения. */
 (() => {
   const sidebar = document.getElementById('topics-panel');
   const toggle = document.querySelector('.topics-toggle');
@@ -12,24 +12,17 @@
   const toc = document.getElementById('toc');
   const search = document.getElementById('q');
   const status = document.getElementById('search-status');
-  const resultsButton = document.querySelector('.search-results-button');
+
   const current = document.querySelector('[data-current-topic]');
   const mobile = window.matchMedia('(max-width: 900px)');
   const main = document.getElementById('main');
   const intro = document.querySelector('.hero');
-  const empty = document.querySelector('#nores, #empty');
+  const {get,put,byId,lessons,heading,compact,normalize,rank} = book;
   const baseTitle = document.title;
-  const results = document.createElement('section');
-  results.className = 'search-results';
-  results.setAttribute('aria-labelledby', 'results-heading');
-  results.hidden = true;
-  const resultsHeading = document.createElement('h2');
-  resultsHeading.id = 'results-heading';
-  resultsHeading.textContent = 'Результаты поиска';
-  const resultList = document.createElement('div');
-  resultList.className = 'search-result-list';
-  results.append(resultsHeading, resultList);
-  toc.before(results);
+  const dialog = document.querySelector('#lookup');
+  const results = byId('matches');
+  const route = byId('route');
+  const star = byId('star');
   let selectedPage = toc;
   let activeId = '';
   let open = false;
@@ -55,16 +48,18 @@
     const active = links.find(link => link.hash === '#' + id);
     current.textContent = active?.dataset.ch
       ? [...active.childNodes].map(node => node.textContent.trim()).filter(Boolean).join(' · ')
-      : id === 'words' ? 'Словарик' : 'Оглавление';
+      : byId(id)?.querySelector('h2')?.textContent || 'Оглавление';
     if (!mobile.matches || open) revealCurrent();
   }
 
   function setOpen(value, restoreFocus = true) {
     open = value && mobile.matches;
     document.body.classList.toggle('menu-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
+    const collapsed = !mobile.matches && get('collapsed',false);
+    document.body.classList.toggle('collapsed',collapsed);
+    toggle.setAttribute('aria-expanded', String(mobile.matches ? open : !collapsed));
     backdrop.hidden = !open;
-    sidebar.inert = mobile.matches && !open;
+    sidebar.inert = collapsed || (mobile.matches && !open);
     reading.inert = open;
     header.inert = open;
     if (open) {
@@ -79,7 +74,11 @@
     }
   }
 
-  toggle.addEventListener('click', () => setOpen(!open));
+  toggle.addEventListener('click', () => {
+    if (!mobile.matches) put('collapsed',!document.body.classList.contains('collapsed'));
+    setOpen(!open);
+    revealCurrent();
+  });
   close.addEventListener('click', () => setOpen(false));
   backdrop.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', event => {
@@ -147,6 +146,10 @@
       link.textContent=label;
       jump.append(link);
     }
+    const help=document.createElement('a');
+    help.href='#keys-'+(section.matches('.turtle')?'turtle':section.id==='ch13'?'modules':'run');
+    help.textContent='Как запустить';
+    jump.append(help);
     section.querySelector('.sec-head').after(jump);
   });
 
@@ -155,155 +158,263 @@
     sections.forEach(section => section.hidden = section !== page);
     toc.hidden = page !== toc;
     intro.hidden = page !== toc;
-    results.hidden = true;
-    empty.hidden = true;
-    document.querySelectorAll('.chapter-pagination').forEach(nav => nav.hidden = false);
+    preparePage(page);
+    updateSteps(page);
     document.title = page === toc ? baseTitle : page.querySelector('h2').textContent + ' — ' + baseTitle;
     mark(page.id);
-    paintLine();
   }
 
-  const clear=document.getElementById('clear');
-  const line=document.querySelector('.reading-line');
+  const aliases = new Map([...document.querySelectorAll('[data-old]')].map(el=>[el.dataset.old,el]));
+  document.querySelectorAll('#ch17 [data-s]').forEach((el,i)=>{ if (!el.id) el.id='ch17-part-'+i; });
+  const resolve = id => byId(id) || aliases.get(id);
+  const line = document.querySelector('.reading-line');
+  let explicitStep;
+  let steps = [], starred = new Set(get('stars',[])), place = get('place',null);
+  function updateSteps(page) {
+    steps = lessons.includes(page) ? [page,...page.querySelectorAll('[data-s]')] : [];
+    route.parentElement.hidden = !steps.length;
+    route.replaceChildren(...steps.map((node,i)=>new Option(i ? i+'. '+heading(node) : 'Маршрут',node.id)));
+  }
+  function paintStar() {
+    const on = starred.has(route.value);
+    star.setAttribute('aria-pressed',String(on));
+    star.textContent=on?'★':'☆';
+  }
   function paintLine(){
     const height=document.documentElement.scrollHeight-innerHeight;
     line.style.transform='scaleX('+(height>0 ? Math.min(1,Math.max(0,scrollY/height)) : 0)+')';
+    if (!steps.length) return;
+    // В двухколоночной сетке два шага могут начинаться на одной высоте.
+    const top = header.offsetHeight+32;
+    const chosen = steps.indexOf(explicitStep);
+    const rect = explicitStep?.getBoundingClientRect();
+    if (chosen > 0 && rect.bottom>top && (rect.top<=top || scrollY>=height-1)) {
+      route.selectedIndex=chosen;
+    } else {
+      explicitStep=null;
+      route.selectedIndex=scrollY>=height-1 ? steps.length-1 :
+        Math.max(0,steps.findLastIndex(node=>node.getBoundingClientRect().top<=top));
+    }
+    paintStar();
   }
-  window.addEventListener('scroll',paintLine,{passive:true});
+  function bookmarks(){
+    const box = byId('saved');
+    box.hidden = !starred.size && location.hash!=='#saved';
+    const links = [];
+    for (const id of starred) {
+      const target = resolve(id);
+      if (!target) continue;
+      const a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = target.closest('.sec').dataset.c+' · '+heading(target);
+      links.push(a);
+    }
+
+    box.lastElementChild.replaceChildren(...(links.length ? links : ['Отметь звёздочкой шаг в верхней панели главы.']));
+  }
+  star.onclick=()=>{
+    if (starred.has(route.value)) starred.delete(route.value);
+    else starred.add(route.value);
+    put('stars',[...starred]);
+    paintStar();
+    bookmarks();
+  };
+  route.onchange=()=>go(route.value);
+  let frame,saveTimer;
+  function remember() {
+    if (!steps.length) return;
+    paintLine();
+    const step = resolve(route.value) || selectedPage;
+    place = {id:step.id, offset:step.getBoundingClientRect().top};
+    put('place',place);
+  }
+  function resumeLink() {
+    let link = byId('place');
+    if (!place || !resolve(place.id)) return;
+    if (!link) {
+      link = document.createElement('a');
+      link.id = 'place';
+      byId('resume').after(link);
+    }
+    link.href = '#'+place.id;
+    link.textContent = 'К месту чтения · '+heading(resolve(place.id));
+  }
+  window.addEventListener('scroll',()=>{
+    if (!frame) frame=requestAnimationFrame(()=>{frame=null;paintLine()});
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(remember,200);
+  },{passive:true});
   new ResizeObserver(paintLine).observe(main);
-  const compact=s=>s.replace(/\s+/g,' ').trim();
-  const normalize=s=>compact(s).toLowerCase().replaceAll('ё','е');
-  // Index the lessons once. Omit quiz answers, animation data and interface labels.
-  const index=sections.map(section=>{
-    const blocks=[section.querySelector('.sec-head'),...section.querySelectorAll('[data-s]:not(.sec-head)')];
-    const items=blocks.filter(Boolean).map((node,n)=>{
-      if(!node.id) node.id=section.id+'-part-'+n;
-      const copy=node.cloneNode(true);
-      copy.querySelectorAll('script,svg,.copy,.st-ctrl,.why,.opts,.attempt details').forEach(el=>el.remove());
-      copy.querySelectorAll('h2,h3,h4,p,pre,li,td,dt,summary,.st-line').forEach(el=>el.append(' '));
-      const text=compact(copy.textContent);
-      return {node,text,key:normalize(text)};
+
+  // Поисковый индекс строится при первом обращении. Не включаем ответы и скрытые решения.
+  let index;
+  function buildIndex() {
+    return sections.flatMap(page=>{
+      const group=page.dataset.c?'lesson':page.id;
+      const blocks=[...page.querySelectorAll('.sec-head,[data-s]')];
+      return blocks.filter(el=>el.id && !el.matches('[data-quizset],#city-solution,[data-fixes]') &&
+        !el.querySelector('[data-fixes]')).map(node=>{
+        const copy=node.cloneNode(true);
+        copy.querySelectorAll('script,svg,.code-tools,.st-ctrl,.why,.opts,details,.st-note,.st-side,.mini,.hint,.experiment,button').forEach(el=>el.remove());
+        const data=node.querySelector('.stepper script');
+        if(data) copy.append(' '+JSON.parse(data.textContent).code.join(' '));
+        copy.querySelectorAll('h2,h3,h4,p,pre,li,td,.st-line,small').forEach(el=>el.append(' '));
+        const text=compact(copy.textContent);
+        const label=heading(node);
+        return {node,group,label,chapter:page.querySelector('h2').textContent,
+          title:normalize(label),text,key:normalize(text)};
+      });
     });
-    return {section,items};
-  });
-  function makeSearchResult(section,item,term){
-    const link=document.createElement('a');
-    link.className='search-result';
-    link.href='#'+item.node.id;
-    const title=document.createElement('h3');
-    title.textContent=section.querySelector('h2').textContent;
-    const excerpt=document.createElement('p');
-    const pos=item.key.indexOf(term);
-    const start=Math.max(0,pos-54),end=pos+term.length;
-    const mark=document.createElement('mark');
-    mark.textContent=item.text.slice(pos,end);
-    excerpt.append((start?'…':'')+item.text.slice(start,pos),mark,item.text.slice(end,end+105)+(item.text.length>end+105?'…':''));
-    const action=document.createElement('span');
-    action.textContent='К фрагменту →';
-    link.append(title,excerpt,action);
-    return link;
   }
-  let savedScroll=0;
+  const scope=byId('scope'), clear=byId('clear');
+  let timer;
   function updateSearch() {
-    const term=normalize(search.value);
+    clearTimeout(timer);
     clear.hidden=!search.value;
-    if(!term){
-      const wasSearching=!results.hidden || !empty.hidden;
-      resultsButton.hidden=true;
-      status.textContent='';
-      showPage(selectedPage);
-      if(wasSearching) window.scrollTo(0,savedScroll);
+    const term=normalize(search.value);
+    results.replaceChildren();
+    if (!term) {
+      status.textContent='Например, find(), цикл или NameError';
       return;
     }
-    if(results.hidden && empty.hidden) savedScroll=scrollY;
+    index ??= buildIndex();
     const hits=[];
-    for(const {section,items} of index){
-      const item=items.find(i=>i.key.includes(term));
-      if(item) hits.push(makeSearchResult(section,item,term));
-      section.hidden=true;
+    for (const item of index) {
+      if (scope.value && item.group!==scope.value) continue;
+      const score=rank(item,term);
+      if (isFinite(score)) hits.push({item,score});
     }
-    resultList.replaceChildren(...hits);
-    status.textContent=hits.length?'Найдено тем: '+hits.length:'Ничего не найдено';
-    resultsButton.hidden=!hits.length;
-    intro.hidden=toc.hidden=true;
-    results.hidden=!hits.length;
-    empty.hidden=!!hits.length;
-    document.title='Поиск — '+baseTitle;
-    mark('');
-    current.textContent='Результаты поиска';
-    window.scrollTo(0,0);
+    hits.sort((a,b)=>a.score-b.score || (a.item.group==='lesson')-(b.item.group==='lesson'));
+    status.textContent=hits.length?'Найдено: '+hits.length:'Ничего не найдено. Попробуй другое слово или раздел.';
+    let shown=0;
+    function more() {
+      const chunk=document.createDocumentFragment();
+      for(const {item} of hits.slice(shown,shown+24)) {
+        const a=document.createElement('a');
+        a.href='#'+item.node.id;
+        a.className='search-result';
+        const title=document.createElement('h3'), context=document.createElement('p'), origin=document.createElement('span');
+        title.textContent=item.label;
+        origin.textContent=item.chapter;
+        const pos=Math.max(0,item.key.indexOf(term)-42);
+        context.textContent=(pos?'…':'')+item.text.slice(pos,pos+155)+(item.text.length>pos+155?'…':'');
+        a.append(origin,title,context);
+        chunk.append(a);
+      }
+      shown+=24;
+      if (shown<hits.length) {
+        const button=document.createElement('button');
+        button.className='btn';
+        button.textContent='Ещё результаты';
+        button.onclick=()=>{const last=button.previousSibling;button.remove();more();last.nextSibling.focus()};
+        chunk.append(button);
+      }
+      results.append(chunk);
+    }
+    more();
   }
-  search.addEventListener('input',updateSearch);
-  clear.addEventListener('click',()=>{clearSearch();search.focus()});
-  search.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && search.value){e.stopPropagation();clearSearch()}
-  });
-  resultsButton.addEventListener('click', () => {
-    setOpen(false, false);
-    if (!results.hidden) focusTarget(results);
-  });
-  search.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !resultsButton.hidden) {
+  function find() {
+    if(open) setOpen(false);
+    if(!dialog.open) dialog.showModal();
+    updateSearch();
+    search.focus();
+    search.select();
+  }
+  document.querySelector('.open-search').onclick=find;
+  byId('close-search').onclick=()=>dialog.close();
+  search.oninput=()=>{clearTimeout(timer);timer=setTimeout(updateSearch,80)};
+  scope.onchange=updateSearch;
+  clear.onclick=()=>{search.value='';updateSearch();search.focus()};
+  document.addEventListener('keydown',event=>{
+    if ((event.ctrlKey||event.metaKey)&&event.code==='KeyK'&&!event.target.closest('input,textarea,select,[contenteditable]')) {
       event.preventDefault();
-      resultsButton.click();
+      find();
+    } else if(dialog.open && event.target===search) {
+      if(event.key==='Escape' && search.value){event.preventDefault();clear.click()}
+      if(event.key==='Enter'||event.key==='ArrowDown'){
+        event.preventDefault();
+        updateSearch();
+        if(event.key==='Enter') results.querySelector('a')?.click();
+        else results.querySelector('a')?.focus();
+      }
     }
   });
 
-  function focusTarget(target) {
-    for(let node=target;node;node=node.parentElement){
-      if(node.tagName==='DETAILS') node.open=true;
+  history.scrollRestoration='manual';
+  function snapshot(){
+    const filter=selectedPage.matches('.reference') ?
+      [...selectedPage.querySelectorAll('.filters input,.filters select')].map(el=>el.value) : null;
+    const state={...history.state,y:scrollY,filter,query:dialog.open?[search.value,scope.value,dialog.scrollTop]:null,
+      focus:document.activeElement.closest('.gloss')?.id};
+    history.replaceState(state,'');
+  }
+  function focusTarget(target){
+    for(let el=target;el;el=el.parentElement) if(el.tagName==='DETAILS') el.open=true;
+    if (!target.matches('a,button,input,select')) target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  }
+  function display(state) {
+    if(dialog.open) dialog.close();
+    if(open) setOpen(false,false);
+    let id;
+    try { id=decodeURIComponent(location.hash.slice(1)); } catch {}
+    const target=resolve(id) || toc;
+    const page=target.closest('section.sec') || toc;
+    if(page===toc) {resumeLink();bookmarks()}
+    page.restoreFilter?.(state?.filter,target);
+    explicitStep=target.closest("[data-s]");
+    showPage(page);
+    const ref=target.closest('.reference article');
+    document.querySelector('.back-to-lesson')?.remove();
+    if (ref && state?.back) {
+      const back=document.createElement('button');
+      back.className='btn back-to-lesson';
+      back.textContent='← Вернуться к тексту';
+      back.onclick=()=>history.back();
+      ref.prepend(back);
     }
-    target.setAttribute('tabindex', '-1');
-    target.scrollIntoView({block: 'start', behavior: 'instant'});
-    target.focus({preventScroll: true});
-  }
-  function clearSearch() {
-    if (!search.value) return;
-    search.value = '';
-    search.dispatchEvent(new Event('input', {bubbles: true}));
-  }
-  function pageFor(target) {
-    return target && (target.closest('section.sec') || target.closest('#toc'));
-  }
-  function hashTarget() {
-    try {
-      return document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    } catch {
-      return null;
+    if(id || state?.focus) focusTarget(byId(state?.focus)||target);
+    if (state?.y!=null) window.scrollTo(0,state.y);
+    else if (state?.offset!=null) window.scrollBy(0,target.getBoundingClientRect().top-state.offset);
+    else if(target===page) window.scrollTo(0,0);
+    else target.scrollIntoView({block:'start',behavior:'instant'});
+    paintLine();
+    if(state?.query){
+      [search.value,scope.value]=state.query;
+      find();
+      dialog.scrollTop=state.query[2];
     }
   }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
+  function go(id,resume=false){
+    const target=resolve(id);
+    if(!target) return;
+    if(target===main){focusTarget(main);return}
+    remember();
+    snapshot();
+    const state={back:!!(target.closest('.reference article') && lessons.includes(selectedPage) && !dialog.open)};
+    if(resume) state.offset=place.offset;
+    if(location.hash!=='#'+id || dialog.open) history.pushState(state,'','#'+id);
+    else history.replaceState(state,'');
+    display(state);
+  }
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href^="#"]');
+    if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     event.preventDefault();
-    if (target === main) {
-      focusTarget(main);
-      return;
-    }
-    clearSearch();
-    if (open) setOpen(false, false);
-    const page = pageFor(target);
-    if (page) showPage(page);
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    focusTarget(target);
+    go(a.hash.slice(1),a.id==='place');
   });
-
-  window.addEventListener('hashchange', () => {
-    clearSearch();
-    if (open) setOpen(false, false);
-    const target = hashTarget();
-    showPage(pageFor(target) || toc);
-    if (target) focusTarget(target);
-    else window.scrollTo({top: 0, behavior: 'instant'});
-  });
+  window.addEventListener('popstate',event=>display(event.state));
+  window.addEventListener('pagehide',()=>{remember();snapshot()});
   document.body.classList.add('nav-ready');
-  setOpen(false, false);
-  showPage(pageFor(hashTarget()) || toc);
-  if(hashTarget()) focusTarget(hashTarget());
-  window.addEventListener('load', () => {
-    const target = hashTarget();
-    if (target && results.hidden && empty.hidden && !open && !scrollY) focusTarget(target);
-  }, {once: true});
+  setOpen(false,false);
+  bookmarks();
+  display(history.state);
+  const initialHash=location.hash;
+  // При прямой ссылке загрузка шрифтов и иллюстраций может изменить высоту предыдущих блоков.
+  const initialY=scrollY;
+  document.fonts.ready.then(()=>{
+    if (location.hash!==initialHash || !initialHash || Math.abs(scrollY-initialY)>120 || history.state?.y!=null) return;
+    const target=resolve(initialHash.slice(1));
+    if(target && target!==selectedPage) target.scrollIntoView({block:'start'});
+  });
 })();

@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch12" data-c="12">
-  <div class="sec-head">
+  <div class="sec-head" id="ch12-part-0">
     <div class="sec-num">12</div>
     <div><span class="code">Глава 12</span><h2>Модули random и time</h2><p>Где лежат готовые инструменты Python, как их подключить и как работать со случайными числами и временем.</p></div>
   </div>
@@ -12,12 +12,12 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch12-library" data-old="ch12-part-1" data-s>
       <h3><span class="n">1</span>Стандартная библиотека и модули</h3>
       <p>Вместе с Python устанавливается огромный набор готовых инструментов — <b>стандартная библиотека</b>.</p>
       <ul>
         <li>Самые нужные команды (<code>print</code>, <code>input</code>, <code>len</code>, <code>round</code>) — <b>встроенные</b>, они работают сразу.</li>
-        <li>Остальные разложены по отдельным файлам — <b>модулям</b>. Их нужно подключить перед использованием.</li>
+        <li>Многие другие функции собраны в <b>модулях</b>. Подключи модуль, чтобы обратиться к его функциям. Свой модуль можно написать в файле .py. У встроенного модуля, например time, отдельного файла .py может не быть.</li>
       </ul>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Модуль</th><th>Для чего</th></tr>
@@ -29,7 +29,7 @@ document.write(String.raw`
       <div class="analogy"><span class="ico">🧰</span><div>Как ящик с инструментами: молоток всегда под рукой, а дрель лежит в отдельном чемоданчике — достаёшь, когда понадобится.</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch12-import" data-old="ch12-part-2" data-s>
       <h3><span class="n">2</span>Как подключить модуль</h3>
       <p>Модули подключают в самом начале программы. Есть три способа:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -41,7 +41,7 @@ document.write(String.raw`
       <div class="note tip"><b class="t">Какой выбрать</b><code>import random</code> — сразу видно, откуда функция. <code>from … import randint</code> — короче, если функция нужна часто. Способ со звёздочкой лучше не использовать: непонятно, откуда что взялось.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch12-random" data-old="ch12-part-3" data-s>
       <h3><span class="n">3</span>Случайные числа: random</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Функция</th><th>Что возвращает</th></tr>
@@ -58,7 +58,7 @@ print('На кубике выпало:', dice)
       <div class="note warn"><b class="t">Не перепутай</b>В <code>randint(1, 6)</code> число 6 <b>может</b> выпасть. А в <code>range(1, 6)</code> последнее число не входит. Это разные функции с разными правилами.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch12-teams" data-old="ch12-part-4" data-s>
       <h3><span class="n">4</span>Где пригодится random</h3>
       <p><b>Жеребьёвка</b> — случайная пара разных команд. Если второй номер совпал с первым, разыграем только его ещё раз. С одной командой такой цикл никогда бы не закончился.</p>
       <div class="cb"><pre>
@@ -86,7 +86,7 @@ while name != 'off':
       <div class="note tip"><b class="t">Лайфхак</b>Для события с шансом 30% сначала напиши <code>from random import random</code>. В условии используй <code>if random() &lt; 0.3:</code>. За десять попыток успехов может быть больше или меньше трёх.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch12-time" data-old="ch12-part-5" data-s>
       <h3><span class="n">5</span>Время: time</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Функция</th><th>Что делает</th></tr>
@@ -106,7 +106,7 @@ print('Прошло:', round(end - start, 2), 'с')
       <div class="note tip"><b class="t">Лайфхак</b>Подключить сразу несколько функций можно через запятую: <code>from time import time, sleep</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch12-stopwatch" data-old="ch12-part-6" data-s>
       <h3><span class="n">6</span>Секундомер и обратный отсчёт</h3>
       <p><b>Секундомер:</b> засекаем время в момент старта и в момент остановки.</p>
       <div class="cb"><pre>
@@ -133,7 +133,7 @@ print('Старт!')
       <div class="note tip"><b class="t">Лайфхак</b>Перевести секунды в минуты — <code>seconds / 60</code>, а целые минуты — <code>int(seconds / 60)</code> или <code>seconds // 60</code>.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch12-trace" data-old="ch12-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Игра «Угадай число» с randint</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -165,7 +165,7 @@ print('Старт!')
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch12-timer" data-old="ch12-part-8" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Секундомер с time()</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -193,18 +193,12 @@ print('Старт!')
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch12-errors" data-old="ch12-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">NameError: name 'randint' is not defined</div><div class="body"><p><b>Почему</b>Модуль не подключили, или подключили через <code>import random</code>, а вызывают без имени модуля.</p><p><b>Как исправить</b>Добавь в начало <code>from random import randint</code> или пиши <code>random.randint(…)</code>.</p></div></div>
-        <div class="err-item"><div class="msg">NameError: name 'random' is not defined</div><div class="body"><p><b>Почему</b>Подключили одну функцию (<code>from random import randint</code>), а вызывают через точку: <code>random.randint</code>.</p><p><b>Как исправить</b>Пиши просто <code>randint(…)</code> или подключи весь модуль: <code>import random</code>.</p></div></div>
-        <div class="err-item"><div class="msg">AttributeError: module 'random' has no attribute 'randInt'</div><div class="body"><p><b>Почему</b>Опечатка в имени функции — большие и маленькие буквы важны.</p><p><b>Как исправить</b><code>randint</code> — все буквы маленькие.</p></div></div>
-        <div class="err-item"><div class="msg">ModuleNotFoundError: No module named 'Random'</div><div class="body"><p><b>Почему</b>Опечатка в названии модуля.</p><p><b>Как исправить</b>Названия модулей пишутся маленькими буквами: <code>random</code>, <code>time</code>.</p></div></div>
-        <div class="err-item"><div class="msg">AttributeError: module 'random' has no attribute 'randint'</div><div class="body"><p><b>Почему</b>Свой файл назвали <code>random.py</code> (или <code>time.py</code>). Python подключает его вместо настоящего модуля.</p><p><b>Как исправить</b>Переименуй файл, например в <code>dice_game.py</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="randint random spelling module shadow"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch12-practice" data-old="ch12-attempt" data-s>
       <h3>Практика. Игра на скорость</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -252,7 +246,7 @@ print(round(elapsed, 2))
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch12-quiz" data-old="ch12-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="c"><p class="q">Какие числа может вернуть <code>randint(1, 3)</code>?</p><div class="opts"><button data-k="a">1, 2</button><button data-k="b">0, 1, 2</button><button data-k="c">1, 2, 3</button></div><div class="why"><b></b>У <code>randint</code> обе границы входят.</div></div>
@@ -262,14 +256,14 @@ print(round(3.14159, 2))
 </pre></div><div class="opts"><button data-k="a">3.14</button><button data-k="b">3.1</button><button data-k="c">3</button></div><div class="why"><b></b>Второй аргумент — число знаков после точки: два.</div></div>
         <div class="quiz" data-answer="c"><p class="q">Что делает <code>sleep(3)</code>?</p><div class="opts"><button data-k="a">возвращает 3</button><button data-k="b">выключает компьютер через 3 секунды</button><button data-k="c">ставит программу на паузу на 3 секунды</button></div><div class="why"><b></b>Программа «засыпает» на указанное число секунд, потом продолжает работу.</div></div>
         <div class="quiz" data-answer="b"><p class="q">Как узнать, сколько секунд прошло между двумя моментами?</p><div class="opts"><button data-k="a">напечатать time()</button><button data-k="b">вычесть: end − start</button><button data-k="c">sleep(end)</button></div><div class="why"><b></b>Запомни время старта, затем вычти его из времени финиша.</div></div>
-        <div class="quiz" data-answer="a"><p class="q">Свой файл назвали <code>random.py</code>. Что будет?</p><div class="opts"><button data-k="a">import random подключит твой файл вместо настоящего модуля</button><button data-k="b">ничего страшного</button><button data-k="c">Python переименует файл сам</button></div><div class="why"><b></b>Python сначала ищет модуль рядом с программой. Не называй файлы как модули стандартной библиотеки.</div></div>
+        <div class="quiz" data-answer="a"><p class="q">Свой файл назвали <code>random.py</code>. Что будет?</p><div class="opts"><button data-k="a">import random подключит твой файл вместо настоящего модуля</button><button data-k="b">ничего страшного</button><button data-k="c">Python переименует файл сам</button></div><div class="why"><b></b>При обычном запуске файла Python может найти соседний random.py раньше стандартного random. Не называй файлы как модули стандартной библиотеки.</div></div>
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch12-summary" data-old="ch12-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
-        <li>Стандартная библиотека — встроенные команды плюс модули, которые нужно подключать.</li>
+        <li>Встроенные функции доступны сразу. Для работы с модулями стандартной библиотеки, такими как random и time, нужен import.</li>
         <li><code>import random</code> → <code>random.randint()</code>; <code>from random import randint</code> → <code>randint()</code>.</li>
         <li><code>randint(a, b)</code> — случайное целое, обе границы включительно; <code>random()</code> — число от 0 включительно до 1 исключительно.</li>
         <li><code>time()</code> — текущее время в секундах; разница двух значений — сколько прошло. <code>sleep(сек)</code> — пауза.</li>

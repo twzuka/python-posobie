@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch2" data-c="2">
-  <div class="sec-head">
+  <div class="sec-head" id="ch2-part-0">
     <div class="sec-num">02</div>
     <div><span class="code">Глава 02</span><h2>Переменные и ввод данных</h2><p>Как программа запоминает значения, какими бывают данные и как спросить что-то у пользователя.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch2-variables" data-old="ch2-part-1" data-s>
       <h3><span class="n">1</span>Зачем нужны переменные</h3>
       <p>Допустим, нужно посчитать стоимость билетов в кино. Можно написать так:</p>
       <div class="cb"><pre>
@@ -28,7 +28,7 @@ print(ticket_price * friends)
 </pre><div class="out">1400</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-assign" data-old="ch2-part-2" data-s>
       <h3><span class="n">2</span>Как создать переменную</h3>
       <div class="analogy"><span class="ico">📦</span><div>Представь коробку с наклейкой. Наклейка — <b>имя</b> переменной, а то, что лежит внутри, — её <b>значение</b>.</div></div>
       <p>Переменная создаётся <b>присваиванием</b>: имя, знак <code>=</code>, значение.</p>
@@ -41,7 +41,7 @@ height = 1.62
       <p>Когда переменная создана, её имя можно использовать вместо значения: <code>print(age)</code> напечатает <code>14</code>.</p>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch2-trace" data-old="ch2-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Переменная хранит значение, а не формулу</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -65,7 +65,7 @@ height = 1.62
       </div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-update" data-old="ch2-part-4" data-s>
       <h3><span class="n">3</span>Новое значение из старого</h3>
       <p>Значение переменной можно менять сколько угодно раз. Часто новое значение считают из старого:</p>
       <div class="cb"><pre>
@@ -83,7 +83,7 @@ score = score + 5
       </div>
     </div>
 
-    <div class="stepper" data-s>
+    <div class="stepper" id="ch2-points" data-old="ch2-part-5" data-s>
       <div class="st-top"><h3>Считаем очки</h3><span class="st-badge">Запусти по шагам</span></div>
       <div class="st-body" style="grid-template-columns:minmax(0,1fr)">
         <div class="st-code" style="border-right:0;border-bottom:1px solid var(--code-line)"></div>
@@ -105,7 +105,7 @@ score = score + 5
       ]}</script>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-names" data-old="ch2-part-6" data-s>
       <h3><span class="n">4</span>Как назвать переменную</h3>
       <p><b>Правила</b> — без них будет ошибка:</p>
       <ul>
@@ -125,7 +125,7 @@ score = score + 5
       <div class="note tip"><b class="t">Лайфхак</b>Пиши имена английскими словами маленькими буквами через <code>_</code>: <code>book_title</code>, <code>max_score</code>. Так принято у программистов на Python.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-types" data-old="ch2-part-7" data-s>
       <h3><span class="n">5</span>Типы данных</h3>
       <p>Данные бывают разных видов — <b>типов</b>. Пока нам нужны три:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -141,7 +141,7 @@ print(type(42), type(4.2), type('42'))
       <div class="note warn"><b class="t">Осторожно</b>Дробь пишется через <b>точку</b>. <code>print(3,5)</code> напечатает <code>3 5</code> — для Python это два разных числа через запятую.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-operations" data-old="ch2-part-8" data-s>
       <h3><span class="n">6</span>Что умеют числа и строки</h3>
       <p>Одни и те же знаки работают по-разному в зависимости от типа:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -154,7 +154,7 @@ print(type(42), type(4.2), type('42'))
       <p>Это очень важно для следующей темы — ввода.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-input" data-old="ch2-part-9" data-s>
       <h3><span class="n">7</span>Функция input()</h3>
       <p><code>input()</code> останавливает программу и ждёт, пока пользователь что-то напечатает и нажмёт <b>Enter</b>. Введённое можно сохранить в переменную.</p>
       <div class="cb"><pre>
@@ -167,7 +167,7 @@ print('Привет,', name)
       <div class="note warn"><b class="t">Главное правило</b><code>input()</code> <b>всегда</b> возвращает строку <code>str</code>, даже если ввели цифры. Ввели <code>14</code> — получили <code>'14'</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch2-convert" data-old="ch2-part-10" data-s>
       <h3><span class="n">8</span>Преобразование типов с помощью int(), float(), str()</h3>
       <p>Сравни <code>int(' -5 ')</code> → −5 и <code>int('+5')</code> → 5. Готовое число <code>int(3.9)</code> даёт 3, а <code>int(-3.9)</code> даёт −3. Дробная часть отбрасывается в сторону нуля. В строке <code>'3.9'</code> есть точка, поэтому сначала понадобится <code>float()</code>. Обратный путь в текст даёт <code>str(5)</code> → <code>'5'</code>.</p>
       <p>Чтобы считать с введёнными числами, строку нужно превратить в число:</p>
@@ -187,7 +187,7 @@ print('Через 5 лет тебе будет', age + 5)
       <p><code>str()</code> нужна, чтобы склеить текст с числом через <code>+</code>: <code>'Мне ' + str(14) + ' лет'</code>. Но проще передать их в <code>print</code> через запятую.</p>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch2-addition" data-old="ch2-part-11" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Почему 3 + 4 = 34</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -212,18 +212,12 @@ print('Через 5 лет тебе будет', age + 5)
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch2-errors" data-old="ch2-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">NameError: name 'scor' is not defined</div><div class="body"><p><b>Почему</b>Опечатка в имени, или переменную используют раньше, чем создали. Python читает сверху вниз и про неё ещё не знает.</p><p><b>Как исправить</b>Проверь имя буква в букву и что присваивание стоит <b>выше</b>.</p></div></div>
-        <div class="err-item"><div class="msg">NameError: name 'Привет' is not defined</div><div class="body"><p><b>Код</b><code>print(Привет)</code></p><p><b>Почему</b>Забыли кавычки — Python решил, что <code>Привет</code> это имя переменной.</p><p><b>Как исправить</b><code>print('Привет')</code>.</p></div></div>
-        <div class="err-item"><div class="msg">TypeError: can only concatenate str (not "int") to str</div><div class="body"><p><b>Код</b><code>print('Итого: ' + 5)</code> или <code>input()</code> без <code>int()</code>, а потом <code>+ 1</code></p><p><b>Почему</b>Складывают строку и число.</p><p><b>Как исправить</b>Переведи строку в число через <code>int()</code> или число в строку через <code>str()</code>. Либо передай в <code>print</code> через запятую.</p></div></div>
-        <div class="err-item"><div class="msg">ValueError: invalid literal for int() with base 10: '250 руб'</div><div class="body"><p><b>Почему</b>В строке для <code>int()</code> допустимы знак + или − и пробелы по краям. Буквы, пустая строка и запись <code>'3.5'</code> не подходят.</p><p><b>Как исправить</b>Убери «руб». Для дробной цены используй <code>float('3.5')</code>.</p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError: invalid decimal literal</div><div class="body"><p><b>Код</b><code>1st = 5</code></p><p><b>Почему</b>Имя переменной начинается с цифры.</p><p><b>Как исправить</b>Назови иначе: <code>first = 5</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="name text type value digit"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch2-practice" data-old="ch2-attempt" data-s>
       <h3>Практика. Билеты на экскурсию</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -254,7 +248,7 @@ print(name + ', дней в пути: ' + str(days))
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch2-quiz" data-old="ch2-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -284,7 +278,7 @@ print(int('12') + 3)
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch2-summary" data-old="ch2-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li>Переменная — имя, за которым хранится значение. Создаётся присваиванием: <code>имя = значение</code>.</li>

@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch10" data-c="10">
-  <div class="sec-head">
+  <div class="sec-head" id="ch10-part-0">
     <div class="sec-num">10</div>
     <div><span class="code">Глава 10</span><h2>Свои функции: def и return</h2><p>Как «упаковать» кусок программы под своим именем, передать ему данные и получить обратно результат.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch10-functions" data-old="ch10-part-1" data-s>
       <h3><span class="n">1</span>Зачем нужны свои функции</h3>
       <p>Ты уже пользовался готовыми функциями: <code>print()</code>, <code>input()</code>, <code>len()</code>. <b>Функция</b> — это кусок программы с именем, который можно вызвать сколько угодно раз.</p>
       <p>Допустим, нужно печатать карточки участников турнира. Без функции код карточки придётся копировать в каждое место, где она нужна. А если поменяется название турнира — исправлять во всех копиях.</p>
@@ -35,13 +35,13 @@ for i in range(2):
       <div class="analogy"><span class="ico">📖</span><div>Функция — как рецепт в кулинарной книге. Написал его один раз, а потом просто говоришь «приготовь блины» — и не пересказываешь рецепт заново.</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-def" data-old="ch10-part-2" data-s>
       <h3><span class="n">2</span>Как объявить функцию</h3>
       <p>Создание функции называется <b>объявлением</b>. Для этого нужно:</p>
       <ol>
         <li>написать слово <code>def</code> (от англ. define — «определить»);</li>
         <li>придумать имя, поставить скобки и двоеточие;</li>
-        <li>с отступом в 4 пробела написать <b>тело функции</b> — команды, которые она выполняет.</li>
+        <li>с отступом (обычно четыре пробела) написать <b>тело функции</b> — команды, которые она выполняет.</li>
       </ol>
       <div class="cb"><pre>
 def say_hello():
@@ -55,7 +55,7 @@ say_hello()
       <div class="note tip"><b class="t">Лайфхак</b>Объявляй функции в начале программы. Python читает код сверху вниз и должен узнать о функции до того, как её вызовут.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-parameters" data-old="ch10-part-3" data-s>
       <h3><span class="n">3</span>Параметры и аргументы</h3>
       <p>Чаще всего функции нужны данные: кого поприветствовать, что посчитать. Для этого в скобках пишут <b>параметры</b> — переменные, которые получат значения при вызове.</p>
       <div class="cb"><pre>
@@ -80,7 +80,7 @@ print_card('Аня', '7Б')
 </pre><div class="out">Игрок: Аня | Класс: 7Б</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-return" data-old="ch10-part-4" data-s>
       <h3><span class="n">4</span>return — вернуть результат</h3>
       <p>Вспомни: <code>len('кот')</code> <b>возвращает</b> число 3, и его можно положить в переменную. Своя функция тоже так умеет — с помощью <code>return</code>.</p>
       <div class="cb"><pre>
@@ -96,7 +96,7 @@ print(square(3) + 1)
       <div class="note tip"><b class="t">Лайфхак</b>Функция без <code>return</code> на самом деле тоже возвращает значение — специальное «ничего» <code>None</code>. Поэтому <code>print(print('a'))</code> печатает сначала <code>a</code>, а потом <code>None</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-exit" data-old="ch10-part-5" data-s>
       <h3><span class="n">5</span>return сразу завершает функцию</h3>
       <p>Как только Python доходит до <code>return</code>, функция заканчивается, а строки ниже не выполняются. Поэтому <code>return</code> удобно ставить в разных ветках <code>if</code>:</p>
       <div class="cb"><pre>
@@ -116,10 +116,10 @@ print(get_prize(40))
       <p>Последняя строка сработает, только если ни одно условие не подошло, — <code>else</code> здесь не нужен.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-local" data-old="ch10-part-6" data-s>
       <h3><span class="n">6</span>Где «живут» переменные</h3>
       <p>Переменные, которые созданы <b>внутри</b> функции (и её параметры), — <b>локальные</b>. Они существуют, только пока функция работает, а снаружи их не видно.</p>
-      <div class="cb"><pre>
+      <div class="cb" data-label="Пример с ошибкой"><pre>
 def get_average(a, b):
     result = (a + b) / 2
     return result
@@ -132,7 +132,7 @@ print(result)
       <p>Нужен результат снаружи — верни его через <code>return</code> и сохрани в переменную при вызове.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-none" data-old="ch10-part-7" data-s>
       <h3><span class="n">7</span>print или return?</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th></th><th><code>print</code> в функции</th><th><code>return</code></th></tr>
@@ -152,7 +152,7 @@ None</div></div>
       <div class="note tip"><b class="t">Правило</b>Если результат функции нужен дальше в программе — используй <code>return</code>. Печатай его уже снаружи.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch10-names" data-old="ch10-part-8" data-s>
       <h3><span class="n">8</span>Как назвать функцию</h3>
       <p>Правила те же, что для переменных: латинские буквы, цифры, <code>_</code>, не с цифры. А чтобы код читался легко:</p>
       <ul>
@@ -162,7 +162,7 @@ None</div></div>
       </ul>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch10-trace" data-old="ch10-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Как Python выполняет вызов функции</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -191,7 +191,7 @@ None</div></div>
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch10-scope" data-old="ch10-part-10" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Локальная переменная исчезает после return</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -218,19 +218,12 @@ None</div></div>
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch10-errors" data-old="ch10-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">NameError: name 'hello' is not defined</div><div class="body"><p><b>Почему</b>Функцию вызвали раньше, чем объявили, или опечатались в имени.</p><p><b>Как исправить</b>Перенеси <code>def</code> выше вызова и проверь имя буква в букву.</p></div></div>
-        <div class="err-item"><div class="msg">TypeError: get_prize() missing 1 required positional argument: 'score'</div><div class="body"><p><b>Почему</b>У функции есть параметр, а при вызове аргумент не передали: <code>get_prize()</code>.</p><p><b>Как исправить</b>Передай значение в скобках: <code>get_prize(150)</code>.</p></div></div>
-        <div class="err-item"><div class="msg">TypeError: get_prize() takes 1 positional argument but 2 were given</div><div class="body"><p><b>Почему</b>Аргументов передали больше, чем параметров у функции.</p><p><b>Как исправить</b>Сверь число аргументов при вызове с числом параметров в <code>def</code>.</p></div></div>
-        <div class="err-item"><div class="msg">NameError: name 'result' is not defined</div><div class="body"><p><b>Почему</b>Пытаются использовать локальную переменную функции в основной программе.</p><p><b>Как исправить</b>Верни значение через <code>return</code> и сохрани его: <code>avg = get_average(4, 5)</code>.</p></div></div>
-        <div class="err-item"><div class="msg">TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</div><div class="body"><p><b>Почему</b>В функции забыли <code>return</code> (или написали <code>print</code> вместо него), и она вернула <code>None</code>.</p><p><b>Как исправить</b>Замени <code>print(...)</code> внутри функции на <code>return ...</code>.</p></div></div>
-        <div class="err-item"><div class="msg">IndentationError: expected an indented block after function definition</div><div class="body"><p><b>Почему</b>Тело функции написано без отступа.</p><p><b>Как исправить</b>Все команды функции — с отступом 4 пробела после строки с <code>def</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="function missing extra local none body"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch10-source" data-old="ch10-part-12" data-s>
       <h3>Откуда берётся число?</h3>
       <p>Угадай две цены. В первой функции <code>price</code> читается снаружи. Во второй цена передаётся явно, поэтому её легко поменять для одного заказа.</p>
       <div class="cb"><pre>
@@ -248,7 +241,7 @@ print(total(3, 25))
       <p>Ответы 60 и 75. Поменяй внешнюю цену на 10. Изменится только первый ответ. При вызове <code>total(3)</code> возникнет <code>TypeError</code>. Сравни число аргументов в вызове с двумя параметрами в определении.</p>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch10-practice" data-old="ch10-attempt" data-s>
       <h3>Практика. Результат функции</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -289,7 +282,7 @@ print(cost(1, 80))
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch10-quiz" data-old="ch10-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -330,7 +323,7 @@ print(total)
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch10-summary" data-old="ch10-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li><code>def имя(параметры):</code> — объявление функции, тело пишется с отступом. Выполняется только при вызове: <code>имя(аргументы)</code>.</li>

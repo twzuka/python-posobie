@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch9" data-c="9">
-  <div class="sec-head">
+  <div class="sec-head" id="ch9-part-0">
     <div class="sec-num">09</div>
     <div><span class="code">Глава 09</span><h2>Собираем всё вместе: вложенные конструкции</h2><p>Как из if, while и for собрать большую программу — например, чат-бота или игру с попытками — и не запутаться в отступах.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch9-plan" data-old="ch9-part-1" data-s>
       <h3><span class="n">1</span>Большая задача — это много маленьких</h3>
       <p>Допустим, нужен бот-помощник для игрового клуба: он советует игру, рассказывает шутку и продаёт стикеры за очки. Сразу писать код страшно — непонятно, с чего начать.</p>
       <p>Поэтому сначала составь <b>план</b>: что бот делает в целом, а что — в каждом разделе.</p>
@@ -27,7 +27,7 @@ document.write(String.raw`
       <div class="note tip"><b class="t">Лайфхак</b>Нарисуй блок-схему на листочке или напиши план комментариями <code>#</code> прямо в коде. Потом заменяй каждый комментарий на настоящие команды.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-choose" data-old="ch9-part-2" data-s>
       <h3><span class="n">2</span>Шпаргалка: какую конструкцию выбрать</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Если в задаче…</th><th>Бери</th></tr>
@@ -42,7 +42,7 @@ document.write(String.raw`
       </table></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-bot" data-old="ch9-part-3" data-s>
       <h3><span class="n">3</span>Шаблон «чат-бот»</h3>
       <p>Почти любой текстовый бот устроен одинаково: <code>while</code> крутится, пока не введут слово выхода, а внутри <code>if – elif – else</code> выбирает ответ.</p>
       <div class="cb"><pre>
@@ -61,11 +61,11 @@ print('Пока!')
       <div class="note warn"><b class="t">Осторожно</b>Последняя строка цикла — новый <code>input</code>. Без неё бот получит один вопрос и будет отвечать на него бесконечно.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-lower" data-old="ch9-part-4" data-s>
       <h3><span class="n">4</span>Бот понимает «Стоп», «СТОП» и «стоп»</h3>
       <p>Пользователи пишут как угодно: с большой буквы, капсом. Если сравнивать как есть, <code>'Стоп' != 'стоп'</code>, и бот не остановится.</p>
       <p>Решение — сразу делать ответ маленькими буквами, а в условиях писать слова тоже маленькими:</p>
-      <div class="cb"><pre>
+      <div class="cb" data-label="Фрагмент · ввод"><pre>
 answer = input('Продолжить? ').lower()
 </pre></div>
       <p>Можно разрешить несколько слов для выхода — через <code>and</code>:</p>
@@ -79,7 +79,7 @@ while answer != 'стоп' and answer != 'выход':
       <div class="note warn"><b class="t">Частая ошибка</b>Написать здесь <code>or</code>. Условие <code>answer != 'стоп' or answer != 'выход'</code> верно всегда (ответ не может быть сразу обоими словами), и цикл станет бесконечным.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-empty" data-old="ch9-part-5" data-s>
       <h3><span class="n">5</span>Пустой ввод</h3>
       <p>Если пользователь просто нажал <kbd>Enter</kbd>, <code>input</code> вернёт пустую строку <code>''</code> — в ней ноль символов.</p>
       <div class="cb"><pre>
@@ -92,7 +92,7 @@ else:
       <div class="note tip"><b class="t">Лайфхак</b>В чат-боте проверку на пустую строку удобно поставить отдельным <code>elif question == '':</code> — так бот вежливо попросит написать хоть что-нибудь.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-attempts" data-old="ch9-part-6" data-s>
       <h3><span class="n">6</span>Шаблон «N попыток»</h3>
       <p>Когда попыток ограниченное число, бери <code>for … in range(N)</code>. Угадал раньше — <code>break</code>, чтобы не спрашивать дальше.</p>
       <div class="cb"><pre>
@@ -108,11 +108,11 @@ print('Игра окончена')
       <p>Если все 3 попытки неудачные, цикл закончится сам, и программа перейдёт к строке после него.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-branches" data-old="ch9-part-7" data-s>
       <h3><span class="n">7</span>Вложенный if или and?</h3>
-      <p>Игра «Угадай два числа»: нужно сообщить, угаданы оба, только первое, только второе или ни одного. Это можно записать двумя способами — оба правильные.</p>
+      <p>Игра «Угадай два числа»: нужно сообщить, угаданы оба, только первое, только второе или ни одного. Это можно записать двумя способами — оба правильные.</p><p>Перед любым из двух фрагментов запиши по одному присваиванию на строке. Задай <code>n1 = 3</code>, <code>n2 = 5</code>, затем догадки <code>g1 = 3</code>, <code>g2 = 4</code>. Оба варианта должны вывести «Первое!».</p>
       <div class="vs">
-        <div><p><b>Через and</b> — каждое условие описывает ситуацию целиком:</p><div class="cb"><pre>
+        <div><p><b>Через and</b> — каждое условие описывает ситуацию целиком:</p><div class="cb" data-label="Фрагмент · нужны g1, g2, n1, n2"><pre>
 if g1 == n1 and g2 == n2:
     print('Оба!')
 elif g1 == n1 and g2 != n2:
@@ -122,7 +122,7 @@ elif g1 != n1 and g2 == n2:
 else:
     print('Мимо!')
 </pre></div></div>
-        <div><p><b>Через вложенный if</b> — сначала первое число, потом второе:</p><div class="cb"><pre>
+        <div><p><b>Через вложенный if</b> — сначала первое число, потом второе:</p><div class="cb" data-label="Фрагмент · нужны g1, g2, n1, n2"><pre>
 if g1 == n1:
     if g2 == n2:
         print('Оба!')
@@ -138,7 +138,7 @@ else:
       <div class="note tip"><b class="t">Как выбрать</b>Если условия короткие — удобнее <code>and</code>. Если внутри каждой ветки ещё много действий (например, <code>break</code> или новый вопрос) — удобнее вложенный <code>if</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-menu" data-old="ch9-part-8" data-s>
       <h3><span class="n">8</span>Меню с разделами</h3>
       <p>Внутри раздела меню может быть своё маленькое меню. Пример — магазин очков:</p>
       <div class="cb"><pre>
@@ -161,15 +161,15 @@ while choice != '3':
     print('Очков:', points)
     choice = input('1 — магазин, 2 — бонус, 3 — выход: ')
 </pre></div>
-      <p>Здесь три уровня: цикл меню → выбор раздела → выбор товара. Каждый уровень — ещё 4 пробела отступа.</p>
+      <p>Здесь три уровня: цикл меню → выбор раздела → выбор товара. В этом примере на каждый уровень добавляем четыре пробела.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch9-indent" data-old="ch9-part-9" data-s>
       <h3><span class="n">9</span>Как читать код с отступами</h3>
-      <p>Отступ показывает, <b>внутри чего</b> стоит строка. Смотри на начало строки:</p>
+      <p>Отступ показывает, <b>внутри чего</b> стоит строка. Смотри на начало строки. В таблице для каждого уровня взят обычный отступ в четыре пробела.</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Отступ</th><th>Где находится строка</th></tr>
-        <tr><td>0 пробелов</td><td>основная программа — выполняется всегда</td></tr>
+        <tr><td>0 пробелов</td><td>основная программа, за пределами блока</td></tr>
         <tr><td>4 пробела</td><td>внутри первого <code>while</code> / <code>for</code> / <code>if</code></td></tr>
         <tr><td>8 пробелов</td><td>внутри второго уровня</td></tr>
         <tr><td>12 пробелов</td><td>внутри третьего уровня</td></tr>
@@ -178,7 +178,7 @@ while choice != '3':
       <div class="note warn"><b class="t">Осторожно</b>Больше 3–4 уровней — сигнал, что код трудно читать. Попробуй упростить условие через <code>and</code> или вынести часть в отдельную переменную.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch9-trace" data-old="ch9-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Чат-бот по шагам</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -209,7 +209,7 @@ while choice != '3':
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch9-guessing" data-old="ch9-part-11" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Угадай два числа: три уровня вложенности</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -245,18 +245,12 @@ while choice != '3':
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch9-errors" data-old="ch9-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">Бот отвечает на один вопрос бесконечно</div><div class="body"><p><b>Почему</b>Внутри <code>while</code> нет нового <code>input</code>, и переменная с вопросом не меняется.</p><p><b>Как исправить</b>Последней строкой тела цикла снова спроси пользователя — с тем же отступом, что и <code>if</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Бот не останавливается, хотя ввели «Стоп»</div><div class="body"><p><b>Почему</b>Сравнение чувствительно к большим буквам, или условие выхода записано через <code>or</code>.</p><p><b>Как исправить</b>Добавь <code>.lower()</code> к каждому <code>input</code>, а несколько слов выхода соединяй через <code>and</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Цикл сделал только один шаг</div><div class="body"><p><b>Код</b><code>break</code> стоит с отступом цикла, а не внутри <code>if</code></p><p><b>Почему</b>Тогда <code>break</code> срабатывает на каждом шаге, а не только при победе.</p><p><b>Как исправить</b>Сдвинь <code>break</code> на уровень вглубь — под <code>print('Победа!')</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Срабатывает не тот else</div><div class="body"><p><b>Почему</b><code>else</code> записан с неправильным отступом и стал парой другого <code>if</code>. Python не выдаёт ошибку — просто программа ведёт себя странно.</p><p><b>Как исправить</b>Проверь вертикаль: <code>else</code> должен стоять ровно под своим <code>if</code>.</p></div></div>
-        <div class="err-item"><div class="msg">IndentationError: expected an indented block</div><div class="body"><p><b>Почему</b>После строки с двоеточием (<code>while</code>, <code>for</code>, <code>if</code>, <code>else</code>) следующая строка без дополнительного отступа.</p><p><b>Как исправить</b>Каждое двоеточие — это «дальше +4 пробела».</p></div></div>
-      </div>
+      <div class="errs" data-fixes="bot case early branch indent"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch9-practice" data-old="ch9-attempt" data-s>
       <h3>Практика. Бот для посетителей</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -305,7 +299,7 @@ while text != 'выход':
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch9-cinema" data-old="ch9-part-14" data-s>
       <h3>Свой чат-бот для кинотеатра</h3>
       <p>Зритель хочет узнать, что идёт в кино, во сколько начинается сеанс и сколько стоит билет. Придумай короткие команды и ответы для каждого вопроса.</p>
       <ol>
@@ -317,7 +311,7 @@ while text != 'выход':
       <p>Введи по очереди «ЦЕНА», «время», «?», пустую строку и «выход». Бот должен назвать цену, сообщить время, дважды показать подсказку и завершить диалог. Если он повторяет один ответ, проверь, где запрашивается следующая команда.</p>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch9-quiz" data-old="ch9-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="a"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -358,7 +352,7 @@ print(answer.lower() == 'off')
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch9-summary" data-old="ch9-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li>Большую задачу сначала разбей на части: меню, разделы, действия. План можно написать комментариями.</li>
