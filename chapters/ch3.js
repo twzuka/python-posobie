@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch3" data-c="3">
-  <div class="sec-head">
+  <div class="sec-head" id="ch3-part-0">
     <div class="sec-num">03</div>
     <div><span class="code">Глава 03</span><h2>Строки</h2><p>Как узнать длину текста, достать из него нужный символ или кусок и найти в нём слово.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch3-len" data-old="ch3-part-1" data-s>
       <h3><span class="n">1</span>Длина строки: len()</h3>
       <p>Строка — это цепочка символов. Символ — это любая буква, цифра, знак препинания и даже <b>пробел</b>.</p>
       <p>Функция <code>len()</code> считает, сколько символов в строке, и возвращает число.</p>
@@ -26,7 +26,7 @@ print(length)
       <div class="note tip"><b class="t">Где пригодится</b>Проверить, что пароль не короче 8 символов, или что отзыв достаточно подробный.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch3-index" data-old="ch3-part-2" data-s>
       <h3><span class="n">2</span>Номера символов</h3>
       <p>У каждого символа в строке есть номер — <b>индекс</b>. Python считает <b>с нуля</b>:</p>
       <div class="idx" aria-label="Индексы строки Python">
@@ -43,7 +43,7 @@ h</div></div>
       <div class="note tip"><b class="t">Лайфхак</b>Номера можно считать с конца: <code>word[-1]</code> — последний символ, <code>word[-2]</code> — предпоследний.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch3-slice" data-old="ch3-part-3" data-s>
       <h3><span class="n">3</span>Часть строки: срез</h3>
       <p>Чтобы вырезать кусок, укажи в скобках два номера через двоеточие: <b>откуда</b> и <b>докуда</b>.</p>
       <div class="cb"><pre>
@@ -56,7 +56,7 @@ thon</div></div>
       <div class="note tip"><b class="t">Лайфхак</b>Номер можно не писать: <code>word[:2]</code> — с начала, <code>word[2:]</code> — до конца.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch3-find" data-old="ch3-part-4" data-s>
       <h3><span class="n">4</span>Поиск: find()</h3>
       <p><code>find()</code> возвращает индекс <b>первого совпадения</b>, даже внутри слова. У <code>'котик и кот'.find('кот')</code> ответ 0. Если совпадения нет, ответ <b>−1</b>.</p>
       <p>Сначала выведи индекс и проверь его. При −1 остановись и уточни запрос. Индекс −1 сам по себе означает последний символ непустой строки. В следующем модуле научимся проверять результат в программе.</p>
@@ -71,7 +71,7 @@ print(review.find('пицца'))
       <div class="note tip"><b class="t">Лайфхак</b>Если нужен просто ответ «есть или нет», проверь: <code>review.find('окрошка') != -1</code>. В главе про цикл for появится ещё проще: <code>'окрошка' in review</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch3-lower" data-old="ch3-part-5" data-s>
       <h3><span class="n">5</span>Большие и маленькие буквы: lower()</h3>
       <p>Для Python <code>'У'</code> и <code>'у'</code> — разные символы. Поэтому <code>'Уютно'.find('уют')</code> вернёт -1: слово с маленькой буквы не найдено.</p>
       <p><code>lower()</code> делает все буквы маленькими, <code>upper()</code> — большими:</p>
@@ -85,9 +85,9 @@ print(text.find('уют'))
       <div class="note warn"><b class="t">Осторожно</b><code>lower()</code> не меняет саму строку, а создаёт новую. Строчка <code>text.lower()</code> без <code>text =</code> ничего не изменит. Посмотри в пошаговом разборе ниже.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch3-methods" data-old="ch3-part-6" data-s>
       <h3><span class="n">6</span>Как Python понимает команды</h3>
-      <p>Компьютер понимает только сигналы: <b>1</b> — ток есть, <b>0</b> — тока нет. Писать программы нулями и единицами очень неудобно.</p>
+      <p>Внутри компьютера данные и команды представлены последовательностями нулей и единиц. Писать программы нулями и единицами очень неудобно.</p>
       <p>Поэтому есть <b>интерпретатор</b> — программа, которая читает твой код на Python, проверяет его запись и выполняет инструкции программы. Если в файле забыта закрывающая скобка, выполнение может даже не начаться.</p>
       <p>Интерпретатор смотрит на <b>типы данных</b>. Видит <code>+</code> между числами — складывает. Видит <code>+</code> между строками — склеивает:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -100,7 +100,7 @@ print(text.find('уют'))
       <div class="note tip"><b class="t">Лайфхак</b>Нужна длина числа (сколько в нём цифр)? Сначала сделай его строкой: <code>len(str(12345))</code> → 5.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch3-trace" data-old="ch3-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Ищем слово «уют» в отзыве</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -129,7 +129,7 @@ print(text.find('уют'))
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch3-extract" data-old="ch3-part-8" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Вырезаем кусок отзыва</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -154,17 +154,12 @@ print(text.find('уют'))
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch3-errors" data-old="ch3-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">IndexError: string index out of range</div><div class="body"><p><b>Код</b><code>word = 'abc'</code>, потом <code>print(word[3])</code></p><p><b>Почему</b>Символа с таким номером нет: в строке из 3 символов номера 0, 1, 2.</p><p><b>Как исправить</b>Помни, что счёт с нуля. Последний символ — <code>word[len(word) - 1]</code> или просто <code>word[-1]</code>.</p></div></div>
-        <div class="err-item"><div class="msg">TypeError: object of type 'int' has no len()</div><div class="body"><p><b>Код</b><code>len(12345)</code></p><p><b>Почему</b><code>len()</code> работает со строками, а у числа длины нет.</p><p><b>Как исправить</b><code>len(str(12345))</code>.</p></div></div>
-        <div class="err-item"><div class="msg">AttributeError: 'int' object has no attribute 'lower'</div><div class="body"><p><b>Почему</b><code>lower()</code> и <code>find()</code> вызвали у целого числа. У него нет таких методов.</p><p><b>Как исправить</b>Проверь, что в переменной строка, а не число.</p></div></div>
-        <div class="err-item"><div class="msg">Ошибки нет, но слово не находится</div><div class="body"><p><b>Почему</b>Чаще всего мешают большие буквы, или написали <code>text.lower()</code> без <code>text =</code>.</p><p><b>Как исправить</b><code>text = text.lower()</code> перед поиском, а слово для поиска пиши маленькими буквами.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="index length attribute find"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch3-practice" data-old="ch3-attempt" data-s>
       <h3>Практика. Разбор отзыва</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -198,7 +193,7 @@ print(review.find('суп'))
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch3-quiz" data-old="ch3-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -226,7 +221,7 @@ print(s)
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch3-summary" data-old="ch3-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li><code>len(s)</code> — сколько символов в строке, пробелы тоже считаются.</li>

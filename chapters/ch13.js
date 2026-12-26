@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch13" data-c="13">
-  <div class="sec-head">
+  <div class="sec-head" id="ch13-part-0">
     <div class="sec-num">13</div>
     <div><span class="code">Глава 13</span><h2>Свои модули</h2><p>Как разложить программу по файлам, подключить свои функции через import и спланировать проект с помощью mind map.</p></div>
   </div>
@@ -12,9 +12,9 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch13-modules" data-old="ch13-part-1" data-s>
       <h3><span class="n">1</span>Зачем свои модули</h3>
-      <p>Модули <code>random</code> и <code>time</code> кто-то написал заранее, а мы просто подключаем их. Свой модуль устроен так же: это <b>обычный файл .py с функциями</b>.</p>
+      <p>Модули <code>random</code> и <code>time</code> кто-то написал заранее, а мы просто подключаем их. В этой главе свой модуль — это <b>обычный файл .py с функциями</b>.</p>
       <ul>
         <li>Главная программа становится короче и понятнее.</li>
         <li>Готовые функции можно взять в <b>другой проект</b>, не копируя код.</li>
@@ -23,7 +23,7 @@ document.write(String.raw`
       <div class="analogy"><span class="ico">🗂️</span><div>Как папки в шкафу: не держишь все тетради в одной куче, а раскладываешь по предметам. Нужна математика — берёшь папку «математика».</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch13-files" data-old="ch13-part-2" data-s>
       <h3><span class="n">2</span>Создаём модуль</h3>
       <p><b>Шаг 1.</b> Создай файл <code>tools.py</code> и положи в него функции:</p>
       <div class="cb"><div class="fname">tools.py</div><pre>
@@ -44,7 +44,7 @@ print(tools.square(7))
       <p>Запускаем <code>main.py</code>, а функции берутся из <code>tools.py</code>.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch13-names" data-old="ch13-part-3" data-s>
       <h3><span class="n">3</span>Правила для модуля</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Правило</th><th>Пример</th></tr>
@@ -57,16 +57,16 @@ print(tools.square(7))
       <div class="note tip"><b class="t">Проверь имя файла</b>Если файл называется <code>tools.py</code>, напиши в <code>main.py</code> команду <code>import tools</code>. При ошибке <code>ModuleNotFoundError</code> проверь, что оба файла сохранены в одной папке и имя модуля совпадает с именем в команде.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch13-from" data-old="ch13-part-4" data-s>
       <h3><span class="n">4</span>import или from?</h3>
       <p>Свой модуль подключается теми же способами, что и <code>random</code>:</p>
       <div class="vs">
-        <div><div class="cb"><pre>
+        <div><div class="cb" data-label="main.py · нужен tools.py"><pre>
 import tools
 
 print(tools.greet('Маша'))
 </pre></div><p>Сразу видно: функция живёт в другом файле.</p></div>
-        <div><div class="cb"><pre>
+        <div><div class="cb" data-label="main.py · нужен tools.py"><pre>
 from tools import greet
 
 print(greet('Маша'))  # из модуля tools
@@ -75,7 +75,7 @@ print(greet('Маша'))  # из модуля tools
       <div class="note tip"><b class="t">Совет программистов</b>Для своих модулей лучше <code>import имя_модуля</code>. Если выбрал <code>from</code> — оставь комментарий, откуда функция.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch13-startup" data-old="ch13-part-5" data-s>
       <h3><span class="n">5</span>Что произойдёт при импорте</h3>
       <p><b>Папка проекта</b> содержит два соседних файла. Проследи путь вопроса и ответа.</p><div class="route-map"><code>main.py</code> → <code>tools.greet(user)</code> → <code>tools.py</code> → <code>return</code> → <code>main.py</code></div>
       <p>При первом <code>import tools</code> в этом запуске Python выполняет команды файла <code>tools.py</code> сверху вниз. При повторном импорте использует уже загруженный модуль. В нём можно хранить импорты, функции и константы вроде <code>PRICE = 50</code> (значение договорились не менять). Команды <code>def</code> просто запоминают функции, а вот <code>print</code> или <code>input</code> вне функций сработают сразу.</p>
@@ -89,7 +89,7 @@ print('Проверка:', greet('тест'))  # лишнее!
       <div class="analogy"><span class="ico">📦</span><div>Модуль — как коробка с инструментами. Открыл коробку — инструменты лежат и ждут. Странно, если при открытии дрель сама начинает сверлить.</div></div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch13-trace" data-old="ch13-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Как работают два файла</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -116,7 +116,7 @@ print('Проверка:', greet('тест'))  # лишнее!
       </div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch13-map" data-old="ch13-part-7" data-s>
       <h3><span class="n">6</span>Планируем проект: mind map</h3>
       <p><b>Mind map</b> (ментальная карта) — схема, где в центре главная идея, а от неё расходятся части. Каждую часть можно делить дальше. Это помогает понять, какие функции нужны и куда их положить.</p>
       <svg class="flow" viewBox="0 0 420 250" role="img" aria-label="Mind map проекта автоответчик">
@@ -138,9 +138,10 @@ print('Проверка:', greet('тест'))  # лишнее!
       <p>Дальше каждую ветку раскрываем: «Ответы» → расписание, контакты, сумма к оплате… Правильного ответа нет — карта у каждого своя.</p>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch13-replies" data-old="ch13-part-8" data-s>
       <h3><span class="n">7</span>Пример для тренировки. Автоответчик кружка робототехники</h3>
       <p>Программа принимает вопрос, понимает, о чём он, и печатает ответ. Всё, что работает с вопросами, выносим в модуль <code>replies</code>.</p>
+      <p>Скачай или скопируй оба файла в одну папку. Запусти <code>python main.py</code> и введи «телефон». Должны появиться контакты.</p>
       <div class="vs">
         <div><div class="cb"><div class="fname">replies.py</div><pre>
 def get_topic(text):
@@ -185,7 +186,7 @@ else:
       <div class="note tip"><b class="t">Попробуй сам</b>Добавь в модуль ещё две темы: например, «адрес» и «что взять с собой». Нужна новая ветка в <code>get_topic</code>, новая функция-ответ и новый <code>elif</code> в main.py.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch13-debug" data-old="ch13-part-9" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Ловушка: лишний код в модуле</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -214,19 +215,12 @@ else:
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch13-errors" data-old="ch13-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">ModuleNotFoundError: No module named 'replies'</div><div class="body"><p><b>Почему</b>Python не нашёл файл <code>replies.py</code>: он лежит в другой папке, ещё не сохранён или имя написано иначе (например, <code>Replies.py</code>).</p><p><b>Как исправить</b>Сохрани модуль в ту же папку, что и главную программу, и проверь, что имя в <code>import</code> совпадает с именем файла буква в букву.</p></div></div>
-        <div class="err-item"><div class="msg">AttributeError: module 'replies' has no attribute 'get_topik'</div><div class="body"><p><b>Почему</b>Модуль нашёлся, а функции с таким именем в нём нет: опечатка или функцию добавили, но не сохранили файл.</p><p><b>Как исправить</b>Сравни имя в вызове и в <code>def</code>, сохрани модуль.</p></div></div>
-        <div class="err-item"><div class="msg">NameError: name 'get_topic' is not defined</div><div class="body"><p><b>Почему</b>Подключили <code>import replies</code>, а функцию вызывают без имени модуля.</p><p><b>Как исправить</b>Пиши <code>replies.get_topic(…)</code> или подключай так: <code>from replies import get_topic</code>.</p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError: invalid syntax  (import bot-answers)</div><div class="body"><p><b>Почему</b>В имени модуля дефис: Python читает его как минус.</p><p><b>Как исправить</b>Переименуй файл в <code>bot_answers.py</code> и пиши <code>import bot_answers</code>.</p></div></div>
-        <div class="err-item"><div class="msg">ModuleNotFoundError: No module named 'tools.py'; 'tools' is not a package</div><div class="body"><p><b>Почему</b>Написали <code>import tools.py</code> — с расширением.</p><p><b>Как исправить</b>В <code>import</code> имя пишется без <code>.py</code>: <code>import tools</code>.</p></div></div>
-        <div class="err-item"><div class="msg">При запуске печатается что-то лишнее</div><div class="body"><p><b>Почему</b>В модуле остались команды вне функций — они выполняются при <code>import</code>.</p><p><b>Как исправить</b>Проверочные вызовы и диалог с пользователем перенеси в главную программу.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="notfound typo prefix dash extension startup"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch13-practice" data-old="ch13-attempt" data-s>
       <h3>Практика. Два файла в одной папке</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -270,7 +264,7 @@ print(info.answer(question))
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch13-museum" data-old="ch13-part-12" data-s>
       <h3>Своя справочная для музея</h3>
       <p>Собери программу из двух файлов. Посетители будут спрашивать, где находится музей, в какие часы он открыт и сколько стоит вход.</p>
       <ol>
@@ -283,7 +277,7 @@ print(info.answer(question))
       <p>Сначала запусти <code>museum.py</code>. Если там только определения функций, программа завершится без вывода. Затем запусти <code>main.py</code> несколько раз. Проверь «адрес», «часы», «цена», две новые команды и «?». Только в последнем случае должна появиться подсказка.</p>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch13-quiz" data-old="ch13-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Что такое свой модуль?</p><div class="opts"><button data-k="a">специальная команда Python</button><button data-k="b">обычный файл .py с функциями</button><button data-k="c">папка с картинками</button></div><div class="why"><b></b>Модуль — просто файл с кодом, который можно подключить к другой программе.</div></div>
@@ -295,7 +289,7 @@ print(info.answer(question))
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch13-summary" data-old="ch13-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li>Свой модуль — файл .py с функциями. Его подключают через <code>import имя_файла</code> (без .py).</li>

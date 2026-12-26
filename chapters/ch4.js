@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch4" data-c="4">
-  <div class="sec-head">
+  <div class="sec-head" id="ch4-part-0">
     <div class="sec-num">04</div>
     <div><span class="code">Глава 04</span><h2>Короткий и понятный код</h2><p>Как вкладывать одну команду в другую, где остановиться и как оставлять в коде подсказки для себя и других.</p></div>
   </div>
@@ -12,22 +12,22 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch4-nested" data-old="ch4-part-1" data-s>
       <h3><span class="n">1</span>Команда внутри команды</h3>
       <p>Ты уже писал так:</p>
-      <div class="cb"><pre>
+      <div class="cb" data-label="Фрагмент · ввод без вывода"><pre>
 mass = input('Вес чемодана: ')
 mass = int(mass)
 </pre></div>
       <p>Это можно записать в одну строку — вложить <code>input</code> внутрь <code>int</code>:</p>
-      <div class="cb"><pre>
+      <div class="cb" data-label="Фрагмент · ввод без вывода"><pre>
 mass = int(input('Вес чемодана: '))
 </pre></div>
       <p>Действия те же, а кода в два раза меньше.</p>
       <div class="analogy"><span class="ico">🪆</span><div>Как матрёшка: внутри одной команды лежит другая. Python раскрывает их <b>изнутри наружу</b>: сначала самую внутреннюю, потом ту, что снаружи.</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-order" data-old="ch4-part-2" data-s>
       <h3><span class="n">2</span>Как читать вложенную строку</h3>
       <p>Разберём <code>print(len(input('Имя: ')))</code>, если ввели «Аня»:</p>
       <ol>
@@ -38,7 +38,7 @@ mass = int(input('Вес чемодана: '))
       <div class="note tip"><b class="t">Лайфхак</b>Запутался — найди самые внутренние скобки, мысленно замени команду на её результат и двигайся наружу. И проверь, что скобок <code>(</code> столько же, сколько <code>)</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-calls" data-old="ch4-part-3" data-s>
       <h3><span class="n">3</span>Что можно вкладывать</h3>
       <p>Вложить один вызов в другой можно. Проверь, подходит ли результат внутреннего вызова внешней команде.</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -48,7 +48,7 @@ mass = int(input('Вес чемодана: '))
       <p>Если вложить <code>print</code>, получится странное: <code>print(print('a'))</code> напечатает <code>a</code>, а потом <code>None</code> — «ничего».</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-shorten" data-old="ch4-part-4" data-s>
       <h3><span class="n">4</span>Было — стало</h3>
       <p>Программа считает, сколько стоят обеды за отпуск:</p>
       <div class="cb"><pre>
@@ -66,7 +66,7 @@ print(price * days)
 </pre></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-clarity" data-old="ch4-part-5" data-s>
       <h3><span class="n">5</span>Знай меру</h3>
       <p>Сокращать можно до бесконечности, но код станет нечитаемым:</p>
       <div class="cb"><pre>
@@ -82,7 +82,7 @@ print('Символов:', good + bad + ideas)
       <div class="note tip"><b class="t">Правило</b>Если строку приходится читать дважды, чтобы понять, — разбей её на несколько строк с понятными именами переменных.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-comment" data-old="ch4-part-6" data-s>
       <h3><span class="n">6</span>Комментарии</h3>
       <p><b>Комментарий</b> — пояснение в коде, которое Python пропускает. Он нужен людям, а не компьютеру.</p>
       <p>В <code>print('#1')</code> решётка внутри строки, на экране появится #1. Вне строки с <code>#</code> начинается комментарий до конца строки.</p>
@@ -104,7 +104,7 @@ print(change % 10, 'монет по 1 руб.')
       <div class="note tip"><b class="t">Лайфхак</b>Комментарием удобно временно «выключить» строку, не удаляя её: просто поставь <code>#</code> в начале. Во многих редакторах это делает сочетание <kbd>Ctrl</kbd> + <kbd>/</kbd>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-style" data-old="ch4-part-7" data-s>
       <h3><span class="n">7</span>Три способа сделать код понятным</h3>
       <ol>
         <li><b>Понятные имена</b>: <code>ticket_price</code> лучше, чем <code>a</code>.</li>
@@ -114,7 +114,7 @@ print(change % 10, 'монет по 1 руб.')
       <div class="analogy"><span class="ico">👥</span><div>Программисты почти всегда работают в команде. Твой код будут читать другие люди — и ты сам через месяц. Понятный код экономит всем время.</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch4-cheatsheet" data-old="ch4-part-8" data-s>
       <h3><span class="n">8</span>Шпаргалка: всё, что знаем</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Команда</th><th>Что делает</th></tr>
@@ -130,7 +130,7 @@ print(change % 10, 'монет по 1 руб.')
       </table></div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch4-trace" data-old="ch4-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Одна строка — несколько действий</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -155,16 +155,12 @@ print(change % 10, 'монет по 1 руб.')
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch4-errors" data-old="ch4-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">SyntaxError: '(' was never closed</div><div class="body"><p><b>Код</b><code>age = int(input('Возраст: ')</code></p><p><b>Почему</b>Две скобки открыли, а закрыли одну.</p><p><b>Как исправить</b>Посчитай скобки: сколько <code>(</code>, столько и <code>)</code>. Здесь нужно <code>'))</code> в конце.</p></div></div>
-        <div class="err-item"><div class="msg">ValueError: invalid literal for int() with base 10</div><div class="body"><p><b>Почему</b>В <code>int(input())</code> ввели не число, например «пять» или «5 кг».</p><p><b>Как исправить</b>Вводи только цифры.</p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError / NameError в строке с пояснением</div><div class="body"><p><b>Код</b><code>считаем сумму</code> без решётки</p><p><b>Почему</b>Забыли <code>#</code>, и Python пытается выполнить пояснение как команду.</p><p><b>Как исправить</b>Каждый однострочный комментарий начинай с <code>#</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="bracket value comment"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch4-practice" data-old="ch4-attempt" data-s>
       <h3>Практика. Обычная запись и короткая</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -197,7 +193,7 @@ print(int(input('Минут: ')) * 60)
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch4-quiz" data-old="ch4-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Пользователь ввёл «кот». Что напечатает программа?</p><div class="cb"><pre>
@@ -221,7 +217,7 @@ print('B')  # print('C')
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch4-summary" data-old="ch4-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li>Одну команду можно вложить в другую: <code>int(input())</code>. Выполняются изнутри наружу.</li>

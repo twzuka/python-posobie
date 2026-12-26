@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch7" data-c="7">
-  <div class="sec-head">
+  <div class="sec-head" id="ch7-part-0">
     <div class="sec-num">07</div>
     <div><span class="code">Глава 07</span><h2>Цикл while</h2><p>Как повторять действия, пока выполняется условие: запрашивать пароль до правильного, считать попытки и складывать покупки.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch7-loop" data-old="ch7-part-1" data-s>
       <h3><span class="n">1</span>Зачем нужен цикл</h3>
       <p>Задача: спрашивать промокод, пока не введут правильный («лето»). С одним <code>if</code> получится только одна проверка:</p>
       <div class="cb"><pre>
@@ -27,7 +27,7 @@ if promo != 'лето':
       <div class="analogy"><span class="ico">🔁</span><div>Как в жизни: «<b>пока</b> суп горячий — дуй на ложку». Ты не знаешь заранее, сколько раз подуть, а просто проверяешь условие перед каждым разом.</div></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch7-while" data-old="ch7-part-2" data-s>
       <h3><span class="n">2</span>Как записать while</h3>
       <p><code>while</code> по-английски — «пока». Цикл выполняет команды с отступом снова и снова, <b>пока условие верно</b>:</p>
       <div class="cb"><pre>
@@ -56,7 +56,7 @@ print('Промокод активирован!')
       </ul>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch7-repeat" data-old="ch7-part-3" data-s>
       <h3><span class="n">3</span>Шаблон «спрашивать, пока не…»</h3>
       <p>Почти все такие задачи решаются по одной схеме:</p>
       <ol>
@@ -73,7 +73,7 @@ while feedback != 'off':
       <div class="note tip"><b class="t">Лайфхак</b>Когда ответ нужен только для проверки, <code>input</code> можно вложить прямо в условие:<br><code>while input('Отзыв (off — выход): ') != 'off':</code></div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch7-counter" data-old="ch7-part-4" data-s>
       <h3><span class="n">4</span>Счётчик</h3>
       <p><b>Счётчик</b> — переменная, которая считает шаги цикла. Три правила:</p>
       <ol>
@@ -94,7 +94,7 @@ print('Чётных чисел:', count_even)
       <div class="note tip"><b class="t">Лайфхак</b>Чтобы повторить что-то ровно 5 раз, тоже нужен счётчик: <code>i = 0</code>, <code>while i &lt; 5:</code>, внутри <code>i += 1</code>. В следующей главе это можно будет сделать проще.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch7-total" data-old="ch7-part-5" data-s>
       <h3><span class="n">5</span>Сумма в цикле</h3>
       <p>Чтобы сложить много чисел, заводим переменную-«копилку» <code>total = 0</code> и на каждом шаге добавляем к ней новое число:</p>
       <div class="cb"><pre>
@@ -109,7 +109,7 @@ print('Со скидкой 10%:', total * 0.9)
       <div class="note warn"><b class="t">Осторожно</b><code>total = 0</code> пиши <b>до</b> цикла. Если внутри — копилка будет обнуляться на каждом шаге.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch7-infinite" data-old="ch7-part-6" data-s>
       <h3><span class="n">6</span>Бесконечный цикл</h3>
       <p>Сначала прочитай этот пример без запуска. Условие останется истинным, поэтому цикл будет печатать без остановки. Перед запуском добавь в тело строку <code>i += 1</code>.</p>
       <div class="cb" data-read-only><pre>
@@ -123,7 +123,7 @@ while i < 3:
       <div class="note warn"><b class="t">Проверь себя</b>Внутри цикла должно меняться что-то, от чего зависит условие: переменная увеличивается, или пользователь вводит новое значение.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch7-trace" data-old="ch7-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Промокод и счётчик попыток</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -154,7 +154,7 @@ while i < 3:
       </div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch7-prices" data-old="ch7-part-8" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Считаем покупки и их сумму</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -186,17 +186,12 @@ while i < 3:
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch7-errors" data-old="ch7-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">Программа зависла и печатает одно и то же</div><div class="body"><p><b>Почему</b>Бесконечный цикл: внутри не меняется то, от чего зависит условие. Часто забывают <code>i += 1</code> или повторный <code>input</code>.</p><p><b>Как исправить</b>Останови программу и добавь в тело цикла изменение переменной из условия.</p></div></div>
-        <div class="err-item"><div class="msg">NameError: name 'count' is not defined</div><div class="body"><p><b>Почему</b>Счётчик не создали до цикла, а сразу написали <code>count += 1</code>. Python не знает, к чему прибавлять.</p><p><b>Как исправить</b>Перед циклом: <code>count = 0</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Сумма всегда равна последнему числу</div><div class="body"><p><b>Почему</b><code>total = 0</code> написали внутри цикла, и копилка обнуляется каждый шаг.</p><p><b>Как исправить</b>Перенеси <code>total = 0</code> выше <code>while</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Цикл не выполнился ни разу</div><div class="body"><p><b>Почему</b>Условие ложно уже при первой проверке. Например, сразу ввели 0, или забыли спросить значение до цикла.</p><p><b>Как исправить</b>Проверь, что лежит в переменной перед строкой с <code>while</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="loop count total skip"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch7-attempts" data-old="ch7-part-10" data-s>
       <h3>Одна попытка или один проход?</h3>
       <div class="route-map">Первый ввод → проверка условия → если истина, выполняем тело и возвращаемся к проверке ↺<br>Если ложь → переходим к строке за циклом.</div>
       <p>В примере с промокодом первый ввод сделан до цикла. Внутри спрашиваем заново после каждой ошибки. Попытки считаем с 1, проходы тела с 0.</p>
@@ -204,7 +199,7 @@ while i < 3:
       <p>Назови строку, которая меняет промокод. Что случится при первой ошибке, если убрать эту строку? Счётчик сам по себе цикл не остановит, пока он не участвует в условии.</p>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch7-practice" data-old="ch7-attempt" data-s>
       <h3>Практика. Сколько товаров в заказе?</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -249,7 +244,7 @@ print(errors)
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch7-quiz" data-old="ch7-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="a"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -288,7 +283,7 @@ print(total)
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch7-summary" data-old="ch7-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li><code>while условие:</code> повторяет тело с отступом, пока условие верно. Условие проверяется перед каждым шагом.</li>

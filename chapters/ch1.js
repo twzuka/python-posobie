@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch1" data-c="1">
-  <div class="sec-head">
+  <div class="sec-head" id="ch1-part-0">
     <div class="sec-num">01</div>
     <div><span class="code">Глава 01</span><h2>Первые программы: print и вычисления</h2><p>Что такое программа, как Python читает код и как заставить компьютер что-то напечатать и посчитать.</p></div>
   </div>
@@ -12,14 +12,14 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch1-run" data-old="ch1-part-1" data-s>
       <h3>Первый запуск</h3>
       <p>На Python пишут игры, чат-ботов и программы для расчёта цен. Представь, что ты работаешь в кассе кинотеатра. Открой редактор Python и создай файл <code>tickets.py</code>.</p>
       <ol><li>Набери в файле <code>print(3 * 20)</code>. Сколько стоят три билета по 20 рублей?</li>
       <li>Сохрани файл и запусти его. В консоли, где появляются ответы программы, найди <b>60</b>.</li>
       <li>Замени 3 на 4 и запусти снова. Если видишь старый ответ, проверь, что изменил команду в редакторе и повторил запуск.</li></ol>
     </div>
-    <div class="card" data-s>
+    <div class="card" id="ch1-algorithm" data-old="ch1-part-2" data-s>
       <h3><span class="n">1</span>Алгоритм и программа</h3>
       <p><b>Алгоритм</b> — это точная последовательность действий, которая приводит к цели. Рецепт, инструкция к шкафу из ИКЕА, маршрут до школы — всё это алгоритмы.</p>
       <div class="analogy"><span class="ico">🤖</span><div>Представь робота, который делает <b>только</b> то, что ему сказали, и ничего не додумывает. Скажешь «намажь масло», не сказав «возьми нож», — он застрянет. Компьютер именно такой.</div></div>
@@ -32,7 +32,7 @@ document.write(String.raw`
       <p><b>Язык программирования</b> — язык, на котором мы даём команды компьютеру. <b>Программа</b> — это алгоритм, записанный на таком языке.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-rules" data-old="ch1-part-3" data-s>
       <h3><span class="n">2</span>Три правила Python</h3>
       <p>Python читает код очень строго. Запомни три правила — они спасут от половины ошибок.</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -44,7 +44,7 @@ document.write(String.raw`
       <div class="note tip"><b class="t">Лайфхак</b>Сломалась программа — первым делом проверь пары: каждая открытая скобка <code>(</code> и кавычка <code>'</code> должна быть закрыта.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-print" data-old="ch1-part-4" data-s>
       <h3><span class="n">3</span>Функция print()</h3>
       <p><b>Функция</b> — это готовый алгоритм с именем. Не нужно объяснять компьютеру, <i>как</i> рисовать буквы на экране: за нас это уже сделали и назвали <code>print</code> («печатать»).</p>
       <p>То, что пишем в скобках, называется <b>аргументом</b>. Функция печатает аргумент и переходит на новую строку.</p>
@@ -56,7 +56,7 @@ print('Я учу Python')
       <p>Каждый <code>print</code> печатает с новой строки. Пустой <code>print()</code> печатает пустую строку — удобно, чтобы сделать отступ.</p>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-quotes" data-old="ch1-part-5" data-s>
       <h3><span class="n">4</span>Текст в кавычках, числа — без</h3>
       <p>Текст (его называют <b>строкой</b>) пишется в кавычках. Числа и вычисления — без кавычек. Сравни:</p>
       <div class="cb"><pre>
@@ -69,7 +69,7 @@ print(2 + 3)
       <div class="note tip"><b class="t">Лайфхак</b>Одинарная кавычка <code>'</code> находится на клавише <b>Э</b> в английской раскладке. Переключай раскладку перед тем, как писать код.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-arguments" data-old="ch1-part-6" data-s>
       <h3><span class="n">5</span>Несколько аргументов через запятую</h3>
       <p>В <code>print</code> можно передать несколько аргументов через запятую. Python напечатает их в одну строку и сам поставит между ними <b>пробел</b>.</p>
       <div class="cb"><pre>
@@ -80,7 +80,7 @@ print('Итого:', 150 * 3, 'рублей')
       <div class="note warn"><b class="t">Осторожно</b>Пробел внутри кавычек тоже печатается. <code>print('Мне ', 14)</code> даст два пробела подряд: <code>Мне  14</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-math" data-old="ch1-part-7" data-s>
       <h3><span class="n">6</span>Арифметика</h3>
       <p>Python — отличный калькулятор. Вот все знаки действий:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -96,7 +96,7 @@ print('Итого:', 150 * 3, 'рублей')
       <div class="note warn"><b class="t">Осторожно</b>При делении целых чисел <code>/</code> даёт число типа <code>float</code> даже при делении нацело. <code>10 / 2</code> → <code>5.0</code>, а не <code>5</code>. Дробная часть в Python отделяется <b>точкой</b>, а не запятой.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-division" data-old="ch1-part-8" data-s>
       <h3><span class="n">7</span>// и % — как это понять</h3>
       <p>Для целых чисел <code>//</code> округляет частное вниз, к меньшему целому или оставляет точный целый ответ. Так, <code>-7 // 2</code> даёт <b>−4</b>, потому что −3,5 лежит между −4 и −3.</p>
       <p>Вспомни деление с остатком из младшей школы. Разделим 17 конфет на 5 друзей:</p>
@@ -110,7 +110,7 @@ print('Итого:', 150 * 3, 'рублей')
       </ul>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch1-priority" data-old="ch1-part-9" data-s>
       <h3><span class="n">8</span>Порядок действий</h3>
       <p>Python считает по правилам математики: сначала <code>**</code>, потом <code>* / // %</code>, потом <code>+ -</code>. Скобки меняют порядок.</p>
       <div class="cb"><pre>
@@ -121,7 +121,7 @@ print((2 + 3) * 4)
       <div class="note tip"><b class="t">Лайфхак</b>Не уверен в порядке — поставь скобки. Лишние скобки ничего не испортят, а код станет понятнее.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch1-trace" data-old="ch1-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Как Python выполняет программу</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -144,19 +144,13 @@ print((2 + 3) * 4)
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch1-errors" data-old="ch1-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <p>Когда Python не может выполнить строку, он печатает сообщение об ошибке. Не пугайся: читай <b>последнюю строку</b> сообщения — там написано, что не так. А <code>line 3</code> подскажет номер строки. В разных версиях Python текст сообщения может немного отличаться.</p>
-      <div class="errs">
-        <div class="err-item"><div class="msg">NameError: name 'Print' is not defined</div><div class="body"><p><b>Код</b><code>Print('Привет')</code></p><p><b>Почему</b>Python не знает слова <code>Print</code> с большой буквы.</p><p><b>Как исправить</b>Пиши имена функций маленькими буквами: <code>print</code>.</p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError: invalid character '‘' (U+2018)</div><div class="body"><p><b>Код</b><code>print(‘Привет’)</code></p><p><b>Почему</b>Кавычки «ёлочкой» или ‘типографские’ — не кавычки для Python. Так бывает, если скопировать код из презентации или Word.</p><p><b>Как исправить</b>Сотри и напечатай кавычки заново с клавиатуры: <code>'</code> или <code>"</code>.</p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError: unterminated string literal</div><div class="body"><p><b>Код</b><code>print('Привет)</code></p><p><b>Почему</b>Строку открыли кавычкой, но не закрыли.</p><p><b>Как исправить</b>Добавь закрывающую кавычку: <code>print('Привет')</code>.</p></div></div>
-        <div class="err-item"><div class="msg">IndentationError: unexpected indent</div><div class="body"><p><b>Код</b><code>&nbsp;&nbsp;print(5)</code></p><p><b>Почему</b>В начале строки лишние пробелы — нарушено правило «с начала строки».</p><p><b>Как исправить</b>Убери пробелы перед командой.</p></div></div>
-        <div class="err-item"><div class="msg">ZeroDivisionError: division by zero</div><div class="body"><p><b>Код</b><code>print(5 / 0)</code></p><p><b>Почему</b>На ноль делить нельзя — ни в математике, ни в Python.</p><p><b>Как исправить</b>Проверь, на что делишь.</p></div></div>
-      </div>
+      <p>Опечатка может вызвать <b>исключение</b>. Это событие останавливает обычный ход программы. Сообщение объясняет, что случилось. Если видишь <code>Traceback</code>, выше сообщения показан путь к месту сбоя. Начни с того, что прочитай <b>последнюю строку</b> сообщения — там написано, что не так. А <code>line 3</code> подскажет номер строки. В разных версиях Python текст сообщения может немного отличаться.</p>
+      <div class="errs" data-fixes="print quotes string space zero"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch1-practice" data-old="ch1-attempt" data-s>
       <h3>Практика. Калькулятор для кассы</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -182,7 +176,7 @@ print(300 - 2 * (90 + 30))
       </div>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch1-quiz" data-old="ch1-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -204,7 +198,7 @@ print(17 % 5)
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch1-summary" data-old="ch1-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li>Программа — это алгоритм на языке программирования. Компьютер делает только то, что написано.</li>

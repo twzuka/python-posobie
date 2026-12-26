@@ -1,6 +1,6 @@
 document.write(String.raw`
 <section class="sec" id="ch5" data-c="5">
-  <div class="sec-head">
+  <div class="sec-head" id="ch5-part-0">
     <div class="sec-num">05</div>
     <div><span class="code">Глава 05</span><h2>Условия: if и else</h2><p>Как научить программу выбирать: делать одно, если условие выполнено, и другое — если нет.</p></div>
   </div>
@@ -13,7 +13,7 @@ document.write(String.raw`
   </ul>
 
   <div class="grid">
-    <div class="card" data-s>
+    <div class="card" id="ch5-bool" data-old="ch5-part-1" data-s>
       <h3><span class="n">1</span>Правда или ложь: тип bool</h3>
       <p>Есть утверждения, которые могут быть только верными или неверными: «5 больше 2», «пароль правильный», «на складе меньше 50 кг».</p>
       <p>Для них в Python есть <b>логический тип</b> <code>bool</code> с двумя значениями: <code>True</code> (истина) и <code>False</code> (ложь).</p>
@@ -28,7 +28,7 @@ True</div></div>
       <div class="note warn"><b class="t">Осторожно</b><code>True</code> и <code>False</code> пишутся с большой буквы и без кавычек.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch5-compare" data-old="ch5-part-2" data-s>
       <h3><span class="n">2</span>Знаки сравнения</h3>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Знак</th><th>Значит</th><th>Пример</th><th>Ответ</th></tr>
@@ -42,7 +42,7 @@ True</div></div>
       <div class="note warn"><b class="t">Самая частая путаница</b><code>=</code> — положить значение в переменную. <code>==</code> — спросить «равны ли?». В условиях нужно <code>==</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch5-strings" data-old="ch5-part-3" data-s>
       <h3><span class="n">3</span>Сравнение строк</h3>
       <p>Строки равны, только если совпадают <b>все</b> символы, включая большие буквы и пробелы:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -55,7 +55,7 @@ True</div></div>
       <div class="note tip"><b class="t">Лайфхак</b>Сравниваешь ответ пользователя — сначала сделай его маленькими буквами: <code>answer = input().lower()</code>. Тогда «Да», «ДА» и «да» сработают одинаково.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch5-logic" data-old="ch5-part-4" data-s>
       <h3><span class="n">4</span>Сложные условия: and и or</h3>
       <p>Несколько условий можно соединить:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -73,7 +73,7 @@ print('Ошибка хранения:', error)
       <div class="note tip"><b class="t">Лайфхак</b>Проверить «число от 10 до 20» можно как в математике: <code>10 &lt;= x &lt;= 20</code>. Это то же, что <code>x &gt;= 10 and x &lt;= 20</code>.</div>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch5-chart" data-old="ch5-part-5" data-s>
       <h3><span class="n">5</span>Блок-схемы</h3>
       <p>Алгоритм удобно нарисовать схемой. У каждой фигуры своё значение:</p>
       <svg class="flow" viewBox="0 0 420 210" role="img" aria-label="Фигуры блок-схемы">
@@ -88,7 +88,7 @@ print('Ошибка хранения:', error)
       </svg>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch5-if" data-old="ch5-part-6" data-s>
       <h3><span class="n">6</span>Условный оператор if</h3>
       <p><code>if</code> («если») выполняет команды, <b>только если</b> условие верно:</p>
       <div class="cb"><pre>
@@ -106,7 +106,7 @@ print('Спасибо, что выбрали нас!')
       </ul>
     </div>
 
-    <div class="card" data-s>
+    <div class="card" id="ch5-else" data-old="ch5-part-7" data-s>
       <h3><span class="n">7</span>if и else</h3>
       <p><code>else</code> («иначе») — что делать, если условие <b>неверно</b>. Выполнится ровно одна из двух веток.</p>
       <svg class="flow" viewBox="0 0 420 330" role="img" aria-label="Блок-схема выбора десерта">
@@ -133,7 +133,7 @@ else:
       <div class="note warn"><b class="t">Осторожно</b>У <code>else</code> не бывает условия: пишется просто <code>else:</code> с двоеточием, на одном уровне с <code>if</code>.</div>
     </div>
 
-    <div class="wide" data-s>
+    <div class="wide" id="ch5-trace" data-old="ch5-stepper" data-s>
       <div class="stepper">
         <div class="st-top"><h3>Хватит ли денег на карте</h3><span class="st-badge">Запусти по шагам</span></div>
         <div class="st-body">
@@ -159,25 +159,19 @@ else:
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch5-errors" data-old="ch5-err-item" data-s>
       <h3>Частые ошибки</h3>
-      <div class="errs">
-        <div class="err-item"><div class="msg">SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</div><div class="body"><p><b>Код</b><code>if x = 5:</code></p><p><b>Почему</b>Для сравнения нужен двойной знак.</p><p><b>Как исправить</b><code>if x == 5:</code></p></div></div>
-        <div class="err-item"><div class="msg">SyntaxError: expected ':'</div><div class="body"><p><b>Код</b><code>if x &gt; 5</code></p><p><b>Почему</b>Забыли двоеточие в конце строки с <code>if</code> или <code>else</code>.</p><p><b>Как исправить</b><code>if x &gt; 5:</code></p></div></div>
-        <div class="err-item"><div class="msg">IndentationError: expected an indented block after 'if' statement</div><div class="body"><p><b>Почему</b>После <code>if</code> строка написана без отступа.</p><p><b>Как исправить</b>Добавь 4 пробела перед командами внутри <code>if</code>.</p></div></div>
-        <div class="err-item"><div class="msg">TypeError: '&gt;' not supported between instances of 'str' and 'int'</div><div class="body"><p><b>Код</b><code>age = input()</code>, потом <code>if age &gt; 12:</code></p><p><b>Почему</b>Строку нельзя сравнивать с числом на больше-меньше.</p><p><b>Как исправить</b><code>age = int(input())</code>.</p></div></div>
-        <div class="err-item"><div class="msg">Ошибки нет, но условие никогда не срабатывает</div><div class="body"><p><b>Код</b><code>if input() == 5:</code></p><p><b>Почему</b><code>input</code> возвращает строку <code>'5'</code>, а <code>'5' == 5</code> всегда False. Или ответ ввели с большой буквы.</p><p><b>Как исправить</b>Сравнивай строку со строкой (<code>== '5'</code>) или число с числом (<code>int(input()) == 5</code>). Для текста используй <code>.lower()</code>.</p></div></div>
-      </div>
+      <div class="errs" data-fixes="equals syntax indent compare condition"></div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch5-both" data-old="ch5-part-10" data-s>
       <h3>Когда нужны оба условия</h3>
       <p>«Дай скидку, если есть карта и сумма покупки от 500 рублей». Переведи «от» как <code>&gt;=</code>, «и» как <code>and</code>. Получится <code>card == 'да' and price &gt;= 500</code>. Что изменится, если достаточно карты или большой покупки?</p>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Есть карта</th><th scope="col">Сумма ≥ 500</th><th scope="col">and (оба)</th><th scope="col">or (хотя бы одно)</th></tr></thead><tbody><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr></tbody></table></div>
       <p>При ответе «да» сравни 499, 500 и 501. Для <code>and</code> скидка появляется ровно на 500. При «нет» и 500 работает только <code>or</code>.</p>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch5-practice" data-old="ch5-attempt" data-s>
       <h3>Практика. Подарок за покупку</h3>
       <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
       <div class="attempt">
@@ -220,7 +214,7 @@ else:
       </div>
     </div>
 
-    <div class="card wide" data-s>
+    <div class="card wide" id="ch5-guard" data-old="ch5-part-12" data-s>
       <h3>Проверка перед срезом</h3>
       <p>Вспомни поиск в отзыве. Что вернёт <code>find()</code> для «Чай», «Мой чай» и «Сок»? Сначала сравни индекс с −1. Позиция 0 означает, что слово нашлось в самом начале.</p>
       <div class="cb"><pre>
@@ -234,16 +228,16 @@ else:
       <p>При индексах 0 и 4 увидишь «чай». Только при −1 появится «Не найдено».</p>
     </div>
 
-    <div class="wide" data-quizset data-s>
+    <div class="wide" data-quizset id="ch5-quiz" data-old="ch5-data-quizset" data-s>
       <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
-        <div class="quiz" data-answer="b"><p class="q">Чему равно выражение?</p><div class="cb"><pre>
+        <div class="quiz" data-answer="b"><p class="q">Чему равно выражение?</p><div class="cb" data-label="Выражение · оберни в print()"><pre>
 3 > 2 and 1 > 2
 </pre></div><div class="opts"><button data-k="a">True</button><button data-k="b">False</button></div><div class="why"><b></b>Для <code>and</code> нужны оба условия, а <code>1 &gt; 2</code> неверно.</div></div>
-        <div class="quiz" data-answer="a"><p class="q">Чему равно выражение?</p><div class="cb"><pre>
+        <div class="quiz" data-answer="a"><p class="q">Чему равно выражение?</p><div class="cb" data-label="Выражение · оберни в print()"><pre>
 1 > 2 or 3 > 2
 </pre></div><div class="opts"><button data-k="a">True</button><button data-k="b">False</button></div><div class="why"><b></b>Для <code>or</code> хватит одного верного: <code>3 &gt; 2</code>.</div></div>
-        <div class="quiz" data-answer="b"><p class="q">Чему равно выражение?</p><div class="cb"><pre>
+        <div class="quiz" data-answer="b"><p class="q">Чему равно выражение?</p><div class="cb" data-label="Выражение · оберни в print()"><pre>
 'Да' == 'да'
 </pre></div><div class="opts"><button data-k="a">True</button><button data-k="b">False</button></div><div class="why"><b></b>Большая и маленькая буквы — разные символы.</div></div>
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
@@ -269,7 +263,7 @@ else:
       </div>
     </div>
 
-    <div class="card sum wide" data-s>
+    <div class="card sum wide" id="ch5-summary" data-old="ch5-sum" data-s>
       <h3>Коротко о главе</h3>
       <ul>
         <li>Тип <code>bool</code>: <code>True</code> или <code>False</code>. Его дают сравнения <code>&gt; &lt; &gt;= &lt;= == !=</code>.</li>
