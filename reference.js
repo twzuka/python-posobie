@@ -86,50 +86,92 @@ const book = (() => {
     box.innerHTML = box.dataset.fixes.split(' ').map(key => summaries.get(key)).join('');
   }
 
-  // Оба поиска используют одни правила. Незнакомые имена в traceback меняются от программы к программе.
-  function rank(item, query) {
-    const {title, key, node} = item;
-    const exact = title.split(/\s+·\s+|\s+/).includes(query);
-    if (title === query || exact || (node.id==='fix-name' && query==='nameerror')) return 0;
-    if (title.startsWith(query)) return 1;
-    if (node.id==='fix-tkinter' && query.includes('tkinter')) return 1;
-    if (node.id==='fix-name' && /^nameerror\b/.test(query)) return 2.5;
-    if (title.includes(query)) return 2;
-    if (key.includes(query)) return 3;
-    const error = query.match(/\b([a-z]+error)\b/);
-    if (error && node.closest('#fix') && title.includes(error[1])) {
-      const words = query.split(/\W+/).filter(w => w.length > 2);
-      return 4 - Math.min(.95,words.filter(w=>title.includes(w)).length/20);
+  const {rank,emphasize}=handbookSearch;
+  for(const article of byId('fix').querySelectorAll('article')){
+    const details=document.createElement('details');
+    details.className='case-body';
+    const summary=document.createElement('summary');
+    const text=document.createElement('div');
+    text.append(article.querySelector('h3'));
+    const caption=errorCaptions[article.id.slice(4)];
+    if(caption){
+      const note=document.createElement('span');
+      note.textContent=caption;
+      text.append(note);
     }
-    if (query.split(' ').every(word => key.includes(word))) return 5;
-    return Infinity;
+    summary.append(text);
+    details.append(summary,...article.children);
+    article.append(details);
   }
-  for (const page of document.querySelectorAll('.reference')) {
-    const input = page.querySelector('input'), select = page.querySelector('select');
-    const items = [...page.querySelectorAll('article')].map(node=>({node,title:normalize(heading(node)),key:normalize(node.textContent)}));
-    for (const group of new Set(items.map(i=>i.node.dataset.group))) select.add(new Option(group,group));
-    function filter() {
-      const query = normalize(input.value);
-      let count = 0;
-      for (const item of items) {
-        const score = query ? rank(item,query) : 0;
-        item.node.hidden = !!(select.value && select.value !== item.node.dataset.group) || !isFinite(score);
-        item.node.style.order = String(Math.round(score * 100));
-        if (!item.node.hidden) count++;
+  for(const page of document.querySelectorAll('.reference')){
+    const input=page.querySelector('input'), select=page.querySelector('select');
+    const entries=page.querySelector('.entries');
+    const items=[...entries.children].map(node=>{
+      const label=heading(node);
+      return {node,label,title:normalize(label),key:normalize(node.textContent)};
+    });
+    const groups=[...new Set(items.map(i=>i.node.dataset.group))];
+    const chips=document.createElement('div');
+    chips.className='categories';
+    chips.setAttribute('role','group');
+    chips.setAttribute('aria-label','Темы раздела');
+    const titles=new Map();
+    for(const group of ['',...groups]){
+      if(group){
+        select.add(new Option(group,group));
+        const title=document.createElement('h3');
+        title.className='category-title wide';
+        title.textContent=group;
+        titles.set(group,title);
       }
-      page.querySelector('[role=status]').textContent = count ? count+' из '+items.length : 'Нет совпадений. Сбрось фильтр или сократи запрос.';
+      const chip=document.createElement('button');
+      chip.textContent=group||'Все';
+      chip.value=group;
+      chip.onclick=()=>{select.value=group;filter()};
+      chips.append(chip);
     }
-    input.oninput = select.onchange = filter;
-    page.querySelector('.filters button').onclick = () => {
-      input.value = select.value = '';
+    entries.before(chips);
+    let previous;
+    function filter(){
+      const query=normalize(input.value);
+      const state=JSON.stringify([query,select.value]);
+      if(state===previous) return;
+      previous=state;
+      for(const chip of chips.children) chip.setAttribute('aria-pressed',String(chip.value===select.value));
+      const ordered=[];
+      for(const item of items){
+        const score=query?rank(item,query):0;
+        const group=item.node.dataset.group;
+        item.node.hidden=!!(select.value && select.value!==group)||!isFinite(score);
+        emphasize(item.node.querySelector('h3'),item.label,query);
+        const note=item.node.querySelector('.case-body summary span');
+        if(note) emphasize(note,note.textContent,query);
+        ordered.push({...item,group,score});
+      }
+      const fragment=document.createDocumentFragment();
+      if(query){
+        for(const item of ordered.sort((a,b)=>a.score-b.score))fragment.append(item.node);
+      }else{
+        for(const [group,title] of titles){
+          title.hidden=!!select.value && group!==select.value;
+          fragment.append(title,...ordered.filter(item=>item.group===group).map(i=>i.node));
+        }
+      }
+      entries.replaceChildren(fragment);
+      const count=items.filter(i=>!i.node.hidden).length;
+      page.querySelector('[role=status]').textContent=count?count+' из '+items.length:'Нет совпадений. Сбрось фильтр или сократи запрос.';
+    }
+    input.oninput=select.onchange=filter;
+    page.querySelector('.filters button').onclick=()=>{
+      input.value=select.value='';
       filter();
       input.focus();
     };
-    page.restoreFilter = (state,target) => {
-      if (state) [input.value,select.value] = state;
+    page.restoreFilter=(state,target)=>{
+      if(state) [input.value,select.value]=state;
       filter();
-      if (target?.closest('article')?.hidden) {
-        input.value = select.value = '';
+      if(target?.closest('article')?.hidden){
+        input.value=select.value='';
         filter();
       }
     };

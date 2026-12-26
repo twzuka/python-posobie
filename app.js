@@ -184,6 +184,12 @@ function paintDone(){
   meter.max=chapters.length;
   meter.value=chapters.filter(a=>d.includes(a.dataset.ch)).length;
   document.getElementById('course-count').textContent=meter.value+' из '+meter.max;
+  document.querySelectorAll('.toc a').forEach(a=>{
+    const read=d.includes(a.hash.slice(3));
+    a.classList.toggle('read',read);
+    if(read && !a.querySelector('.read-label')) a.insertAdjacentHTML('beforeend','<span class="read-label">✓ Прочитано</span>');
+    if(!read) a.querySelector('.read-label')?.remove();
+  });
   const resume=document.getElementById('resume');
   resume.href=next?next.hash:'#ch17';
   resume.textContent=!next?'Вернуться к проекту →':meter.value?'Дальше · глава '+next.dataset.ch+' →':'Начать с первой главы →';
