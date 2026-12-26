@@ -84,8 +84,10 @@ const course = (() => {
   const paths=new Map();
   function initPath(page) {
     if(paths.has(page)) return paths.get(page);
-    const nodes=[...page.querySelectorAll('[data-s]')];
+    const nodes=[...page.querySelectorAll(':scope > .grid > [data-s]')];
+    const introCards=[...page.querySelectorAll(':scope > .grid > :not([data-s])')];
     const number=Number(page.dataset.c);
+    const project=number===17;
     const plan=starts[number]||[];
     const labels=new Map(plan.map(row=>{
       const [key,...label]=row.split(' ');
@@ -95,10 +97,16 @@ const course = (() => {
       const item=page.querySelector(selector)?.closest('[data-s]');
       if(item&&!labels.has(item.id)) labels.set(item.id,label);
     };
-    if(number!==2 && number!==13 && !page.matches('.turtle')) first('.stepper','Разбор');
-    first('.attempt, .practice','Практика');
-    first('.err-item','Ошибки');
-    first('[data-quizset]','Проверка');
+    if(project){
+      const projectLabels=['Пример','Карта','Модуль city','Программа','Запуск','Проверка','Чек-лист','GitHub','Самопроверка','Выставка','Готовый код'];
+      nodes.forEach((node,i)=>labels.set(node.id,projectLabels[i]||heading(node)));
+      page.querySelector('.city-links').hidden=true;
+    } else {
+      if(number!==2 && number!==13 && !page.matches('.turtle')) first('.stepper','Разбор');
+      first('.attempt, .practice','Практика');
+      first('.err-item','Ошибки');
+      first('[data-quizset]','Проверка');
+    }
     const nav=document.createElement('nav');
     nav.className='journey';
     nav.setAttribute('aria-label','Этапы главы');
@@ -118,7 +126,7 @@ const course = (() => {
     const stages=[];
     nodes.forEach((node,i)=>{
       const h=node.querySelector('h3');
-      if(h){
+      if(h&&!project){
         const badge=h.querySelector('.n') || document.createElement('span');
         badge.className='n';
         badge.textContent=String(i+1);
@@ -147,13 +155,24 @@ const course = (() => {
     stages.forEach((stage,i)=>{
       const next=stages[i+1],prev=stages[i-1];
       const slice=nodes.slice(stage.start,next?.start);
+      stage.nodes=slice;
       const range=slice.length===1?'Шаг '+(stage.start+1):'Шаги '+(stage.start+1)+'–'+(stage.start+slice.length);
+      const caption=document.createElement('header');
+      caption.className='stage-caption wide';
+      const eyebrow=document.createElement('p');
+      eyebrow.textContent='Этап '+(i+1)+' из '+stages.length;
+      const label=document.createElement('h3');
+      label.textContent=stage.label;
+      caption.append(eyebrow,label);
+      stage.node.before(caption);
+      stage.caption=caption;
+      stage.nodes.forEach(el=>el.dataset.stageBlock=String(i));
       stage.a.title=range+' · '+heading(stage.node);
       const after=document.createElement('div');
       after.className='stage-end wide';
-      const related=refs.filter(article=>slice.some(el=>article.querySelector('a[href="#'+el.id+'"]')));
+      const related=project?[]:refs.filter(article=>slice.some(el=>article.querySelector('a[href="#'+el.id+'"]')));
       const service=stage.label==='Практика'||stage.label==='Проверка'||stage.label==='Разбор';
-      if(!related.length && service) {
+      if(!project && !related.length && service) {
         related.push(...refs.filter(a=>a.querySelector('a[href^="#'+page.id+'-"]')));
       }
       if(related.length && stage.label!=='Ошибки'){
@@ -165,17 +184,47 @@ const course = (() => {
       }
       const bar=document.createElement('nav');
       bar.setAttribute('aria-label','Переходы · '+stage.label);
-      bar.append(link(prev?.node||page,'← '+(prev?.label||'Начало главы')));
-      if(next) bar.append(link(next.node,'Далее · '+next.label+' →'));
+      const back=link(prev?.node||byId('toc'),prev?'← Назад · '+prev.label:'← Оглавление');
+      back.className='stage-prev';
+      bar.append(back);
+      if(next){
+        const forward=link(next.node,'Далее · '+next.label+' →');
+        forward.className='stage-next';
+        bar.append(forward);
+      }
       after.append(bar);
       slice.at(-1).after(after);
+      stage.end=after;
     });
-    const help=link(byId('keys-'+(page.matches('.turtle')?'turtle':number===13?'modules':'run')),'Как запустить');
-    help.className='run-help';
-    page.querySelector('.sec-head > div:last-child').append(help);
-    const path={nodes,nav,strip,stages};
+    if(!project){
+      const help=link(byId('keys-'+(page.matches('.turtle')?'turtle':number===13?'modules':'run')),'Как запустить');
+      help.className='run-help';
+      page.querySelector('.sec-head > div:last-child').append(help);
+    }
+    const path={nodes,nav,strip,stages,page,introCards,activeStage:null};
     paths.set(page,path);
     return path;
+  }
+  // Один экран — один смысловой этап. Карточки не удаляются, поэтому
+  // их интерактивное состояние, старые адреса и поисковый индекс сохраняются.
+  function showStage(path,target){
+    const active=path.stages.find(stage=>stage.nodes.some(node=>node===target||node.contains(target)))||path.stages[0];
+    path.activeStage=active;
+    path.stages.forEach(stage=>{
+      const visible=stage===active;
+      stage.nodes.forEach(node=>node.hidden=!visible);
+      stage.caption.hidden=stage.end.hidden=!visible;
+      if(visible)stage.a.setAttribute('aria-current','step');
+      else stage.a.removeAttribute('aria-current');
+    });
+    path.introCards.forEach(node=>node.hidden=active!==path.stages[0]);
+    const last=active===path.stages.at(-1);
+    path.page.querySelector(':scope > .end')?.toggleAttribute('hidden',!last);
+    path.page.querySelector(':scope > .chapter-pagination')?.toggleAttribute('hidden',!last);
+    const dx=active.a.getBoundingClientRect().left-path.strip.getBoundingClientRect().left;
+    if(dx<0||dx+active.a.offsetWidth>path.strip.clientWidth)
+      path.strip.scrollLeft+=dx-(path.strip.clientWidth-active.a.offsetWidth)/2;
+    return active;
   }
   const theme=byId('theme');
   function apply(dark){
@@ -189,5 +238,5 @@ const course = (() => {
     apply(dark);
     put('dark',dark);
   };
-  return {moduleFor,initPath};
+  return {moduleFor,initPath,showStage};
 })();

@@ -154,7 +154,7 @@
   let path;
   const picker=route.parentElement;
   function updateSteps(page) {
-    path=lessons.includes(page)?course.initPath(page):null;
+    path=page.dataset.c?course.initPath(page):null;
     steps=path?[page,...path.nodes]:[];
     picker.hidden=star.parentElement.hidden=!path;
     if(path) path.nav.append(picker);
@@ -168,28 +168,25 @@
   }
   function paintLine(){
     const height=document.documentElement.scrollHeight-innerHeight;
-    line.style.transform='scaleX('+(height>0 ? Math.min(1,Math.max(0,scrollY/height)) : 0)+')';
-    if (!steps.length) return;
+    const fraction=height>0?Math.min(1,Math.max(0,scrollY/height)):0;
+    const stage=path?.activeStage;
+    const progress=stage?(path.stages.indexOf(stage)+fraction)/path.stages.length:fraction;
+    line.style.transform='scaleX('+progress+')';
+    if (!stage) return;
     const top = header.offsetHeight+path.nav.offsetHeight+24;
-    const chosen = steps.indexOf(explicitStep);
-    const rect = explicitStep?.getBoundingClientRect();
-    if (chosen > 0 && rect.bottom>top && (rect.top<=top || scrollY>=height-1)) {
-      route.selectedIndex=chosen;
+    const visible=stage.nodes;
+    const chosen=visible.indexOf(explicitStep);
+    const rect=explicitStep?.getBoundingClientRect();
+    if (chosen>=0 && rect.bottom>top && (rect.top<=top || (height>1 && scrollY>=height-1))) {
+      route.value=explicitStep.id;
     } else {
       explicitStep=null;
-      route.selectedIndex=scrollY>=height-1 ? steps.length-1 :
-        Math.max(0,steps.findLastIndex(node=>node.getBoundingClientRect().top<=top));
+      const node=(height>1&&scrollY>0&&scrollY>=height-1)?visible.at(-1):
+        visible.findLast(node=>node.getBoundingClientRect().top<=top)||visible[0];
+      route.value=node.id;
     }
     const n=route.selectedIndex;
-    const stage=path.stages.findLast(s=>s.start<Math.max(1,n));
-    if(!stage.a.hasAttribute('aria-current')){
-      path.strip.querySelector('[aria-current]')?.removeAttribute('aria-current');
-      stage.a.setAttribute('aria-current','step');
-      const dx=stage.a.getBoundingClientRect().left-path.strip.getBoundingClientRect().left;
-      if(dx<0||dx+stage.a.offsetWidth>path.strip.clientWidth)
-        path.strip.scrollLeft+=dx-(path.strip.clientWidth-stage.a.offsetWidth)/2;
-    }
-    const label=n?'Шаг '+n+'/'+(steps.length-1):'Все шаги';
+    const label='Шаг '+n+'/'+(steps.length-1);
     if(picker.firstElementChild.textContent!==label) picker.firstElementChild.textContent=label;
     picker.title=route.selectedOptions[0].text;
     paintStar();
@@ -224,10 +221,6 @@
     if (path) {
       paintLine();
       step = resolve(route.value);
-    } else {
-      // У проекта своя навигация. Запоминаем существующую карточку, не добавляя панель этапов.
-      const top = header.offsetHeight + 24;
-      step = [...selectedPage.querySelectorAll('[data-s]')].findLast(node=>node.getBoundingClientRect().top<=top);
     }
     step ||= selectedPage;
     place = {id:step.id, offset:step.getBoundingClientRect().top};
@@ -389,6 +382,8 @@
     page.restoreFilter?.(state?.filter,target);
     explicitStep=target.closest("[data-s]");
     showPage(page);
+    const stage=path?course.showStage(path,target):null;
+    if(stage&&!stage.nodes.includes(explicitStep)) explicitStep=null;
     const ref=target.closest('.reference article');
     const focus=byId(state?.focus)||target;
     if(state?.y==null) {
@@ -405,7 +400,7 @@
     if(id || state?.focus) focusTarget(focus);
     if (state?.y!=null) window.scrollTo(0,state.y);
     else if (state?.offset!=null) window.scrollBy(0,target.getBoundingClientRect().top-state.offset);
-    else if(target===page) window.scrollTo(0,0);
+    else if(target===page||target===stage?.node||target===page.querySelector(':scope > .sec-head')) window.scrollTo(0,0);
     else target.scrollIntoView({block:'start',behavior:'instant'});
     paintLine();
     if(state?.query){
@@ -420,7 +415,7 @@
     if(target===main){focusTarget(main);return}
     remember();
     snapshot();
-    const state={back:!!(target.closest('.reference article') && lessons.includes(selectedPage) && !dialog.open)};
+    const state={back:!!(target.closest('.reference article') && selectedPage.dataset.c && !dialog.open)};
     if(resume) state.offset=place.offset;
     if(location.hash!=='#'+id || dialog.open) history.pushState(state,'','#'+id);
     else history.replaceState(state,'');
@@ -445,6 +440,6 @@
   document.fonts.ready.then(()=>{
     if (location.hash!==initialHash || !initialHash || Math.abs(scrollY-initialY)>120 || history.state?.y!=null) return;
     const target=resolve(initialHash.slice(1));
-    if(target && target!==selectedPage) target.scrollIntoView({block:'start'});
+    if(target && target!==selectedPage && target!==path?.activeStage?.node && target!==selectedPage.querySelector(':scope > .sec-head')) target.scrollIntoView({block:'start'});
   });
 })();
