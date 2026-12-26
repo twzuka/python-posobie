@@ -45,6 +45,7 @@
       if (selected) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    course.moduleFor(id);
     const active = links.find(link => link.hash === '#' + id);
     current.textContent = active?.dataset.ch
       ? [...active.childNodes].map(node => node.textContent.trim()).filter(Boolean).join(' · ')
@@ -88,7 +89,7 @@
       setOpen(false);
     }
     if (event.key === 'Tab') {
-      const focusable = [...sidebar.querySelectorAll('a[href],button,input')]
+      const focusable = [...sidebar.querySelectorAll('a[href],button,input,summary')]
         .filter(element => !element.disabled && element.getClientRects().length);
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -126,31 +127,6 @@
     pagination.append(makePageLink(sections[index - 1] || toc, false));
     if (sections[index + 1]) pagination.append(makePageLink(sections[index + 1], true));
     section.append(pagination);
-    if (!section.dataset.c) return;
-    if (section.querySelector('.city-links')) return;
-    const jump=document.createElement('nav');
-    jump.className='jump';
-    jump.setAttribute('aria-label','В этой главе');
-    const choices=[
-      ['.stepper','По шагам'], ['.attempt','Практика'], ['.practice','Практика'],
-      ['.err-item','Ошибки'], ['[data-quizset]','Проверь себя'], ['.sum','Итоги']
-    ];
-    const anchorNames=new Set();
-    for(const [selector,label] of choices){
-      const item=section.querySelector(selector)?.closest('[data-s]');
-      if(!item || anchorNames.has(item)) continue;
-      anchorNames.add(item);
-      if(!item.id) item.id=section.id+'-'+selector.replace(/[^a-z-]/g,'');
-      const link=document.createElement('a');
-      link.href='#'+item.id;
-      link.textContent=label;
-      jump.append(link);
-    }
-    const help=document.createElement('a');
-    help.href='#keys-'+(section.matches('.turtle')?'turtle':section.id==='ch13'?'modules':'run');
-    help.textContent='Как запустить';
-    jump.append(help);
-    section.querySelector('.sec-head').after(jump);
   });
 
   function showPage(page) {
@@ -160,6 +136,11 @@
     intro.hidden = page !== toc;
     preparePage(page);
     updateSteps(page);
+    document.querySelector('.reference-nav').hidden=page!==toc&&!page.matches('.reference');
+    document.querySelectorAll('.reference-nav a').forEach(a=>{
+      if(a.hash==='#'+page.id) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
     document.title = page === toc ? baseTitle : page.querySelector('h2').textContent + ' — ' + baseTitle;
     mark(page.id);
   }
@@ -170,9 +151,14 @@
   const line = document.querySelector('.reading-line');
   let explicitStep;
   let steps = [], starred = new Set(get('stars',[])), place = get('place',null);
+  let path;
+  const picker=route.parentElement;
   function updateSteps(page) {
-    steps = lessons.includes(page) ? [page,...page.querySelectorAll('[data-s]')] : [];
-    route.parentElement.hidden = !steps.length;
+    path=lessons.includes(page)?course.initPath(page):null;
+    steps=path?[page,...path.nodes]:[];
+    picker.hidden=star.parentElement.hidden=!path;
+    if(path) path.nav.append(picker);
+    else document.body.append(picker);
     route.replaceChildren(...steps.map((node,i)=>new Option(i ? i+'. '+heading(node) : 'Маршрут',node.id)));
   }
   function paintStar() {
@@ -184,8 +170,7 @@
     const height=document.documentElement.scrollHeight-innerHeight;
     line.style.transform='scaleX('+(height>0 ? Math.min(1,Math.max(0,scrollY/height)) : 0)+')';
     if (!steps.length) return;
-    // В двухколоночной сетке два шага могут начинаться на одной высоте.
-    const top = header.offsetHeight+32;
+    const top = header.offsetHeight+path.nav.offsetHeight+24;
     const chosen = steps.indexOf(explicitStep);
     const rect = explicitStep?.getBoundingClientRect();
     if (chosen > 0 && rect.bottom>top && (rect.top<=top || scrollY>=height-1)) {
@@ -195,6 +180,18 @@
       route.selectedIndex=scrollY>=height-1 ? steps.length-1 :
         Math.max(0,steps.findLastIndex(node=>node.getBoundingClientRect().top<=top));
     }
+    const n=route.selectedIndex;
+    const stage=path.stages.findLast(s=>s.start<Math.max(1,n));
+    if(!stage.a.hasAttribute('aria-current')){
+      path.strip.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      stage.a.setAttribute('aria-current','step');
+      const dx=stage.a.getBoundingClientRect().left-path.strip.getBoundingClientRect().left;
+      if(dx<0||dx+stage.a.offsetWidth>path.strip.clientWidth)
+        path.strip.scrollLeft+=dx-(path.strip.clientWidth-stage.a.offsetWidth)/2;
+    }
+    const label=n?'Шаг '+n+'/'+(steps.length-1):'Все шаги';
+    if(picker.firstElementChild.textContent!==label) picker.firstElementChild.textContent=label;
+    picker.title=route.selectedOptions[0].text;
     paintStar();
   }
   function bookmarks(){
@@ -222,9 +219,17 @@
   route.onchange=()=>go(route.value);
   let frame,saveTimer;
   function remember() {
-    if (!steps.length) return;
-    paintLine();
-    const step = resolve(route.value) || selectedPage;
+    if (!selectedPage.dataset.c) return;
+    let step;
+    if (path) {
+      paintLine();
+      step = resolve(route.value);
+    } else {
+      // У проекта своя навигация. Запоминаем существующую карточку, не добавляя панель этапов.
+      const top = header.offsetHeight + 24;
+      step = [...selectedPage.querySelectorAll('[data-s]')].findLast(node=>node.getBoundingClientRect().top<=top);
+    }
+    step ||= selectedPage;
     place = {id:step.id, offset:step.getBoundingClientRect().top};
     put('place',place);
   }
@@ -237,7 +242,13 @@
       byId('resume').after(link);
     }
     link.href = '#'+place.id;
-    link.textContent = 'К месту чтения · '+heading(resolve(place.id));
+    const step=resolve(place.id);
+    const chapter=step.closest('.sec');
+    course.moduleFor(chapter.id);
+    link.textContent='Продолжить · глава '+chapter.dataset.c+' →';
+    byId('resume').hidden=true;
+    byId('last-step').hidden=false;
+    byId('last-step').textContent='Место чтения · '+heading(step);
   }
   window.addEventListener('scroll',()=>{
     if (!frame) frame=requestAnimationFrame(()=>{frame=null;paintLine()});
@@ -255,10 +266,11 @@
       return blocks.filter(el=>el.id && !el.matches('[data-quizset],#city-solution,[data-fixes]') &&
         !el.querySelector('[data-fixes]')).map(node=>{
         const copy=node.cloneNode(true);
-        copy.querySelectorAll('script,svg,.code-tools,.st-ctrl,.why,.opts,details,.st-note,.st-side,.mini,.hint,.experiment,button').forEach(el=>el.remove());
+        copy.querySelectorAll('script,svg,.code-tools,.st-ctrl,.why,.opts,details:not(.theory,.case-body),.st-note,.st-side,.mini,.hint,.experiment,button').forEach(el=>el.remove());
         const data=node.querySelector('.stepper script');
         if(data) copy.append(' '+JSON.parse(data.textContent).code.join(' '));
         copy.querySelectorAll('h2,h3,h4,p,pre,li,td,.st-line,small').forEach(el=>el.append(' '));
+        copy.querySelectorAll('.n,.st-code,.back-to-lesson').forEach(el=>el.remove());
         const text=compact(copy.textContent);
         const label=heading(node);
         return {node,group,label,chapter:page.querySelector('h2').textContent,
@@ -274,7 +286,15 @@
     const term=normalize(search.value);
     results.replaceChildren();
     if (!term) {
-      status.textContent='Например, find(), цикл или NameError';
+      status.textContent='Быстрый переход';
+      const targets={lesson:['ch1','ch8-range','ch14-start'],words:['words','words-print','words-find'],fix:['fix','fix-zero','fix-pen'],keys:['keys','keys-run','keys-terminal']};
+      for(const id of targets[scope.value]||['words','fix','keys-run','ch8-range','turtle-help']){
+        const a=document.createElement('a');
+        a.href='#'+id;
+        a.className='search-result quick';
+        a.textContent=heading(byId(id));
+        results.append(a);
+      }
       return;
     }
     index ??= buildIndex();
@@ -294,10 +314,10 @@
         a.href='#'+item.node.id;
         a.className='search-result';
         const title=document.createElement('h3'), context=document.createElement('p'), origin=document.createElement('span');
-        title.textContent=item.label;
+        handbookSearch.emphasize(title,item.label,term);
         origin.textContent=item.chapter;
-        const pos=Math.max(0,item.key.indexOf(term)-42);
-        context.textContent=(pos?'…':'')+item.text.slice(pos,pos+155)+(item.text.length>pos+155?'…':'');
+        const snippet=item.text.replace(item.label,'').trim();
+        handbookSearch.emphasize(context,snippet,term,true);
         a.append(origin,title,context);
         chunk.append(a);
       }
@@ -329,6 +349,11 @@
     if ((event.ctrlKey||event.metaKey)&&event.code==='KeyK'&&!event.target.closest('input,textarea,select,[contenteditable]')) {
       event.preventDefault();
       find();
+    } else if(dialog.open && event.target.closest('.search-result') && ['ArrowUp','ArrowDown'].includes(event.key)){
+      event.preventDefault();
+      const a=event.target.closest('a');
+      const next=event.key==='ArrowDown'?a.nextElementSibling:a.previousElementSibling;
+      (next||search).focus();
     } else if(dialog.open && event.target===search) {
       if(event.key==='Escape' && search.value){event.preventDefault();clear.click()}
       if(event.key==='Enter'||event.key==='ArrowDown'){
@@ -365,6 +390,10 @@
     explicitStep=target.closest("[data-s]");
     showPage(page);
     const ref=target.closest('.reference article');
+    const focus=byId(state?.focus)||target;
+    if(state?.y==null) {
+      target.querySelector(':scope > .theory, :scope > .case-body')?.setAttribute('open','');
+    }
     document.querySelector('.back-to-lesson')?.remove();
     if (ref && state?.back) {
       const back=document.createElement('button');
@@ -373,7 +402,7 @@
       back.onclick=()=>history.back();
       ref.prepend(back);
     }
-    if(id || state?.focus) focusTarget(byId(state?.focus)||target);
+    if(id || state?.focus) focusTarget(focus);
     if (state?.y!=null) window.scrollTo(0,state.y);
     else if (state?.offset!=null) window.scrollBy(0,target.getBoundingClientRect().top-state.offset);
     else if(target===page) window.scrollTo(0,0);
@@ -404,6 +433,7 @@
     go(a.hash.slice(1),a.id==='place');
   });
   window.addEventListener('popstate',event=>display(event.state));
+  main.addEventListener('toggle',()=>{if(path)paintLine()},true);
   window.addEventListener('pagehide',()=>{remember();snapshot()});
   document.body.classList.add('nav-ready');
   setOpen(false,false);
