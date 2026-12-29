@@ -147,11 +147,22 @@ async function inputs(ctx,url) {
   for (const [q,expected] of [
     ['модуль 5','module5'],['М5У1','m5u1'],['степень','ch1-math'],
     ['почему не работает Print','fix-print'],['как повторить 5 раз','ch8-range'],
+    ['где ставить двоеточие','ch5-if'],['куда поставить двоеточие','ch5-if'],
+    ['где поставить двоеточие?','ch5-if'],['куда ставить двоеточие','ch5-if'],
+    ['когда нужно ставить двоеточие?','ch5-if'],['после чего ставится двоеточие','ch5-if'],
+    ['где ставят двоеточие в Python','ch5-if'],['двоеточие где поставить','ch5-if'],
+    ['где должно стоять двоеточие','ch5-if'],['куда ставить двоеточие после if','ch5-if'],
+    ['забыл поставить двоеточие','fix-syntax'],["SyntaxError: expected ':'",'fix-syntax'],
+    ['где ставить двоеточие в while','ch7-loop'],['куда поставить двоеточие в срезе','ch3-slice'],
+    ['где поставить двоеточие после else','ch5-else'],['двоеточие в функции','ch10-functions'],
+    ['как ставить двоеточия в цикле','ch7-loop'],['где поставить знак двоеточия','ch5-if'],
+    ['где ставить двоеточие в функции','ch10-functions'],['куда поставить пробел','ch1-quotes'],
     ["print(randint(1, 6)) NameError: name 'randint' is not defined",'fix-randint'],
     ['x'.repeat(10000)+" NameError: name 'randint' is not defined",'fix-randint']
   ]) {
     await p.fill('#query',q);
-    assert.equal(await p.locator('#results a').first().getAttribute('href'),'#'+expected);
+    const first=await p.locator('#results a').evaluateAll(links=>links[0]?.getAttribute('href'));
+    assert.equal(first,'#'+expected,q);
   }
   await p.fill('#query',noise);
   assert.equal(await p.locator('[data-noise]').count(),0);

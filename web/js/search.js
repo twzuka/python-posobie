@@ -142,7 +142,7 @@
 
   // Distinguish similar words that describe different problems. In particular,
   // a loop can miss its first iteration, run forever, or need an early exit.
-  function context(s, words) {
+  function context(s, words, hasCommand) {
     const has = (...keys) => keys.some(k => words.has(k));
     const trouble = /(?:^| )(?:не |нет |никак|перестал|пропал|завис|исчез|неуда|никаког|ни разу|без конца|бесконеч)/.test(s);
     const drawing = has('черепаха', 'перо', 'рисовать') || /рисун|стрелк|кист|фигур|парус|квадрат/.test(s);
@@ -151,6 +151,16 @@
       return ['ch1-math', 'ch1-priority'];
     if (/кавыч(?:к|ек)/.test(s) && /закры|забыл|пропу|потеря|не хват/.test(s))
       return ['fix-string', 'ch1-quotes', 'ch1-errors'];
+    // Scope placement verbs to colons. A named command keeps its own lesson.
+    if (/(?:^| )двоеточи[ея](?: |$)/.test(s)) {
+      if (has('срез')) return ['ch3-slice'];
+      if (has('пропуск') || /забыл|не поставил/.test(s)) return ['fix-syntax', 'ch5-if'];
+      if (!hasCommand) {
+        if (has('функция')) return ['ch10-functions', 'fix-syntax'];
+        if (has('цикл')) return ['ch7-loop', 'fix-syntax'];
+        if (/(?:^| )(?:(?:по|в|рас)?став(?:и|ят|лю)|сто(?:ят|ит))/.test(s)) return ['ch5-if', 'fix-syntax'];
+      }
+    }
     if (looksJoined(s)) return ['ch2-convert', 'ch2-types'];
     if (/вместо/.test(s) && /получ|выв[ое]|печат/.test(s) && /\d+ \D+\d+/.test(s)) return ['fix-logic', 'ch11-bug'];
     if (/скоб(?:к|ок)/.test(s) && (has('пропуск', 'ошибка') || /забыл|не .*закры|потеря|не хват|перепут/.test(s)))
@@ -535,9 +545,9 @@
       if (words.length) pinTerm(words.join(' '), 1480);
       if (simple.length) pinTerm(simple.join(' '), 1440);
       if (terms.size && !exception) {
-        context(text, terms).forEach((id, i) => pin(id, 1530 - i * 8));
         // A unique command is useful even inside a longer question.
         const commands = unique(raw.filter(w => /^[a-z_]+$/.test(w) && w !== 'python' && lookup(w)));
+        context(text, terms, commands.length > 0).forEach((id, i) => pin(id, 1530 - i * 8));
         for (const term of commands) pinTerm(term, commands.length === 1 ? 1380 : 790);
       }
       if (snippet && primary.size) {
