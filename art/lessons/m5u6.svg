@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Касание зависит от расстояния между центрами.</title>
+  <path d="M34 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M59 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M84 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M109 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M134 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M159 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M184 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M209 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M234 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M259 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M284 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 23H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 47H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 71H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 95H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 119H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 143H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 167H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <circle cx="83" cy="96" r="52" fill="#FFE0E2" stroke="#FB5663" stroke-width="4" />
+  <circle cx="230" cy="96" r="52" fill="#DEECFF" stroke="#2F60DB" stroke-width="4" />
+  <circle cx="83" cy="96" r="7" fill="#D3354F" />
+  <circle cx="230" cy="96" r="7" fill="#21409C" />
+  <path d="M83 96H230" stroke="#9258E6" stroke-width="4" fill="none" stroke-dasharray="8 8" />
+  <rect x="121" y="57" width="78" height="34" rx="9" fill="#FFFFFF" />
+  <text x="160" y="82" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="26" font-weight="700" fill="#4D27AB">d</text>
+</svg>

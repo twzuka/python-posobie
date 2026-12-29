@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 126" width="356" height="126" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Промежуток между двумя показаниями часов</title>
+  <path d="M12 61H344" stroke="#5A607B" stroke-width="2" fill="none" />
+  <g transform="translate(348 61) rotate(0) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#5A607B" />
+  </g>
+  <path d="M59 61H290" stroke="#007661" stroke-width="8" fill="none" />
+  <circle cx="59" cy="61" r="7" fill="#FFFFFF" stroke="#007661" stroke-width="4" />
+  <circle cx="290" cy="61" r="7" fill="#FFFFFF" stroke="#007661" stroke-width="4" />
+  <text x="59" y="34" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="630" fill="#4D27AB">start</text>
+  <text x="290" y="34" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="630" fill="#4D27AB">finish</text>
+  <path d="M59 78V90H123M290 78V90H229" stroke="#007661" stroke-width="2" fill="none" />
+  <rect x="130" y="70" width="92" height="41" rx="10" fill="#BBF7E8" />
+  <text x="176" y="98" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="22" font-weight="650" fill="#007661">2,4 с</text>
+</svg>

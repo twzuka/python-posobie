@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Электронное пособие по Python. От первой программы до графики, событий и классов. Примеры с объяснениями, словарь и разбор ошибок.">
+<title>Пособие по Python</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>
+{
+  let t;
+  try { t = localStorage.getItem('python-book:theme') } catch (_) {}
+  if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.dataset.theme = 'dark';
+}
+</script>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<script>
+  // Start the two local text subsets before building a deep-linked lesson.
+  document.fonts.load('500 16px "Golos Text"', 'Пособие по Python').catch(()=>{});
+</script>
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/examples.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/winter.css">
+<script defer src="data/book.js"></script>
+<script defer src="data/terms.js"></script>
+<script defer src="data/winter.js"></script>
+<script defer src="js/search.js"></script>
+<script defer src="js/demos.js"></script>
+<script defer src="js/winter.js"></script>
+<script defer src="data/plots.js"></script>
+<script defer src="data/figures.js"></script>
+<script defer src="js/steps.js"></script>
+<script defer src="js/examples.js"></script>
+<script defer src="js/book.js"></script>
+</head>
+<body>
+<a href="#text" class="skip">К содержанию страницы</a>
+<header class="top">
+  <button type="button" class="tool button-menu" aria-controls="drawer" aria-expanded="false" aria-label="Открыть оглавление" data-icon="menu"></button>
+  <a class="brand" href="#home" aria-label="Py. Пособие по Python, главная"><span class="monogram" aria-hidden="true">Py<span>.</span></span><span>Пособие по Python</span></a>
+  <div class="tools">
+    <button class="tool open-search" type="button" aria-haspopup="dialog" aria-label="Поиск по книге" aria-keyshortcuts="Control+k Meta+k"><span data-icon="search"></span><span>Поиск по книге</span> <kbd aria-hidden="true" data-keys="Ctrl K"></kbd></button>
+    <button class="tool theme" type="button"><span data-icon="theme"></span><span>Тема</span></button>
+  </div>
+</header>
+<div class="shell">
+  <aside class="rail"><nav id="toc" aria-label="Оглавление"></nav></aside>
+  <main id="text" tabindex="-1">
+    <noscript><h1>Пособие по Python</h1><p>Включи JavaScript в браузере, чтобы открыть главы и примеры. Интернет для чтения не нужен.</p></noscript>
+  </main>
+</div>
+<dialog id="drawer" aria-labelledby="drawer-title">
+  <div class="dialog-top"><h2 id="drawer-title">Оглавление</h2><button class="tool close" data-icon="x" aria-label="Закрыть оглавление" autofocus></button></div>
+</dialog>
+<dialog id="lookup" aria-labelledby="search-title">
+  <div class="dialog-top"><h2 id="search-title">Поиск по книге</h2><button class="tool close" data-icon="x" aria-label="Закрыть поиск"></button></div>
+  <div class="field"><span data-icon="search"></span>
+    <input type="search" id="query" aria-label="Тема, команда или ошибка" placeholder="Тема, команда или ошибка" aria-controls="results" aria-describedby="count" autocomplete="off" spellcheck="false" autofocus>
+  </div>
+  <div id="count" role="status" aria-live="polite"></div>
+  <div id="results"></div>
+</dialog>
+<dialog id="meaning" aria-labelledby="definition">
+  <div class="dialog-top"><h2 id="definition"></h2><button class="tool close" data-icon="x" aria-label="Вернуться к тексту" autofocus></button></div>
+  <div class="definition-text"></div>
+  <button class="tool return" type="button"><span data-icon="back"></span>Вернуться к тексту</button>
+</dialog>
+<div class="sr" role="status" id="copy-status"></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Буквы слова «маяк» появляются на табло по очереди.</title>
+  <path d="M60 24V53M260 24V53" stroke="#007661" stroke-width="7" fill="none" />
+  <rect x="13" y="48" width="294" height="100" rx="17" fill="#007661" />
+  <rect x="13" y="42" width="294" height="98" rx="17" fill="#0DBF99" />
+  <rect x="25" y="54" width="60" height="73" rx="9" fill="#FFFFFF" />
+  <text x="55" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="40" font-weight="670" fill="#007661">м</text>
+  <rect x="95" y="54" width="60" height="73" rx="9" fill="#FFFFFF" />
+  <text x="125" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="40" font-weight="670" fill="#007661">а</text>
+  <rect x="165" y="54" width="60" height="73" rx="9" fill="#FFFFFF" />
+  <text x="195" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="40" font-weight="670" fill="#007661">я</text>
+  <rect x="235" y="54" width="60" height="73" rx="9" fill="#FFFFFF" />
+  <text x="265" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="40" font-weight="670" fill="#007661">к</text>
+  <path d="M45 164h212m-12-9 12 9-12 9" stroke="#007661" stroke-width="5" fill="none" />
+</svg>

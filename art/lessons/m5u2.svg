@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Щелчок по черепашке вызывает поворот влево.</title>
+  <g transform="translate(126 105) rotate(0) scale(1.24)">
+    <path d="M-34-6-52 0-34 6Z" fill="#007661" />
+    <g transform="scale(-1 -1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <g transform="scale(-1 1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <g transform="scale(1 -1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <g transform="scale(1 1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <rect x="25" y="-5" width="25" height="10" rx="9" fill="#65E5C2" />
+    <circle cx="49" cy="0" r="15" fill="#65E5C2" />
+    <circle cx="53" cy="-5" r="3" fill="#252947" />
+    <circle cx="54" cy="-6" r="1" fill="#FFFFFF" />
+    <ellipse rx="42" ry="33" fill="#007661" />
+    <ellipse cy="-2" rx="38" ry="29" fill="#0DBF99" />
+    <path d="M-15-14 6-18 21-3 11 15-9 17-22 1Z" fill="#65E5C2" />
+    <path d="M-15-14-19-24M6-18 13-28M21-3 36-5M11 15 15 24M-9 17-14 24M-22 1-36 2" stroke="#007661" stroke-width="2.5" fill="none" />
+    <path d="M-9-9 4-12 11-6" stroke="#BBF7E8" stroke-width="4" fill="none" />
+  </g>
+  <path d="M221 49Q151-9 55 53L58 29M55 53 80 54" stroke="#2B5FDE" stroke-width="6" fill="none" />
+  <g transform="translate(210 72) rotate(1) scale(0.91)">
+    <path d="M0 0 12 86 31 63 51 99 68 89 47 54 77 51Z" fill="#21409C" />
+    <path d="M8 12 17 70 32 52 53 89 58 86 37 48 58 46Z" fill="#FFFFFF" />
+  </g>
+</svg>

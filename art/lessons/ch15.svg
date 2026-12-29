@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Пять отрезков с одинаковым поворотом дают звезду.</title>
+  <path d="M34 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M59 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M84 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M109 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M134 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M159 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M184 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M209 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M234 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M259 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M284 14V178" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 23H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 47H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 71H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 95H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 119H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 143H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M15 167H304" stroke="#D8D7EF" stroke-width="1.4" fill="none" />
+  <path d="M126.0 18.0 175.37 169.96 46.11 76.04 205.89 76.04 76.63 169.96Z" stroke="#2B5FDE" stroke-width="7" fill="none" />
+  <g transform="translate(254 119) rotate(-32) scale(0.79)">
+    <path d="M-34-6-52 0-34 6Z" fill="#007661" />
+    <g transform="scale(-1 -1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <g transform="scale(-1 1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <g transform="scale(1 -1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <g transform="scale(1 1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#65E5C2" />
+    </g>
+    <rect x="25" y="-5" width="25" height="10" rx="9" fill="#65E5C2" />
+    <circle cx="49" cy="0" r="15" fill="#65E5C2" />
+    <circle cx="53" cy="-5" r="3" fill="#252947" />
+    <circle cx="54" cy="-6" r="1" fill="#FFFFFF" />
+    <ellipse rx="42" ry="33" fill="#007661" />
+    <ellipse cy="-2" rx="38" ry="29" fill="#0DBF99" />
+    <path d="M-15-14 6-18 21-3 11 15-9 17-22 1Z" fill="#65E5C2" />
+    <path d="M-15-14-19-24M6-18 13-28M21-3 36-5M11 15 15 24M-9 17-14 24M-22 1-36 2" stroke="#007661" stroke-width="2.5" fill="none" />
+    <path d="M-9-9 4-12 11-6" stroke="#BBF7E8" stroke-width="4" fill="none" />
+  </g>
+</svg>

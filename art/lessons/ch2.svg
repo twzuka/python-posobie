@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Автобус на экскурсию. К 18 пассажирам присоединились ещё двое.</title>
+  <path d="M18 158H302" stroke="#9870F0" stroke-width="4" fill="none" />
+  <g transform="translate(20 52) rotate(0) scale(0.97)">
+    <path d="M0 78V21Q0 0 22 0H163Q177 0 185 15L200 47V83Q200 93 188 93H13Q0 93 0 78Z" fill="#FFCB47" />
+    <rect x="0" y="56" width="200" height="23" rx="0" fill="#E3710C" />
+    <rect x="9" y="12" width="30" height="35" rx="5" fill="#DEECFF" />
+    <rect x="45" y="12" width="30" height="35" rx="5" fill="#DEECFF" />
+    <rect x="81" y="12" width="30" height="35" rx="5" fill="#DEECFF" />
+    <rect x="118" y="12" width="31" height="75" rx="4" fill="#21409C" />
+    <rect x="122" y="16" width="23" height="52" rx="2" fill="#78A6FF" />
+    <path d="M158 12H168Q174 12 177 20L188 46H158Z" fill="#DEECFF" />
+    <rect x="184" y="65" width="16" height="13" rx="3" fill="#FFFFFF" />
+    <rect x="1" y="63" width="8" height="11" rx="2" fill="#D3354F" />
+    <rect x="4" y="87" width="192" height="7" rx="4" fill="#9F3F00" />
+    <circle cx="36" cy="92" r="17" fill="#252947" />
+    <circle cx="36" cy="92" r="8" fill="#DCD0FF" />
+    <circle cx="166" cy="92" r="17" fill="#252947" />
+    <circle cx="166" cy="92" r="8" fill="#DCD0FF" />
+    <path d="M18 36l12-12M56 37l12-12M92 36l12-12" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <rect x="194" y="19" width="104" height="65" rx="15" fill="#4D27AB" />
+  <rect x="194" y="14" width="104" height="65" rx="15" fill="#FFFFFF" />
+  <text x="246" y="42" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="23" font-weight="650" fill="#4D27AB">18 + 2</text>
+  <path d="M218 55h56" stroke="#DCD0FF" stroke-width="3" fill="none" />
+  <text x="246" y="72" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="720" fill="#005C4D">20</text>
+</svg>

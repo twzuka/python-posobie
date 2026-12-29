@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Одна функция оформляет подписи к разным фотографиям.</title>
+  <g transform="translate(139 16) rotate(8) scale(0.88)">
+    <rect x="0" y="6" width="172" height="142" rx="11" fill="#E3710C" />
+    <rect x="0" y="0" width="172" height="142" rx="11" fill="#FFFFFF" />
+    <rect x="9" y="9" width="154" height="92" rx="8" fill="#DEECFF" />
+    <circle cx="122" cy="40" r="18" fill="#FFCB47" />
+    <path d="M9 80 57 29 94 67 113 55 163 87V101H9Z" fill="#78A6FF" />
+    <path d="M9 92 49 63 82 80 118 69 163 90V101H9Z" fill="#2F60DB" />
+    <text x="86" y="131" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="26" font-weight="650" fill="#9F3F00">Утро</text>
+  </g>
+  <g transform="translate(43 31) rotate(-6) scale(0.99)">
+    <rect x="0" y="6" width="172" height="142" rx="11" fill="#E3710C" />
+    <rect x="0" y="0" width="172" height="142" rx="11" fill="#FFFFFF" />
+    <rect x="9" y="9" width="154" height="92" rx="8" fill="#DEECFF" />
+    <circle cx="122" cy="40" r="18" fill="#FFCB47" />
+    <path d="M9 80 57 29 94 67 113 55 163 87V101H9Z" fill="#78A6FF" />
+    <path d="M9 92 49 63 82 80 118 69 163 90V101H9Z" fill="#2F60DB" />
+    <text x="86" y="131" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="26" font-weight="650" fill="#9F3F00">Утро</text>
+  </g>
+  <g transform="translate(238 135) rotate(31) scale(0.68)">
+    <rect x="-12" y="-92" width="24" height="78" rx="3" fill="#FFCB47" />
+    <rect x="-12" y="-108" width="24" height="20" rx="6" fill="#FB5663" />
+    <rect x="-12" y="-94" width="24" height="9" rx="1" fill="#78A6FF" />
+    <rect x="0" y="-85" width="12" height="71" rx="1" fill="#F6A738" />
+    <path d="M-12-14 0 9 12-14Z" fill="#FFCC93" />
+    <path d="M-5 0 0 10 5 0Z" fill="#252947" />
+  </g>
+</svg>

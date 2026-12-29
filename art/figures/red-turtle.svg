@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 152" width="180" height="152" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Красная черепашка</title>
+  <g transform="translate(78 76) rotate(0) scale(1.32)">
+    <path d="M-34-6-52 0-34 6Z" fill="#D3354F" />
+    <g transform="scale(-1 -1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#FF927B" />
+    </g>
+    <g transform="scale(-1 1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#FF927B" />
+    </g>
+    <g transform="scale(1 -1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#FF927B" />
+    </g>
+    <g transform="scale(1 1)">
+      <path d="M5 22C16 43 43 47 42 33Q41 22 28 16Z" fill="#FF927B" />
+    </g>
+    <rect x="25" y="-5" width="25" height="10" rx="9" fill="#FF927B" />
+    <circle cx="49" cy="0" r="15" fill="#FF927B" />
+    <circle cx="53" cy="-5" r="3" fill="#252947" />
+    <circle cx="54" cy="-6" r="1" fill="#FFFFFF" />
+    <ellipse rx="42" ry="33" fill="#D3354F" />
+    <ellipse cy="-2" rx="38" ry="29" fill="#FB5663" />
+    <path d="M-15-14 6-18 21-3 11 15-9 17-22 1Z" fill="#FF927B" />
+    <path d="M-15-14-19-24M6-18 13-28M21-3 36-5M11 15 15 24M-9 17-14 24M-22 1-36 2" stroke="#D3354F" stroke-width="2.5" fill="none" />
+    <path d="M-9-9 4-12 11-6" stroke="#FFBAAA" stroke-width="4" fill="none" />
+  </g>
+</svg>

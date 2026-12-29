@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Два ряда по четыре места. Поместятся ли восемь гостей?</title>
+  <path d="M40 20Q160 44 280 20" stroke="#007661" stroke-width="6" fill="none" />
+  <g transform="translate(54 82) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(124 82) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(194 82) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(264 82) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(54 146) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(124 146) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(194 146) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+  <g transform="translate(264 146) rotate(0) scale(1)">
+    <rect x="-24" y="-22" width="48" height="41" rx="10" fill="#007661" />
+    <rect x="-24" y="-28" width="48" height="40" rx="10" fill="#0DBF99" />
+    <rect x="-30" y="-8" width="60" height="29" rx="8" fill="#007661" />
+    <rect x="-22" y="0" width="44" height="15" rx="6" fill="#65E5C2" />
+    <rect x="-26" y="18" width="8" height="6" rx="1" fill="#007661" />
+    <rect x="18" y="18" width="8" height="6" rx="1" fill="#007661" />
+  </g>
+</svg>

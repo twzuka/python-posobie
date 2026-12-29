@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 234" width="352" height="234" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Координаты двух круглых окон</title>
+  <rect x="2" y="2" width="348" height="230" rx="13" fill="#FFFFFF" stroke="#D8D7EF" stroke-width="2" />
+  <path d="M16 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M36 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M56 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M76 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M96 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M116 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M136 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M156 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M176 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M196 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M216 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M236 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M256 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M276 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M296 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M316 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M336 23V174" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 169H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 149H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 129H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 109H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 89H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 69H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 49H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 29H335" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M15 109H331M176 173V23" stroke="#5A607B" stroke-width="2" fill="none" />
+  <g transform="translate(338 109) rotate(0) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#5A607B" />
+  </g>
+  <g transform="translate(176 12) rotate(-90) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#5A607B" />
+  </g>
+  <text x="326" y="98" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="17" font-weight="650" fill="#5A607B">x</text>
+  <text x="191" y="26" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="17" font-weight="650" fill="#5A607B">y</text>
+  <text x="187" y="99" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="17" font-weight="650" fill="#5A607B">0</text>
+  <circle cx="76" cy="109" r="40" fill="#FFD700" stroke="#000080" stroke-width="6" />
+  <circle cx="76" cy="109" r="3.5" fill="#000080" />
+  <path d="M76 109v39" stroke="#000080" stroke-width="2" fill="none" stroke-dasharray="4 5" />
+  <rect x="33" y="34" width="86" height="24" rx="5" fill="#FFFFFF" />
+  <text x="76" y="52" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#21409C">(−50, 0)</text>
+  <path d="M76 152v30" stroke="#4D27AB" stroke-width="2" fill="none" />
+  <text x="76" y="207" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="17" font-weight="640" fill="#4D27AB">(−50, −20)</text>
+  <circle cx="276" cy="109" r="40" fill="#FFD700" stroke="#000080" stroke-width="6" />
+  <circle cx="276" cy="109" r="3.5" fill="#000080" />
+  <path d="M276 109v39" stroke="#000080" stroke-width="2" fill="none" stroke-dasharray="4 5" />
+  <rect x="233" y="34" width="86" height="24" rx="5" fill="#FFFFFF" />
+  <text x="276" y="52" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#21409C">(50, 0)</text>
+  <path d="M276 152v30" stroke="#4D27AB" stroke-width="2" fill="none" />
+  <text x="276" y="207" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="17" font-weight="640" fill="#4D27AB">(50, −20)</text>
+  <path d="M76 149H276" stroke="#4D27AB" stroke-width="2.7" fill="none" stroke-dasharray="6 6" />
+  <g transform="translate(232 149) rotate(0) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#4D27AB" />
+  </g>
+  <rect x="120" y="156" width="112" height="21" rx="5" fill="#FFFFFF" />
+  <text x="176" y="172" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="17" font-weight="650" fill="#4D27AB">без следа</text>
+  <circle cx="76" cy="149" r="5" fill="#4D27AB" />
+  <circle cx="276" cy="149" r="5" fill="#4D27AB" />
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Радиоприёмник и сообщение от слушателя.</title>
+  <path d="M54 75L152 13" stroke="#007661" stroke-width="6" fill="none" />
+  <rect x="20" y="63" width="216" height="108" rx="20" fill="#007661" />
+  <rect x="20" y="57" width="216" height="108" rx="20" fill="#0DBF99" />
+  <circle cx="76" cy="111" r="38" fill="#BBF7E8" />
+  <circle cx="76" cy="111" r="28" fill="#007661" />
+  <circle cx="76" cy="111" r="15" fill="#65E5C2" />
+  <rect x="127" y="83" width="94" height="22" rx="7" fill="#BBF7E8" />
+  <path d="M154 81v25" stroke="#D3354F" stroke-width="5" fill="none" />
+  <circle cx="148" cy="132" r="15" fill="#FFFFFF" />
+  <circle cx="196" cy="132" r="15" fill="#FFFFFF" />
+  <path d="M148 132l7-7M196 132v-10" stroke="#007661" stroke-width="4" fill="none" />
+  <path d="M181 14H279Q298 14 298 33V61Q298 79 280 79H220L192 95V79H179Q160 79 160 61V34Q160 14 181 14Z" fill="#FFFFFF" />
+  <circle cx="201" cy="47" r="7" fill="#7141D8" />
+  <circle cx="229" cy="47" r="7" fill="#7141D8" />
+  <circle cx="257" cy="47" r="7" fill="#7141D8" />
+</svg>
