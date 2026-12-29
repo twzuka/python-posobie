@@ -11,7 +11,7 @@ const book = (() => {
   const normalize = s => compact(s).toLowerCase().replaceAll('ё','е')
     .replace(/\(\s*\)/g,'').replace(/[«»"'‘’“”]/g,'').replace(/−/g,'-');
   const heading = node => {
-    const title = node.querySelector('h2,h3')?.cloneNode(true);
+    const title = node.querySelector(node.matches('details')?'summary':'h2,h3')?.cloneNode(true);
     title?.querySelector('.n')?.remove();
     return compact(title?.textContent || node.id);
   };
@@ -20,11 +20,11 @@ const book = (() => {
   const lessons = [...document.querySelectorAll('.sec[data-c]:not(#ch17)')];
   const hints = new Map();
   const snippets = [
-    ['run','Запуск','Python 3 · первый файл','ch1-run','В редакторе создай main.py и скопируй в него один блок «Файл .py». Сохрани в UTF-8. Открой терминал в папке файла. Введи python --version и проверь, что версия начинается с 3. Запусти python main.py. Если команда называется py или python3, замени python во всех командах.','print("Готово")','В терминале появится Готово. При input введи ответ и нажми Enter.'],
-    ['modules','Запуск','Два файла · import','ch13-files','Создай tools.py и main.py в одной папке. Сохрани первый блок урока в tools.py, второй в main.py. Запускай только python main.py. Не добавляй .py после import.','import tools\nprint(tools.square(4))','В main.py с модулем из урока → 16.'],
-    ['turtle','Запуск','Turtle и tkinter','ch14-start','В терминале выполни python -m tkinter. Закрой пробное окно. Сохрани код в boat.py и выполни python boat.py. Не называй свой файл turtle.py. Если окна нет, смотри разбор ошибок.','from turtle import *\nforward(50)\nexitonclick()','Щёлкни по окну с отрезком, чтобы закрыть его.'],
-    ['editor','Клавиши','Редактор · Windows','ch1-run','В большинстве редакторов Ctrl + S сохраняет файл, Ctrl + Z отменяет правку, Ctrl + C копирует выделенный текст, Ctrl + V вставляет его. После вставки проверь отступы.'],
-    ['terminal','Клавиши','Терминал · остановка','ch7-infinite','Enter отправляет команду или ответ. Если цикл завис, в обычном терминале без выделения нажми Ctrl + C. Сообщение KeyboardInterrupt после этого ожидаемо. Исправь условие, сохрани и запусти файл заново.'],
+    ['run','Запуск','Как запустить и проверить программу','ch1-errors','Открой нужный уровень в разделе «Курс». В задачнике прочитай условие и образец. В поле программы введи код и нажми ▶. Сверь результат построчно, затем нажми ✓ для проверки. Если возникла ошибка, исправь её и запусти ещё раз.','print("Привет!")','В поле результата появится Привет! Кавычки в вывод не попадут.'],
+    ['modules','Запуск','Сохранение и подключение модуля','ch13-files','На платформе нажми «Сохранить» и укажи имя модуля. Проверь его в «Лаборатории» на вкладке «Проекты». В основной программе напиши import и то же имя без расширения.','import city\ncity.draw_sky()','Если в модуле city определена функция draw_sky, она нарисует небо. Названия бери из своей программы.'],
+    ['turtle','Запуск','Рисунок Turtle','ch14-start','Открой уровень с черепашкой. Проверь подключение команд. После запуска ищи рисунок в графическом окне. В конце оставь exitonclick(), если это требуется в задании.','from turtle import *\nforward(50)\nexitonclick()','Виден отрезок вправо. Щелчок закрывает окно рисунка.'],
+    ['editor','Клавиши','Поле программы','ch1-errors','Код вводи в поле программы. В задачнике находятся условие и образец. Если задачник свёрнут, нажми полоску у правого края. Для отмены последней правки используй Ctrl + Z.'],
+    ['terminal','Клавиши','Ввод и остановка','ch7-infinite','Если программа ждёт ввод, напечатай ответ в поле результата и нажми Enter. Если цикл повторяется без конца, нажми кнопку остановки ■. Проверь, что значение в условии меняется внутри цикла.'],
     ['book','Клавиши','В пособии',null,'Ctrl + K или ⌘ + K вне поля ввода открывает поиск. Tab переходит к следующей ссылке, Enter открывает её. Esc скрывает подсказку или очищает строку поиска.'],
     ['commands','Команды','Ввод, вычисление и вывод','ch2-convert','input читает текст, int превращает запись целого в число, print выводит ответ.','n = int(input())\nprint(n * 2)','Введи 5 → 10'],
     ['loops','Команды','Повтор и проверка','ch8-range','for перебирает числа, if выбирает подходящие.','for i in range(5):\n    if i > 2:\n        print(i)','3 и 4'],
@@ -49,7 +49,7 @@ const book = (() => {
   }
   for (const page of document.querySelectorAll('.reference')) {
     page.insertAdjacentHTML('beforeend', `<div class="filters">
-      <input type="search" placeholder="Найти в разделе" aria-label="Поиск в разделе">
+      <input type="search" maxlength="400" placeholder="Найти в разделе" aria-label="Поиск в разделе">
       <select aria-label="Фильтр по теме"><option value="">Все темы</option></select>
       <button class="btn">Сбросить</button><span role="status"></span></div><div class="entries grid"></div>`);
   }
@@ -63,6 +63,7 @@ const book = (() => {
   }
   for (const [key,group,name,step,text,sample,result] of snippets) {
     const el = article('keys',group,key,name,step,`<p>${text}</p>` + (sample ? code(sample)+`<p>${result}</p>` : ''));
+    if(key==='run')el.insertAdjacentHTML('beforeend','<a class="course-open" href="https://learn.algoritmika.org/" target="_blank" rel="noopener noreferrer">Открыть Алгоритмику ↗</a>');
     if (key==='modules') el.querySelector('.cb').dataset.label='main.py';
   }
   const summaries = new Map();
@@ -72,7 +73,7 @@ const book = (() => {
     const el = article('fix',group,key,name,step,`<p>${escape(why)}</p>
       <b>Ошибка · не запускай</b><pre class="broken" tabindex="0">${escape(bad)}</pre>
       <p>${escape(tip)}</p>${code(good)}<p><b>Проверка.</b> ${escape(test)}</p>`);
-    el.querySelector('.cb').dataset.label = group==='Импорт' ? 'Исправление · см. файлы' : 'Исправленный код';
+    el.querySelector('.cb').dataset.label = group==='Импорт' ? 'Исправление · модуль' : 'Исправленный код';
     if (key==='notfound') {
       const [module,main]=good.split('# main.py\n');
       el.querySelector('.cb').outerHTML=code(module.trim())+code(main.trim());
@@ -86,7 +87,38 @@ const book = (() => {
     box.innerHTML = box.dataset.fixes.split(' ').map(key => summaries.get(key)).join('');
   }
 
-  const {rank,emphasize}=handbookSearch;
+  const {rank,emphasize,destination}=handbookSearch;
+  // При явном выборе словаря ищем короткое определение по тем же словам, что и урок.
+  // Например, в одном разделе разобраны и str(), и float(), а в словаре это две статьи.
+  const dictionary=new Map();
+  for(const rows of Object.values(terms))for(const [key,,step] of rows){
+    if(!dictionary.has(step))dictionary.set(step,[]);
+    dictionary.get(step).push(key);
+  }
+  const dictionaryCues={
+    language:/язык/,argument:/аргумент/,parameter:/параметр/,
+    randint:/randint|рандинт|целое|числ|диапазон/, sleep:/sleep|слип|пауз|подож|задерж/,round:/round|раунд|округл/,
+    fill:/fill|филл?|залив|закрас|залить/,pen:/pen|пенап|пендаун|перо|след|без линии/,
+    linear:/линейн/,forward:/forward|backward|форвард|бэквард|вперед|назад|линии?|отрезок/,
+    float:/float|фло[ау]т|дроб|веществ/,str:/\bstr\b|^стр$|стринг|число в |превратить число|тип строк/,
+    find:/find|ф[иа]й?нд|поиск|найти|позици|минус|искать|подстрок|найдет/,
+    upper:/upper|аппер|заглав|больш|верхн/,indent:/отступ|пробел/,counter:/счетчик|увелич|прибав|=|прибавить/,
+    write:/write|писать|надпис|подпис|текст/,hide:/hideturtle|хайд|скрыть|спрятать/,exit:/exitonclick|щелч|закрыть|окно/
+  };
+  function preferredResult(query,scope){
+    const lesson=destination(query);
+    if(scope!=='words')return lesson;
+    if(query==='python'||query==='питон'||query==='пайтон')return 'words-language';
+    if(lesson==='ch14-turn'&&/backward|бэквард|назад/.test(query))return 'words-forward';
+    if(lesson==='ch5-else')return 'words-if';
+    if(lesson==='ch13-from')return 'words-import';
+    if(lesson==='ch10-functions')return 'words-def';
+    const matches=dictionary.get(lesson);
+    if(!matches)return;
+    const match=matches.find(key=>dictionaryCues[key]?.test(query))||
+      matches.find(key=>!dictionaryCues[key])||matches[0];
+    return 'words-'+match;
+  }
   for(const article of byId('fix').querySelectorAll('article')){
     const details=document.createElement('details');
     details.className='case-body';
@@ -133,14 +165,15 @@ const book = (() => {
     entries.before(chips);
     let previous;
     function filter(){
-      const query=normalize(input.value);
+      const query=normalize(input.value.slice(0,400));
       const state=JSON.stringify([query,select.value]);
       if(state===previous) return;
       previous=state;
       for(const chip of chips.children) chip.setAttribute('aria-pressed',String(chip.value===select.value));
+      const preferred=preferredResult(query,page.id);
       const ordered=[];
       for(const item of items){
-        const score=query?rank(item,query):0;
+        const score=!query?0:item.node.id===preferred?-50:rank(item,query);
         const group=item.node.dataset.group;
         item.node.hidden=!!(select.value && select.value!==group)||!isFinite(score);
         emphasize(item.node.querySelector('h3'),item.label,query);
@@ -177,7 +210,7 @@ const book = (() => {
     };
     filter();
   }
-  return {lessons,byId,heading,compact,normalize,get,put,hints,rank};
+  return {lessons,byId,heading,compact,normalize,get,put,hints,rank,preferredResult};
 })();
 
 // Подсказки только на целых терминах в абзацах. Текст программ и варианты ответов не меняем.

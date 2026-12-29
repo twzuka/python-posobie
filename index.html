@@ -5,17 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>try{if(localStorage.getItem('py-dark')==='true')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script>
+if(/^#ch(?:[1-9]|1[0-6]|project)(?:-|$)/.test(location.hash)) document.documentElement.dataset.entry='lesson';
+else if(!location.hash || location.hash==='#toc') document.documentElement.dataset.entry='home';
+// При открытии с диска шрифты подключаются только через fonts.css.
+if(location.protocol!=='file:' && document.documentElement.dataset.entry){
+  for(const name of ['golos-text-cyrillic','golos-text-latin','unbounded-cyrillic']){
+    const font=document.createElement('link');
+    font.rel='preload';
+    font.as='font';
+    font.type='font/woff2';
+    font.crossOrigin='anonymous';
+    font.href='fonts/'+name+'-wght-normal.woff2';
+    document.head.append(font);
+  }
+}
+</script>
 <title>Пособие по Python</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="navigation.css?v=7">
-<link rel="stylesheet" href="chapters/ch17.css">
-<link rel="stylesheet" href="course.css?v=8">
+<link rel="stylesheet" href="fonts/fonts.css?v=21">
+<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="navigation.css?v=21">
+<link rel="stylesheet" href="chapters/ch17.css?v=21">
+<link rel="stylesheet" href="course.css?v=21">
+<link rel="stylesheet" href="pilot.css?v=21">
 </head>
 <body>
+<script>
+if(document.documentElement.dataset.entry) document.body.classList.add('reading-pilot','collapsed');
+if(document.documentElement.dataset.entry==='home') document.body.classList.add('py-home');
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6577"/></marker></defs></svg>
 
 
@@ -23,16 +42,17 @@
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="site-header">
   <div class="site-title">
-    <a class="brand" href="#toc"><span class="brand-prefix">Пособие по </span>Python</a>
+    <a class="brand" href="#toc"><img class="py-logo" src="favicon.svg" alt="" width="36" height="36"><span class="brand-prefix">Пособие по </span>Python</a>
     <span class="header-topic" data-current-topic>Оглавление</span>
   </div>
-  <button class="open-search tool" aria-label="Поиск по пособию" aria-haspopup="dialog" title="Поиск по пособию">
+  <button class="open-search tool" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" title="Поиск по пособию">
     <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-    <span>Поиск</span><kbd>Ctrl K</kbd>
+    <span>Поиск</span> <kbd aria-hidden="true">Ctrl K</kbd>
   </button>
-  <button class="tool" id="theme" aria-label="Тёмная тема" aria-pressed="false">
+  <button class="tool" id="theme" aria-label="Тема — тёмная" aria-pressed="false">
     <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
     <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="mode-name">Тема</span>
   </button>
   <div class="reader-tools" hidden>
     <button type="button" id="star" aria-label="Закладка на шаг" title="Закладка на шаг">☆</button>
@@ -46,7 +66,7 @@
 <dialog id="lookup" aria-labelledby="lookup-title">
   <div class="filters"><h2 id="lookup-title">Поиск</h2><button class="btn" id="close-search">Закрыть</button></div>
   <div class="search">
-    <input type="search" aria-label="Поиск по пособию" id="q" placeholder="Команда, ошибка или тема" autofocus autocomplete="off">
+    <input type="search" aria-label="Поиск по пособию" id="q" maxlength="400" placeholder="Команда, вопрос, ошибка или задание" autofocus autocomplete="off">
     <button id="clear" aria-label="Очистить запрос" hidden>×</button>
   </div>
   <div class="filters">
@@ -71,26 +91,27 @@
   <nav class="chapter-list" aria-label="Темы пособия">
       <a href="#toc"><b>≡</b>Оглавление</a>
       <h3 class="nav-group">Основы</h3>
-      <a href="#ch1" data-ch="1"><b>01</b>Первые программы</a>
+      <a href="#ch1" data-ch="1"><b>01</b>Введение в язык Python</a>
       <a href="#ch2" data-ch="2"><b>02</b>Переменные</a>
       <a href="#ch3" data-ch="3"><b>03</b>Строки</a>
-      <a href="#ch4" data-ch="4"><b>04</b>Короткий код</a>
+      <a href="#ch4" data-ch="4"><b>04</b>Вложенные конструкции</a>
       <h3 class="nav-group">Условия и циклы</h3>
-      <a href="#ch5" data-ch="5"><b>05</b>Условия</a>
-      <a href="#ch6" data-ch="6"><b>06</b>Сложные условия</a>
-      <a href="#ch7" data-ch="7"><b>07</b>Цикл while</a>
-      <a href="#ch8" data-ch="8"><b>08</b>Цикл for</a>
-      <a href="#ch9" data-ch="9"><b>09</b>Всё вместе</a>
+      <a href="#ch5" data-ch="5"><b>05</b>Условный оператор</a>
+      <a href="#ch6" data-ch="6"><b>06</b>Вложенный условный оператор</a>
+      <a href="#ch7" data-ch="7"><b>07</b>Циклы</a>
+      <a href="#ch8" data-ch="8"><b>08</b>Циклы. Продолжение</a>
+      <a href="#ch9" data-ch="9"><b>09</b>Вложенные управляющие конструкции</a>
       <h3 class="nav-group">Функции и модули</h3>
       <a href="#ch10" data-ch="10"><b>10</b>Функции</a>
-      <a href="#ch11" data-ch="11"><b>11</b>Функции и отладка</a>
-      <a href="#ch12" data-ch="12"><b>12</b>random и time</a>
-      <a href="#ch13" data-ch="13"><b>13</b>Свои модули</a>
+      <a href="#ch11" data-ch="11"><b>11</b>Функции. Продолжение</a>
+      <a href="#ch12" data-ch="12"><b>12</b>Модули random и time</a>
+      <a href="#ch13" data-ch="13"><b>13</b>Создание модулей</a>
       <h3 class="nav-group">Модуль Turtle</h3>
       <a href="#ch14" data-ch="14"><b>14</b>Turtle. Линейные алгоритмы</a>
       <a href="#ch15" data-ch="15"><b>15</b>Turtle. Циклы</a>
       <a href="#ch16" data-ch="16"><b>16</b>Turtle. Условный оператор</a>
-      <a href="#ch17" data-ch="17"><b>17</b>Новогодний город</a>
+      <a href="#chproject" data-ch="project"><b>17</b>Городская среда</a>
+      <a href="#ch17" data-ch="17" data-bonus><b>✳</b>Новогодний город</a>
       <h3 class="nav-group">Справочник</h3>
       <a href="#words"><b>А</b>Словарь</a>
       <a href="#fix"><b>!</b>Разбор ошибок</a>
@@ -104,14 +125,28 @@
 <div class="hero">
   <div class="wrap">
     <div class="welcome">
-      <span class="eyebrow">Практикум · Python 3</span>
-      <h1>От первой строки<br>до рисунка в <span>Python</span></h1>
-      <p class="lead">Напиши калькулятор, собери чат-бота и нарисуй свой город с помощью Turtle.</p>
-      <div class="start-row"><a href="#ch1" id="resume">Начать с первой главы →</a><a href="#keys-run">Как запустить код</a></div>
+      <span class="eyebrow">Алгоритмика <span>·</span> Курс Python</span>
+      <h1>Пособие по Python<br><span>от основ до проекта</span></h1>
+      <p class="lead">Забыл команду или запутался в ошибке? Введи название, например input(), или задай вопрос своими словами. Можно искать и по названию задания из «Курса».</p>
+      <div class="start-row"><button class="btn main" id="find-topic" type="button" aria-haspopup="dialog">Найти объяснение</button><a href="#ch1" id="resume">Первый урок →</a></div>
       <p id="last-step" hidden></p>
     </div>
-    <img class="hero-drawing" src="assets/turtle-path.svg" alt="" width="350" height="250">
+    <figure class="cinema" aria-label="Вывод выражения из первого урока">
+      <div class="ticket">
+        <div class="stub">Пример <span>Урок 01</span></div>
+        <div class="ticket-cost"><strong>Python</strong><span>Вывод</span></div>
+        <div class="ticket-code"><span>print(7 * 2)</span><span aria-hidden="true">→</span><strong>14</strong></div>
+      </div>
+      <figcaption>Сначала умножение, затем вывод</figcaption>
+    </figure>
   </div>
+  <nav class="course-jump" aria-label="Частые вопросы">
+    <div><h2>Быстрый переход</h2><a href="#keys-run">Как проверить код на платформе</a></div>
+    <a href="#ch1-print"><span>01</span><strong>Как вывести текст</strong><small>print() и кавычки</small></a>
+    <a href="#ch2-input"><span>02</span><strong>Как ввести данные</strong><small>input() и int()</small></a>
+    <a href="#ch5-if"><span>05</span><strong>Как записать условие</strong><small>if и else</small></a>
+    <a href="#ch8-range"><span>08</span><strong>Как повторить действие</strong><small>for и range()</small></a>
+  </nav>
 </div>
 <nav class="reference-nav" aria-label="Справочник">
   <a href="#words">Словарь</a>
@@ -120,74 +155,76 @@
 </nav>
 
 <div class="toc-wrap" id="toc">
-  <h2>Оглавление</h2>
+  <h2>Уроки курса</h2>
   <div id="saved"><h3>Закладки</h3><div></div></div>
   <div id="modules" role="group" aria-label="Выбрать модуль"></div>
   <ul class="toc" style="margin-top:14px">
     <li class="toc-h">Основы</li>
-    <li><a href="#ch1"><b>01</b>Первые программы<small>print(), арифметика, правила Python</small></a></li>
-    <li><a href="#ch2"><b>02</b>Переменные и ввод<small>присваивание, типы данных, input(), int()</small></a></li>
-    <li><a href="#ch3"><b>03</b>Строки<small>длина, символы по номеру, поиск</small></a></li>
-    <li><a href="#ch4"><b>04</b>Короткий и понятный код<small>вложенные команды, комментарии</small></a></li>
+    <li><a href="#ch1"><b>01</b>Введение в язык Python<small>print(), арифметика, правила Python</small></a></li>
+    <li><a href="#ch2"><b>02</b>Переменные<small>присваивание, типы данных, input(), int()</small></a></li>
+    <li><a href="#ch3"><b>03</b>Строки<small>len(), индексы, срезы, find(), lower()</small></a></li>
+    <li><a href="#ch4"><b>04</b>Вложенные конструкции<small>вложенные команды, комментарии</small></a></li>
     <li class="toc-h">Условия и циклы</li>
-    <li><a href="#ch5"><b>05</b>Условия<small>True и False, if и else</small></a></li>
-    <li><a href="#ch6"><b>06</b>Сложные условия<small>вложенный if, elif</small></a></li>
-    <li><a href="#ch7"><b>07</b>Цикл while<small>повтор, счётчик, сумма</small></a></li>
-    <li><a href="#ch8"><b>08</b>Цикл for<small>перебор строки, range(), break</small></a></li>
-    <li><a href="#ch9"><b>09</b>Собираем всё вместе<small>чат-бот, попытки, вложенность</small></a></li>
+    <li><a href="#ch5"><b>05</b>Условный оператор<small>True и False, if и else</small></a></li>
+    <li><a href="#ch6"><b>06</b>Вложенный условный оператор<small>вложенный if, elif</small></a></li>
+    <li><a href="#ch7"><b>07</b>Циклы<small>while, счётчик, сумма</small></a></li>
+    <li><a href="#ch8"><b>08</b>Циклы. Продолжение<small>for, in, range(), break</small></a></li>
+    <li><a href="#ch9"><b>09</b>Вложенные управляющие конструкции<small>чат-бот, попытки, вложенность</small></a></li>
     <li class="toc-h">Функции и модули</li>
-    <li><a href="#ch10"><b>10</b>Свои функции<small>def, параметры, return</small></a></li>
-    <li><a href="#ch11"><b>11</b>Функции внутри функций<small>вызов из функции, отладка</small></a></li>
-    <li><a href="#ch12"><b>12</b>Модули random и time<small>import, случайные числа, секундомер</small></a></li>
-    <li><a href="#ch13"><b>13</b>Свои модули<small>свой файл .py, import, mind map</small></a></li>
+    <li><a href="#ch10"><b>10</b>Функции<small>def, параметры, return</small></a></li>
+    <li><a href="#ch11"><b>11</b>Функции. Продолжение<small>вызов из функции, отладка</small></a></li>
+    <li><a href="#ch12"><b>12</b>Модули random и time<small>import, randint(), time(), sleep()</small></a></li>
+    <li><a href="#ch13"><b>13</b>Создание модулей<small>модуль на платформе, import, автоответчик</small></a></li>
     <li class="toc-h">Модуль Turtle</li>
     <li><a href="#ch14"><b>14</b>Turtle. Линейные алгоритмы<small>перо, координаты, окружности и шпаргалка</small></a></li>
     <li><a href="#ch15"><b>15</b>Turtle. Циклы<small>многоугольники, звёздная дорожка и орнамент</small></a></li>
     <li><a href="#ch16"><b>16</b>Turtle. Условный оператор<small>табло, светофор, окна и знакомство с GitHub</small></a></li>
-    <li class="wide"><a href="#ch17"><b>17</b>Новогодний город<small>Рисуем улицу в Turtle, создаём модуль city и проверяем проект</small></a></li>
+    <li class="wide"><a href="#chproject"><b>17</b>Проект «Городская среда»<small>План, модуль city, пейзаж и взаимопроверка</small></a></li>
+    <li class="wide"><a href="#ch17"><b>✳</b>Новогодний город · праздничный вариант<small>Рисуем улицу в Turtle, создаём модуль city и проверяем проект</small></a></li>
   </ul>
 </div>
 
-<script src="chapters/ch1.js?v=6"></script>
+<script src="chapters/ch1.js?v=21"></script>
 
-<script src="chapters/ch2.js?v=6"></script>
+<script src="chapters/ch2.js?v=21"></script>
 
-<script src="chapters/ch3.js?v=6"></script>
+<script src="chapters/ch3.js?v=21"></script>
 
-<script src="chapters/ch4.js?v=6"></script>
+<script src="chapters/ch4.js?v=21"></script>
 
-<script src="chapters/ch5.js?v=6"></script>
+<script src="chapters/ch5.js?v=21"></script>
 
-<script src="chapters/ch6.js?v=6"></script>
+<script src="chapters/ch6.js?v=21"></script>
 
-<script src="chapters/ch7.js?v=6"></script>
+<script src="chapters/ch7.js?v=21"></script>
 
-<script src="chapters/ch8.js?v=6"></script>
+<script src="chapters/ch8.js?v=21"></script>
 
-<script src="chapters/ch9.js?v=6"></script>
+<script src="chapters/ch9.js?v=21"></script>
 
-<script src="chapters/ch10.js?v=6"></script>
+<script src="chapters/ch10.js?v=21"></script>
 
-<script src="chapters/ch11.js?v=6"></script>
+<script src="chapters/ch11.js?v=21"></script>
 
-<script src="chapters/ch12.js?v=6"></script>
+<script src="chapters/ch12.js?v=21"></script>
 
-<script src="chapters/ch13.js?v=6"></script>
+<script src="chapters/ch13.js?v=21"></script>
 
-<script src="chapters/turtle.js?v=6"></script>
-<script src="chapters/ch14.js?v=6"></script>
-<script src="chapters/ch15.js?v=6"></script>
-<script src="chapters/ch16.js?v=6"></script>
-<script src="chapters/ch17.js?v=4"></script>
+<script src="chapters/turtle.js?v=21"></script>
+<script src="chapters/ch14.js?v=21"></script>
+<script src="chapters/ch15.js?v=21"></script>
+<script src="chapters/ch16.js?v=21"></script>
+<script src="chapters/project.js?v=21"></script>
+<script src="chapters/ch17.js?v=21"></script>
 
 <section class="sec reference" id="words">
-  <div class="sec-head" id="words-part-0"><div><h2>Словарь</h2><p>Выбери тему или введи команду. Каждый пример можно проверить в отдельном файле.</p></div></div>
+  <div class="sec-head" id="words-part-0"><div><h2>Словарь</h2><p>Выбери тему или введи команду. Посмотри, как команда работает в примере, и вернись на свой уровень.</p></div></div>
 </section>
 <section class="sec reference" id="fix">
-  <div class="sec-head"><div><h2>Если что-то не работает</h2><p>Вставь последнюю строку ошибки или опиши, что видишь. В traceback найди имя своего файла и номер строки. Проверь также предыдущую строку.</p></div></div>
+  <div class="sec-head"><div><h2>Если что-то не работает</h2><p>Вставь последнюю строку ошибки или опиши, что видишь. Найди номер строки в сообщении об ошибке. Проверь также предыдущую строку.</p></div></div>
 </section>
 <section class="sec reference" id="keys">
-  <div class="sec-head"><div><h2>Шпаргалка</h2><p>Сначала сохрани файл. Команды терминала вводи отдельно от кода Python.</p></div></div>
+  <div class="sec-head"><div><h2>Шпаргалка</h2><p>Здесь собраны действия на платформе, сочетания клавиш и команды Python.</p></div></div>
 </section>
 
 
@@ -196,13 +233,17 @@
 <footer><div class="wrap">Пособие для начинающих программистов на Python</div></footer>
 </div>
 
-<script src="terms.js?v=6"></script>
-<script src="errors.js?v=7"></script>
-<script src="search.js?v=7"></script>
-<script src="reference.js?v=7"></script>
-<script src="practice.js?v=6"></script>
-<script src="app.js?v=7"></script>
-<script src="course.js?v=8"></script>
-<script src="navigation.js?v=8"></script>
+<script src="terms.js?v=21"></script>
+<script src="errors.js?v=21"></script>
+<script src="search.js?v=21"></script>
+<script src="reference.js?v=21"></script>
+<script src="curriculum.js?v=21"></script>
+<script src="practice.js?v=21"></script>
+<script src="app.js?v=21"></script>
+<script src="course.js?v=21"></script>
+<script src="platform.js?v=21"></script>
+<script src="advice.js?v=21"></script>
+<script src="pilot.js?v=21"></script>
+<script src="navigation.js?v=21"></script>
 </body>
 </html>

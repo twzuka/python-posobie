@@ -2,7 +2,7 @@ document.write(String.raw`
 <section class="sec" id="ch4" data-c="4">
   <div class="sec-head" id="ch4-part-0">
     <div class="sec-num">04</div>
-    <div><span class="code">Глава 04</span><h2>Короткий и понятный код</h2><p>Как вкладывать одну команду в другую, где остановиться и как оставлять в коде подсказки для себя и других.</p></div>
+    <div><span class="code">Глава 04</span><h2>Вложенные конструкции</h2><p>Как вкладывать одну команду в другую, где остановиться и как оставлять в коде подсказки для себя и других.</p></div>
   </div>
   <ul class="goals nos">
     <li>писать вложенные команды вроде int(input())</li>
@@ -14,7 +14,7 @@ document.write(String.raw`
   <div class="grid">
     <div class="card" id="ch4-nested" data-old="ch4-part-1" data-s>
       <h3><span class="n">1</span>Команда внутри команды</h3>
-      <p>Ты уже писал так:</p>
+      <p>У каждого вызова есть свои скобки. Внутренний вызов даёт значение для внешнего. Вот два способа прочитать вес как целое число.</p>
       <div class="cb" data-label="Фрагмент · ввод без вывода"><pre>
 mass = input('Вес чемодана: ')
 mass = int(mass)
@@ -23,7 +23,7 @@ mass = int(mass)
       <div class="cb" data-label="Фрагмент · ввод без вывода"><pre>
 mass = int(input('Вес чемодана: '))
 </pre></div>
-      <p>Действия те же, а кода в два раза меньше.</p>
+      <p>При вводе <code>12</code> внутренний вызов <code>input(...)</code> возвращает текст <code>'12'</code>. Затем <code>int('12')</code> даёт число <code>12</code>. Имя <code>mass</code> получает это число. Чтобы увидеть результат, нужна ещё одна команда — <code>print(mass)</code>.</p>
       <div class="analogy"><span class="ico">🪆</span><div>Как матрёшка: внутри одной команды лежит другая. Python раскрывает их <b>изнутри наружу</b>: сначала самую внутреннюю, потом ту, что снаружи.</div></div>
     </div>
 
@@ -35,7 +35,9 @@ mass = int(input('Вес чемодана: '))
         <li><code>len('Аня')</code> → <code>3</code></li>
         <li><code>print(3)</code> → на экране <code>3</code></li>
       </ol>
-      <div class="note tip"><b class="t">Лайфхак</b>Запутался — найди самые внутренние скобки, мысленно замени команду на её результат и двигайся наружу. И проверь, что скобок <code>(</code> столько же, сколько <code>)</code>.</div>
+      <div class="note tip"><b class="t">С каких скобок начать?</b>Запутался — найди самые внутренние скобки, мысленно замени команду на её результат и двигайся наружу. И проверь, что скобок <code>(</code> столько же, сколько <code>)</code>.</div>
+      <p><b>Как проверить скобки.</b> В строке <code>print(len(input()))</code> после слова <code>input</code> закрой скобки ввода, затем длины, затем печати. Если получилось две закрывающие скобки вместо трёх, одна функция осталась незакрытой.</p>
+      <p><a href="#ch2-input">Как работает input()</a> · <a href="#ch3-len">Что считает len()</a></p>
     </div>
 
     <div class="card" id="ch4-calls" data-old="ch4-part-3" data-s>
@@ -79,7 +81,7 @@ bad = len(input('Что не понравилось? '))
 ideas = len(input('Что улучшить? '))
 print('Символов:', good + bad + ideas)
 </pre></div>
-      <div class="note tip"><b class="t">Правило</b>Если строку приходится читать дважды, чтобы понять, — разбей её на несколько строк с понятными именами переменных.</div>
+      <div class="note tip"><b class="t">Когда лучше разбить строку?</b>Если строку приходится читать дважды, чтобы понять, — разбей её на несколько строк с понятными именами переменных.</div>
     </div>
 
     <div class="card" id="ch4-comment" data-old="ch4-part-6" data-s>
@@ -101,14 +103,15 @@ change = int(input('Сдача: '))
 print(change // 10, 'монет по 10 руб.')
 print(change % 10, 'монет по 1 руб.')
 </pre></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Комментарием удобно временно «выключить» строку, не удаляя её: просто поставь <code>#</code> в начале. Во многих редакторах это делает сочетание <kbd>Ctrl</kbd> + <kbd>/</kbd>.</div>
+      <div class="note tip"><b class="t">Как пропустить строку при запуске?</b>Поставь <code>#</code> в начале строки. Например, <code># print(5)</code> оставит экран пустым. Убери <code>#</code> и пробел перед <code>print</code>, чтобы команда снова сработала.</div>
+      <p>Если <code>#</code> находится внутри кавычек, это обычный символ. В строке <code>print('#5')  # номер заказа</code> на экране появится <code>#5</code>. Второй знак <code>#</code> начинает комментарий.</p>
     </div>
 
     <div class="card" id="ch4-style" data-old="ch4-part-7" data-s>
       <h3><span class="n">7</span>Три способа сделать код понятным</h3>
       <ol>
         <li><b>Понятные имена</b>: <code>ticket_price</code> лучше, чем <code>a</code>.</li>
-        <li><b>Вложения в меру</b>: не больше двух-трёх команд в одной строке.</li>
+        <li><b>Понятные вложения.</b> Если теряется порядок действий, сохрани промежуточный результат в переменной. Количество вложений само по себе не определяет правильность кода.</li>
         <li><b>Комментарии</b> там, где без них непонятно, <i>зачем</i> эта строка.</li>
       </ol>
       <div class="analogy"><span class="ico">👥</span><div>Программисты почти всегда работают в команде. Твой код будут читать другие люди — и ты сам через месяц. Понятный код экономит всем время.</div></div>
@@ -132,7 +135,7 @@ print(change % 10, 'монет по 1 руб.')
 
     <div class="wide" id="ch4-trace" data-old="ch4-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Одна строка — несколько действий</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Одна строка — несколько действий</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -162,7 +165,7 @@ print(change % 10, 'монет по 1 руб.')
 
     <div class="card wide" id="ch4-practice" data-old="ch4-attempt" data-s>
       <h3>Практика. Обычная запись и короткая</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <p><b>Тренировка по желанию.</b> Назови действия по порядку. Проверь, что после сокращения кода результат остался тем же. Эти упражнения можно разобрать прямо в пособии.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Посчитай символы в имени. На вводе «Лев» нужен ответ 3.</p><div class="cb"><pre>
 name = input('Имя: ')
@@ -194,7 +197,7 @@ print(int(input('Минут: ')) * 60)
     </div>
 
     <div class="wide" data-quizset id="ch4-quiz" data-old="ch4-data-quizset" data-s>
-      <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
+      <div class="card" style="margin-bottom:12px"><h3>Самопроверка в пособии</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Пользователь ввёл «кот». Что напечатает программа?</p><div class="cb"><pre>
 print(len(input('Слово: ')))
@@ -222,7 +225,7 @@ print('B')  # print('C')
       <ul>
         <li>Одну команду можно вложить в другую: <code>int(input())</code>. Выполняются изнутри наружу.</li>
         <li>Внутренний <code>print()</code> вернёт <code>None</code>, поэтому обычно печать оставляют на конец.</li>
-        <li>Короткий код хорош, пока он понятный. Не больше двух-трёх вложений в строке.</li>
+        <li>Если трудно понять длинную строку, раздели её на несколько коротких и проверь промежуточный результат.</li>
         <li><code>#</code> — комментарий на одну строку, <code>'''…'''</code> — запись строки в тройных кавычках.</li>
       </ul>
     </div>

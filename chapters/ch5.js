@@ -2,7 +2,7 @@ document.write(String.raw`
 <section class="sec" id="ch5" data-c="5">
   <div class="sec-head" id="ch5-part-0">
     <div class="sec-num">05</div>
-    <div><span class="code">Глава 05</span><h2>Условия: if и else</h2><p>Как научить программу выбирать: делать одно, если условие выполнено, и другое — если нет.</p></div>
+    <div><span class="code">Глава 05</span><h2>Условный оператор</h2><p>Как научить программу выбирать: делать одно, если условие выполнено, и другое — если нет.</p></div>
   </div>
   <ul class="goals nos">
     <li>знать тип bool: True и False</li>
@@ -25,11 +25,12 @@ print(is_online)
 </pre><div class="out">True
 False
 True</div></div>
-      <div class="note warn"><b class="t">Осторожно</b><code>True</code> и <code>False</code> пишутся с большой буквы и без кавычек.</div>
+      <div class="note warn"><b class="t">Как записать True и False?</b><code>True</code> и <code>False</code> пишутся с большой буквы и без кавычек.</div>
     </div>
 
     <div class="card" id="ch5-compare" data-old="ch5-part-2" data-s>
       <h3><span class="n">2</span>Знаки сравнения</h3>
+      <p>В <code>price = 80</code> мы задаём цену. В <code>price == 80</code> проверяем, равна ли она 80. Одно равенство меняет значение, двойное даёт ответ <code>True</code> или <code>False</code>.</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Знак</th><th>Значит</th><th>Пример</th><th>Ответ</th></tr>
         <tr><td><code>&gt;</code></td><td>больше</td><td><code>7 &gt; 3</code></td><td>True</td></tr>
@@ -52,12 +53,12 @@ True</div></div>
         <tr><td><code>'кот ' == 'кот'</code></td><td>False</td><td>лишний пробел</td></tr>
         <tr><td><code>'15' == 15</code></td><td>False</td><td>строка не равна числу</td></tr>
       </table></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Сравниваешь ответ пользователя — сначала сделай его маленькими буквами: <code>answer = input().lower()</code>. Тогда «Да», «ДА» и «да» сработают одинаково.</div>
+      <div class="note tip"><b class="t">Как принять и «Да», и «да»?</b>Сравниваешь ответ пользователя — сначала сделай его маленькими буквами: <code>answer = input().lower()</code>. Тогда «Да», «ДА» и «да» сработают одинаково.</div>
     </div>
 
     <div class="card" id="ch5-logic" data-old="ch5-part-4" data-s>
       <h3><span class="n">4</span>Сложные условия: and и or</h3>
-      <p>Несколько условий можно соединить:</p>
+      <p>Для заказа с двумя требованиями подходит <code>and</code>. Если достаточно любого одного варианта, выбери <code>or</code>. Проверяй каждую часть условия отдельно.</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Слово</th><th>Значит</th><th>True, когда…</th></tr>
         <tr><td><code>and</code></td><td>и</td><td>верны <b>оба</b> условия</td></tr>
@@ -70,7 +71,9 @@ print('Ошибка хранения:', error)
 </pre><div class="out">Товара на складе, кг: 320
 Ошибка хранения: True</div></div>
       <p>Если в одном условии есть и <code>and</code>, и <code>or</code>, сначала выполняется <code>and</code>. Сомневаешься — ставь скобки.</p>
-      <div class="note tip"><b class="t">Лайфхак</b>Проверить «число от 10 до 20» можно как в математике: <code>10 &lt;= x &lt;= 20</code>. Это то же, что <code>x &gt;= 10 and x &lt;= 20</code>.</div>
+      <div class="note tip"><b class="t">Как проверить, что число внутри отрезка?</b>Проверить «число от 10 до 20» можно как в математике: <code>10 &lt;= x &lt;= 20</code>. Это то же, что <code>x &gt;= 10 and x &lt;= 20</code>.</div>
+      <p><b>Как проверить границу.</b> Значение 50 не меньше 50, а 300 не больше 300. Для обоих чисел выражение <code>weight &lt; 50 or weight &gt; 300</code> даст <code>False</code>. У 49 и 301 получится <code>True</code>.</p>
+      <p>Слово <code>not</code> меняет логический ответ на противоположный. Если <code>error</code> равно <code>False</code>, то <code>not error</code> даст <code>True</code>.</p>
     </div>
 
     <div class="card" id="ch5-chart" data-old="ch5-part-5" data-s>
@@ -104,6 +107,7 @@ print('Спасибо, что выбрали нас!')
         <li>команды внутри <code>if</code> пишутся с одинаковым отступом на одном уровне. Обычно берут <b>4 пробела</b>. Не смешивай пробелы и табуляцию;</li>
         <li>строка без отступа уже не относится к <code>if</code> и выполняется всегда.</li>
       </ul>
+      <div class="note tip"><b class="t">Как прочитать отступ</b>При цене 100 и балансе 80 условие верно. Появятся предупреждение и благодарность. Если на карте 100, выражение <code>100 &gt; 100</code> ложно. Останется только благодарность. Она стоит на одной линии с <code>if</code>.</div>
     </div>
 
     <div class="card" id="ch5-else" data-old="ch5-part-7" data-s>
@@ -130,12 +134,13 @@ if taste == 'ванильный':
 else:
     print('Попробуйте ореховый торт!')
 </pre></div>
-      <div class="note warn"><b class="t">Осторожно</b>У <code>else</code> не бывает условия: пишется просто <code>else:</code> с двоеточием, на одном уровне с <code>if</code>.</div>
+      <div class="note warn"><b class="t">Что писать после else?</b>У <code>else</code> не бывает условия: пишется просто <code>else:</code> с двоеточием, на одном уровне с <code>if</code>.</div>
+      <p>В задаче кондитерской с двумя вариантами запиши, какую рекомендацию нужно дать при верном условии, а какую — во всех остальных случаях. После <code>else</code> ставят только двоеточие. Для ещё одной проверки есть <a href="#ch6-elif">elif</a>.</p>
     </div>
 
     <div class="wide" id="ch5-trace" data-old="ch5-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Хватит ли денег на карте</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Хватит ли денег на карте</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -173,7 +178,7 @@ else:
 
     <div class="card wide" id="ch5-practice" data-old="ch5-attempt" data-s>
       <h3>Практика. Подарок за покупку</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <p><b>Тренировка по желанию.</b> Определи, какое условие сработает. Сравни свой ответ с разбором. Эти упражнения можно разобрать прямо в пособии.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Подарок полагается при покупке от 500 рублей. Из 499, 500 и 501 подарок получат последние двое.</p><div class="cb"><pre>
 price = int(input('Сумма: '))
@@ -218,7 +223,7 @@ else:
       <h3>Проверка перед срезом</h3>
       <p>Вспомни поиск в отзыве. Что вернёт <code>find()</code> для «Чай», «Мой чай» и «Сок»? Сначала сравни индекс с −1. Позиция 0 означает, что слово нашлось в самом начале.</p>
       <div class="cb"><pre>
-text = input('Отзыв: ').strip().lower()
+text = input('Отзыв: ').lower()
 pos = text.find('чай')
 if pos != -1:
     print(text[pos:pos + 3])
@@ -229,7 +234,7 @@ else:
     </div>
 
     <div class="wide" data-quizset id="ch5-quiz" data-old="ch5-data-quizset" data-s>
-      <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
+      <div class="card" style="margin-bottom:12px"><h3>Самопроверка в пособии</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Чему равно выражение?</p><div class="cb" data-label="Выражение · оберни в print()"><pre>
 3 > 2 and 1 > 2

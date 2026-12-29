@@ -1,24 +1,6 @@
 // Начала этапов заданы адресами уроков. Один порядок карточек используется и для меню, и для нумерации.
 const course = (() => {
   const {byId,heading,put,get}=book;
-  const starts = {
-    1: ['run Первый запуск','print Вывод','math Вычисления'],
-    2: ['variables Переменные','types Типы','input Ввод'],
-    3: ['len Символы','slice Срезы','find Поиск'],
-    4: ['nested Вызовы','shorten Сокращение','comment Стиль'],
-    5: ['bool Сравнения','logic Логика','if Ветвление'],
-    6: ['options Выбор','nested Вложенность','elif Цепочка elif'],
-    7: ['loop Повтор','counter Счётчик','total Сумма'],
-    8: ['letters Перебор','range range()','break break'],
-    9: ['plan План','bot Чат-бот','attempts Попытки','menu Меню'],
-    10: ['functions Функции','parameters Параметры','return Результат','local Переменные'],
-    11: ['calls Вызовы','speed Скорость','bug Отладка'],
-    12: ['library Импорт','random Кубик','time Время'],
-    13: ['modules Файлы','from Импорт','map Проект'],
-    14: ['start Движение','goto Координаты','boat Кораблик'],
-    15: ['square Многоугольники','star Звезда','pattern Орнамент'],
-    16: ['speed Табло','night День и ночь','light Светофор']
-  };
   const symbols={
     home:'M3 10l9-7 9 7v11h-7v-7h-4v7H3Z',
     saved:'M6 3h12v18l-6-4-6 4Z',
@@ -87,12 +69,11 @@ const course = (() => {
     const nodes=[...page.querySelectorAll(':scope > .grid > [data-s]')];
     const introCards=[...page.querySelectorAll(':scope > .grid > :not([data-s])')];
     const number=Number(page.dataset.c);
-    const project=number===17;
-    const plan=starts[number]||[];
-    const labels=new Map(plan.map(row=>{
-      const [key,...label]=row.split(' ');
-      return [page.id+'-'+key,label.join(' ')];
-    }));
+    const project=page.id==='ch17';
+    const labels=new Map();
+    if(!project)for(const node of nodes){
+      if(topicNotes[node.id])labels.set(node.id,topicNotes[node.id][0]);
+    }
     const first=(selector,label)=>{
       const item=page.querySelector(selector)?.closest('[data-s]');
       if(item&&!labels.has(item.id)) labels.set(item.id,label);
@@ -102,10 +83,10 @@ const course = (() => {
       nodes.forEach((node,i)=>labels.set(node.id,projectLabels[i]||heading(node)));
       page.querySelector('.city-links').hidden=true;
     } else {
-      if(number!==2 && number!==13 && !page.matches('.turtle')) first('.stepper','Разбор');
-      first('.attempt, .practice','Практика');
+      if(number!==2 && number!==13 && !page.matches('.turtle')) first('.stepper','Разбор по шагам');
+      if(number!==1)first('.attempt, .practice','Практика');
       first('.err-item','Ошибки');
-      first('[data-quizset]','Проверка');
+      first('[data-quizset]','Самопроверка');
     }
     const nav=document.createElement('nav');
     nav.className='journey';
@@ -171,7 +152,7 @@ const course = (() => {
       const after=document.createElement('div');
       after.className='stage-end wide';
       const related=project?[]:refs.filter(article=>slice.some(el=>article.querySelector('a[href="#'+el.id+'"]')));
-      const service=stage.label==='Практика'||stage.label==='Проверка'||stage.label==='Разбор';
+      const service=stage.label==='Практика'||stage.label==='Самопроверка'||stage.label==='Разбор по шагам';
       if(!project && !related.length && service) {
         related.push(...refs.filter(a=>a.querySelector('a[href^="#'+page.id+'-"]')));
       }

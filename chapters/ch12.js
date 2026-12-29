@@ -14,31 +14,30 @@ document.write(String.raw`
   <div class="grid">
     <div class="card" id="ch12-library" data-old="ch12-part-1" data-s>
       <h3><span class="n">1</span>Стандартная библиотека и модули</h3>
-      <p>Вместе с Python устанавливается огромный набор готовых инструментов — <b>стандартная библиотека</b>.</p>
+      <p><b>Модуль</b> объединяет готовые команды по теме. В <code>random</code> есть функции для случайного выбора, в <code>time</code> — для работы со временем. Оба модуля входят в стандартную библиотеку Python.</p>
       <ul>
         <li>Самые нужные команды (<code>print</code>, <code>input</code>, <code>len</code>, <code>round</code>) — <b>встроенные</b>, они работают сразу.</li>
-        <li>Многие другие функции собраны в <b>модулях</b>. Подключи модуль, чтобы обратиться к его функциям. Свой модуль можно написать в файле .py. У встроенного модуля, например time, отдельного файла .py может не быть.</li>
+        <li>Тематические наборы команд собраны в <b>модулях</b>. Сначала подключи нужный модуль. Тогда Python поймёт, где искать команду.</li>
       </ul>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Модуль</th><th>Для чего</th></tr>
         <tr><td><code>random</code></td><td>случайные числа</td></tr>
         <tr><td><code>time</code></td><td>время, паузы, секундомер</td></tr>
         <tr><td><code>turtle</code></td><td>рисование черепашкой</td></tr>
-        <tr><td><code>os</code></td><td>работа с файлами и системой компьютера</td></tr>
       </table></div>
       <div class="analogy"><span class="ico">🧰</span><div>Как ящик с инструментами: молоток всегда под рукой, а дрель лежит в отдельном чемоданчике — достаёшь, когда понадобится.</div></div>
     </div>
 
     <div class="card" id="ch12-import" data-old="ch12-part-2" data-s>
       <h3><span class="n">2</span>Как подключить модуль</h3>
-      <p>Модули подключают в самом начале программы. Есть три способа:</p>
+      <p>Посмотри на первую строку кода в задании. От неё зависит, как записать вызов функции. В таблице три варианта одной команды.</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Подключение</th><th>Вызов</th><th>Что значит</th></tr>
-        <tr><td><code>import random</code></td><td><code>random.randint(1, 6)</code></td><td>весь модуль; перед функцией пишем имя модуля и точку</td></tr>
-        <tr><td><code>from random import randint</code></td><td><code>randint(1, 6)</code></td><td>одна функция; вызываем просто по имени</td></tr>
+        <tr><td><code>import random</code></td><td><code>random.randint(1, 6)</code></td><td>весь модуль. Перед функцией пишем имя модуля и точку</td></tr>
+        <tr><td><code>from random import randint</code></td><td><code>randint(1, 6)</code></td><td>одна функция. Вызываем по имени</td></tr>
         <tr><td><code>from random import *</code></td><td><code>randint(1, 6)</code></td><td>все открытые имена модуля сразу</td></tr>
       </table></div>
-      <div class="note tip"><b class="t">Какой выбрать</b><code>import random</code> — сразу видно, откуда функция. <code>from … import randint</code> — короче, если функция нужна часто. Способ со звёздочкой лучше не использовать: непонятно, откуда что взялось.</div>
+      <div class="note tip"><b class="t">Если Python не узнаёт имя</b>После <code>import random</code> знакомо имя <code>random</code>. После <code>from random import randint</code> знакомо имя <code>randint</code>. Выбери одну строку таблицы и проверь, совпадают ли у тебя обе её части.</div>
     </div>
 
     <div class="card" id="ch12-random" data-old="ch12-part-3" data-s>
@@ -54,12 +53,14 @@ from random import randint
 dice = randint(1, 6)
 print('На кубике выпало:', dice)
 </pre><div class="out">На кубике выпало: 4</div></div>
-      <p>Может выпасть любое число из диапазона. Даже две четвёрки подряд возможны.</p>
-      <div class="note warn"><b class="t">Не перепутай</b>В <code>randint(1, 6)</code> число 6 <b>может</b> выпасть. А в <code>range(1, 6)</code> последнее число не входит. Это разные функции с разными правилами.</div>
+      <p>Здесь 4 — один возможный результат. В следующий раз может выпасть любое целое число от 1 до 6. Две четвёрки подряд тоже возможны. Если число нужно и показать, и проверить, используй одну переменную <code>dice</code>. Каждый новый вызов <code>randint</code> делает новый выбор.</p>
+      <div class="note warn"><b class="t">Входит ли правая граница?</b>В <code>randint(1, 6)</code> число 6 <b>может</b> выпасть. А в <code>range(1, 6)</code> последнее число не входит. Это разные функции с разными правилами.</div>
+      <p><b>Если нужна дробь.</b> После <code>import random</code> вызов <code>random.random()</code> даст число от 0 включительно до 1 не включительно. Перед точкой стоит имя модуля, после неё — имя функции. Номер дорожки удобнее получать через <code>randint</code>, потому что он целый.</p>
     </div>
 
     <div class="card" id="ch12-teams" data-old="ch12-part-4" data-s>
-      <h3><span class="n">4</span>Где пригодится random</h3>
+      <h3><span class="n">4</span>Жеребьёвка и распределение участников</h3>
+      <p>Если в первом заплыве 6 пловцов, а во втором 4, номера участников берутся из разных диапазонов. Номер 5 годится только для первого. Одинаковые номера в разных группах допустимы.</p>
       <p><b>Жеребьёвка</b> — случайная пара разных команд. Если второй номер совпал с первым, разыграем только его ещё раз. С одной командой такой цикл никогда бы не закончился.</p>
       <div class="cb"><pre>
 from random import randint
@@ -83,7 +84,7 @@ while name != 'off':
     print(name, '→ команда', randint(1, 2))
     name = input('Имя игрока (off — стоп): ')
 </pre></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Для события с шансом 30% сначала напиши <code>from random import random</code>. В условии используй <code>if random() &lt; 0.3:</code>. За десять попыток успехов может быть больше или меньше трёх.</div>
+      <div class="note tip"><b class="t">Как проверить забеги</b>Если нужно ещё и посчитать участников, запомни выпавший номер. Используй его и для вывода, и для выбора счётчика. Два вызова <code>randint</code> могут дать разные результаты. В конце сложи оба счётчика и сравни с числом участников.</div>
     </div>
 
     <div class="card" id="ch12-time" data-old="ch12-part-5" data-s>
@@ -103,20 +104,25 @@ sleep(2)
 end = time()
 print('Прошло:', round(end - start, 2), 'с')
 </pre><div class="out">Прошло: 2.0 с</div></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Подключить сразу несколько функций можно через запятую: <code>from time import time, sleep</code>.</div>
+      <div class="note tip"><b class="t">Как подключить две функции сразу?</b>Подключить сразу несколько функций можно через запятую: <code>from time import time, sleep</code>.</div>
+      <p>Если до действия часы показали <code>100.25</code>, а после <code>102.38</code>, разница составит около 2,13 секунды. В <code>round(end - start, 2)</code> число 2 задаёт количество знаков после точки. <code>sleep(2)</code> делает паузу. Фактическое время может быть немного больше двух секунд.</p>
     </div>
 
     <div class="card" id="ch12-stopwatch" data-old="ch12-part-6" data-s>
       <h3><span class="n">6</span>Секундомер и обратный отсчёт</h3>
-      <p><b>Секундомер:</b> засекаем время в момент старта и в момент остановки.</p>
+      <p><b>Секундомер заплыва.</b> Тренер вводит <code>1</code> для старта и <code>0</code> для остановки. Функция <code>input</code> возвращает текст, поэтому сравнивай команду со строкой. Пока команда неверная, запрос повторяется.</p>
       <div class="cb"><pre>
 from time import time
 
-input('Нажми Enter, чтобы начать')
+command = input('1 — старт: ')
+while command != '1':
+    command = input('Ошибка! Введи 1: ')
 start = time()
-input('Нажми Enter, чтобы остановить')
+command = input('0 — стоп: ')
+while command != '0':
+    command = input('Ошибка! Введи 0: ')
 end = time()
-print('Время:', round(end - start, 1), 'с')
+print('Время:', round(end - start, 2), 'с')
 </pre></div>
       <p><b>Обратный отсчёт</b> с паузой в секунду:</p>
       <div class="cb"><pre>
@@ -130,12 +136,12 @@ print('Старт!')
 2
 1
 Старт!</div></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Перевести секунды в минуты — <code>seconds / 60</code>, а целые минуты — <code>int(seconds / 60)</code> или <code>seconds // 60</code>.</div>
+      <div class="note tip"><b class="t">Шахматные часы</b>Часы дают секунды, а на все ходы выделены минуты. Для 90 секунд прошло 1,5 минуты. Из 30 минут останется 28,5. Округляй только при выводе, иначе с каждым ходом будет теряться часть времени. Уточни в условии, какое слово завершает игру.</div>
     </div>
 
     <div class="wide" id="ch12-trace" data-old="ch12-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Игра «Угадай число» с randint</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Дополнительный разбор. Игра «Угадай число»</h3><span class="st-badge">Готовый разбор</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -167,7 +173,7 @@ print('Старт!')
 
     <div class="wide" id="ch12-timer" data-old="ch12-part-8" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Секундомер с time()</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Секундомер с time()</h3><span class="st-badge">Готовый разбор</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -177,7 +183,7 @@ print('Старт!')
           </div>
         </div>
         <div class="st-ctrl"><button class="btn" type="button">◀ Назад</button><button class="btn main" type="button">Шаг ▶</button><button class="btn" type="button">↺ Сначала</button><span class="st-count"></span></div>
-        <script type="application/json">{"code":["from time import time","","command = input('1 — старт: ')","while command != '1':","    command = input('Ошибка! Введи 1: ')","start = time()","input('Enter — стоп')","end = time()","print('Время:', round(end - start, 2), 'с')"],
+        <script type="application/json">{"code":["from time import time","","command = input('1 — старт: ')","while command != '1':","    command = input('Ошибка! Введи 1: ')","start = time()","command = input('0 — стоп: ')","while command != '0':","    command = input('Ошибка! Введи 0: ')","end = time()","print('Время:', round(end - start, 2), 'с')"],
         "start":"Пловец стартует, а через 12,5 секунды тренер останавливает секундомер. Числа из time() огромные — для примера возьмём короткие.",
         "steps":[
           {"line":1,"note":"Подключаем функцию <code>time</code> из модуля <code>time</code>."},
@@ -186,9 +192,10 @@ print('Старт!')
           {"line":5,"set":{"command":"'1'"},"out":"⌨ Ошибка! Введи 1: 1","note":"Теперь правильно."},
           {"line":4,"note":"'1' != '1'? Нет — выходим из цикла."},
           {"line":6,"set":{"start":"1000.25"},"note":"Засекаем момент старта. На самом деле <code>time()</code> вернёт что-то вроде 1761650000.25, но важна только разница."},
-          {"line":7,"out":"⌨ Enter — стоп","note":"Программа ждёт, пока тренер нажмёт Enter. В это время пловец плывёт."},
-          {"line":8,"set":{"end":"1012.75"},"note":"Засекаем момент остановки — на 12,5 секунды позже."},
-          {"line":9,"out":"Время: 12.5 с","note":"1012.75 − 1000.25 = 12.5 секунды. <code>round</code> округляет до сотых. Лишний ноль при печати не добавляется, поэтому видим 12.5."}
+          {"line":7,"set":{"command":"'0'"},"out":"⌨ 0 — стоп: 0","note":"Тренер ввёл 0 после финиша. Пока программа ждала команду, время шло."},
+          {"line":8,"note":"Введена строка '0'. Условие цикла ложно, повторный запрос пропускаем."},
+          {"line":10,"set":{"end":"1012.75"},"note":"Засекаем момент остановки — на 12,5 секунды позже."},
+          {"line":11,"out":"Время: 12.5 с","note":"1012.75 − 1000.25 = 12.5 секунды. <code>round</code> округляет до сотых. Лишний ноль при печати не добавляется, поэтому видим 12.5."}
         ]}</script>
       </div>
     </div>
@@ -199,8 +206,8 @@ print('Старт!')
     </div>
 
     <div class="card wide" id="ch12-practice" data-old="ch12-attempt" data-s>
-      <h3>Практика. Игра на скорость</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <h3>По желанию. Игра на скорость</h3>
+      <p>Это тренировка в пособии. Предскажи диапазон возможных чисел и сверь ход решения. Для задач Go Ahead бери числа и команды из условия на платформе.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Сделай обычный кубик от 1 до 6. Предскажи диапазон, затем брось несколько раз. Почему два одинаковых числа подряд допустимы?</p><div class="cb"><pre>
 from random import randint
@@ -264,7 +271,7 @@ print(round(3.14159, 2))
       <h3>Коротко о главе</h3>
       <ul>
         <li>Встроенные функции доступны сразу. Для работы с модулями стандартной библиотеки, такими как random и time, нужен import.</li>
-        <li><code>import random</code> → <code>random.randint()</code>; <code>from random import randint</code> → <code>randint()</code>.</li>
+        <li><code>import random</code> → <code>random.randint(1, 6)</code>; <code>from random import randint</code> → <code>randint(1, 6)</code>.</li>
         <li><code>randint(a, b)</code> — случайное целое, обе границы включительно; <code>random()</code> — число от 0 включительно до 1 исключительно.</li>
         <li><code>time()</code> — текущее время в секундах; разница двух значений — сколько прошло. <code>sleep(сек)</code> — пауза.</li>
         <li><code>round(x, n)</code> округляет число. Например, <code>print(round(12.5, 2))</code> покажет 12.5.</li>

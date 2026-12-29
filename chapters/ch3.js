@@ -9,7 +9,7 @@ document.write(String.raw`
     <li>брать символ по номеру</li>
     <li>вырезать часть строки срезом</li>
     <li>искать слово через find()</li>
-    <li>убирать большие буквы через lower()</li>
+    <li>приводить буквы к одному регистру с помощью lower()</li>
   </ul>
 
   <div class="grid">
@@ -23,7 +23,7 @@ length = len(review)
 print(length)
 </pre><div class="out">12</div></div>
       <p>Посчитай сам: 6 букв «Привет» + запятая + пробел + 3 буквы «мир» + «!» = 12.</p>
-      <div class="note tip"><b class="t">Где пригодится</b>Проверить, что пароль не короче 8 символов, или что отзыв достаточно подробный.</div>
+      <div class="note tip"><b class="t">Где пригодится</b>Сравни длину отзыва с требованием задания. В <code>len('суп')</code> три символа, в <code>len('суп ')</code> четыре. Кавычки обозначают границы текста, поэтому их в длине нет.</div>
     </div>
 
     <div class="card" id="ch3-index" data-old="ch3-part-2" data-s>
@@ -39,8 +39,9 @@ print(word[0])
 print(word[3])
 </pre><div class="out">P
 h</div></div>
-      <div class="note warn"><b class="t">Осторожно</b>В слове из 6 букв последний номер — <b>5</b>, а не 6. <code>word[6]</code> даст ошибку <code>IndexError</code>.</div>
-      <div class="note tip"><b class="t">Лайфхак</b>Номера можно считать с конца: <code>word[-1]</code> — последний символ, <code>word[-2]</code> — предпоследний.</div>
+      <div class="note warn"><b class="t">Почему последний индекс меньше длины?</b>В слове из 6 букв последний номер — <b>5</b>, а не 6. <code>word[6]</code> даст ошибку <code>IndexError</code>.</div>
+      <div class="note tip"><b class="t">Как взять последнюю букву?</b>Номера можно считать с конца: <code>word[-1]</code> — последний символ, <code>word[-2]</code> — предпоследний.</div>
+      <p><b>Нужны длина или номер?</b> Если в слове шесть букв, его длина равна 6, а последняя буква имеет индекс 5. У пустой строки длина 0. В ней нет даже первого символа. Попытка взять его вызывает <a href="#fix-index">IndexError</a>.</p>
     </div>
 
     <div class="card" id="ch3-slice" data-old="ch3-part-3" data-s>
@@ -53,14 +54,15 @@ print(word[2:6])
 </pre><div class="out">Pyt
 thon</div></div>
       <div class="note warn"><b class="t">Главное правило среза</b>Первый номер <b>входит</b>, второй — <b>нет</b>. <code>word[0:3]</code> — это символы 0, 1 и 2. Удобно: длина куска = второй номер − первый (3 − 0 = 3).</div>
-      <div class="note tip"><b class="t">Лайфхак</b>Номер можно не писать: <code>word[:2]</code> — с начала, <code>word[2:]</code> — до конца.</div>
+      <div class="note tip"><b class="t">Можно ли пропустить границу среза?</b>Пустое место слева означает «с начала», справа — «до конца». Если <code>word = "кошка"</code>, то <code>word[:2]</code> даст <code>"ко"</code>, а <code>word[2:]</code> даст <code>"шка"</code>.</div>
+      <p><b>Если известна длина фрагмента.</b> Допустим, в отзыве <code>'Был суп'</code> нужно взять три буквы начиная с индекса 4. Прибавь 3 к началу. Срез <code>[4:7]</code> берёт позиции 4, 5 и 6. Если начало неизвестно, его можно <a href="#ch3-find">найти методом find()</a>.</p>
     </div>
 
     <div class="card" id="ch3-find" data-old="ch3-part-4" data-s>
       <h3><span class="n">4</span>Поиск: find()</h3>
       <p><code>find()</code> возвращает индекс <b>первого совпадения</b>, даже внутри слова. У <code>'котик и кот'.find('кот')</code> ответ 0. Если совпадения нет, ответ <b>−1</b>.</p>
       <p>Сначала выведи индекс и проверь его. При −1 остановись и уточни запрос. Индекс −1 сам по себе означает последний символ непустой строки. В следующем модуле научимся проверять результат в программе.</p>
-      <p>Для <code>text = 'кот'</code> индекс <code>text[8]</code> вызовет <code>IndexError</code>, а срез <code>text[1:8]</code> спокойно вернёт <code>'от'</code>. Метод <code>'  кот  '.strip()</code> убирает пробелы по краям, сохраняя пробелы между словами.</p>
+      <p>Для <code>text = 'кот'</code> индекс <code>text[8]</code> вызовет <code>IndexError</code>, а срез <code>text[1:8]</code> спокойно вернёт <code>'от'</code>.</p>
       <div class="cb"><pre>
 review = 'Понравилась окрошка от шефа'
 print(review.find('окрошка'))
@@ -68,7 +70,8 @@ print(review.find('пицца'))
 </pre><div class="out">12
 -1</div></div>
       <p>Обрати внимание на запись: <code>find</code> пишется <b>через точку</b> после строки. Такие функции «прикреплены» к строке, их называют <b>методами</b>.</p>
-      <div class="note tip"><b class="t">Лайфхак</b>Если нужен просто ответ «есть или нет», проверь: <code>review.find('окрошка') != -1</code>. В главе про цикл for появится ещё проще: <code>'окрошка' in review</code>.</div>
+      <div class="note tip"><b class="t">Как узнать, есть ли слово в отзыве?</b>Если нужен просто ответ «есть или нет», проверь: <code>review.find('окрошка') != -1</code>. В <a href="#ch8-in">уроке про перебор</a> есть более короткая запись <code>'окрошка' in review</code>.</div>
+      <p>У <code>len(text)</code> сам текст находится в скобках. У <code>text.find('чай')</code> текст стоит слева от точки, а в скобках записано, что в нём искать. Если ответ <code>0</code>, слово нашлось в самом начале. Если <code>-1</code>, брать срез с этого номера нельзя — получится часть с конца строки.</p>
     </div>
 
     <div class="card" id="ch3-lower" data-old="ch3-part-5" data-s>
@@ -82,13 +85,19 @@ print(text)
 print(text.find('уют'))
 </pre><div class="out">уютно!
 0</div></div>
-      <div class="note warn"><b class="t">Осторожно</b><code>lower()</code> не меняет саму строку, а создаёт новую. Строчка <code>text.lower()</code> без <code>text =</code> ничего не изменит. Посмотри в пошаговом разборе ниже.</div>
+      <div class="note warn"><b class="t">Почему буквы остались большими?</b>Метод <code>lower()</code> создаёт новую строку. Если написать только <code>text.lower()</code>, в переменной останется исходный текст. Чтобы сохранить результат, напиши <code>text = text.lower()</code>. <a href="#ch3-trace">Посмотри это в разборе по шагам</a>.</div>
+      <div class="note tip"><b class="t">Если слово есть, а ответ −1</b>Проверь обе части поиска. В строке <code>'СУП'.lower()</code> буквы станут маленькими. Искать в ней нужно <code>'суп'</code>. Если результат <code>lower()</code> нигде не сохранили, в исходной переменной останется прежний текст.</div>
+      <details id="ch3-strip"><summary>strip() · как убрать пробелы по краям</summary>
+        <p>Если ответ <code>' да '</code> выглядит правильным, сравнение с <code>'да'</code> всё равно даст ложь. По краям стоят ещё два символа. Метод <code>strip()</code> возвращает строку без пробелов по краям. Между словами пробел остаётся.</p>
+        <div class="cb"><pre>answer = '  мой ответ  '
+answer = answer.strip()
+print(answer)</pre><div class="out">мой ответ</div></div></details>
     </div>
 
     <div class="card" id="ch3-methods" data-old="ch3-part-6" data-s>
-      <h3><span class="n">6</span>Как Python понимает команды</h3>
-      <p>Внутри компьютера данные и команды представлены последовательностями нулей и единиц. Писать программы нулями и единицами очень неудобно.</p>
-      <p>Поэтому есть <b>интерпретатор</b> — программа, которая читает твой код на Python, проверяет его запись и выполняет инструкции программы. Если в файле забыта закрывающая скобка, выполнение может даже не начаться.</p>
+      <h3><span class="n">6</span>Как соединять и повторять строки</h3>
+      <p>Чтобы собрать ответ из двух частей, запиши между ними <code>+</code>. Знак <code>*</code> между строкой и целым числом повторяет строку. Как Python выбирает действие?</p>
+      <p>Код выполняет <b>интерпретатор</b> — программа, которая читает твой код на Python, проверяет его запись и выполняет инструкции программы. Если в коде забыта закрывающая скобка, выполнение может даже не начаться.</p>
       <p>Интерпретатор смотрит на <b>типы данных</b>. Видит <code>+</code> между числами — складывает. Видит <code>+</code> между строками — склеивает:</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Код</th><th>Результат</th></tr>
@@ -97,12 +106,13 @@ print(text.find('уют'))
         <tr><td><code>'Ура! ' * 3</code></td><td>'Ура! Ура! Ура! '</td></tr>
         <tr><td><code>len(12345)</code></td><td class="bad">ошибка: у числа нет длины</td></tr>
       </table></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Нужна длина числа (сколько в нём цифр)? Сначала сделай его строкой: <code>len(str(12345))</code> → 5.</div>
+      <p>В задании про отзывы «Подсолнухов» сначала определи, из каких частей состоит ответ. Если нужно склеить слова, пробел между ними тоже часть строки. Например, <code>'Очень' + ' ' + 'вкусно'</code> даст <code>'Очень вкусно'</code>. Без средней части слова слипнутся.</p>
+      <div class="note tip"><b class="t">Число и текст</b>Нужна длина числа (сколько в нём цифр)? Сначала сделай его строкой: <code>len(str(12345))</code> → 5.</div>
     </div>
 
     <div class="wide" id="ch3-trace" data-old="ch3-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Ищем слово «уют» в отзыве</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Ищем слово «уют» в отзыве</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -131,7 +141,7 @@ print(text.find('уют'))
 
     <div class="wide" id="ch3-extract" data-old="ch3-part-8" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Вырезаем кусок отзыва</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Вырезаем кусок отзыва</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -161,40 +171,40 @@ print(text.find('уют'))
 
     <div class="card wide" id="ch3-practice" data-old="ch3-attempt" data-s>
       <h3>Практика. Разбор отзыва</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <p><b>Тренировка по желанию.</b> Укажи номера символов и сравни свой ответ с разбором. Эти упражнения можно разобрать прямо в пособии.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Приведи буквы к нижнему регистру. Почему ответ 0, хотя ещё один «чай» начинается с позиции 6?</p><div class="cb"><pre>
-text = '  Чай и чай  '
-text = text.strip().___()
+text = 'Чай и чай'
+text = text.___()
 print(text.find('чай'))
 </pre></div>
         <details><summary>Сверить решение шага 1</summary><div class="cb"><pre>
-text = '  Чай и чай  '
-text = text.strip().lower()
+text = 'Чай и чай'
+text = text.lower()
 print(text.find('чай'))
 </pre></div></details>
       </div>
       <div class="attempt">
         <h4>2. Измени пример</h4><p>Замени слово поиска на «сок». Убедись, что ответ −1. Верни «чай» и выведи первые три символа отдельным срезом.</p>
         <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
-text = '  Чай и чай  '.strip().lower()
+text = 'Чай и чай'.lower()
 print(text.find('сок'))
 print(text.find('чай'))
 print(text[:3])
 </pre></div></details>
       </div>
       <div class="attempt">
-        <h4>3. Напиши самостоятельно</h4><p>Запроси отзыв, убери внешние пробелы и найди первое «суп» при любом регистре. Для «  Был СУП » жди 4, для «Хлеб» жди −1. Объясни, почему во втором случае нельзя брать найденное число как начало слова.</p>
+        <h4>3. Напиши самостоятельно</h4><p>Запроси отзыв и найди первое «суп» при любом регистре. Для «Был СУП» жди 4, для «Хлеб» жди −1. Объясни, почему во втором случае нельзя брать найденное число как начало слова.</p>
         <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
 review = input('Отзыв: ')
-review = review.strip().lower()
+review = review.lower()
 print(review.find('суп'))
 </pre></div></details>
       </div>
     </div>
 
     <div class="wide" data-quizset id="ch3-quiz" data-old="ch3-data-quizset" data-s>
-      <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
+      <div class="card" style="margin-bottom:12px"><h3>Самопроверка в пособии</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 print(len('Кот и пёс'))

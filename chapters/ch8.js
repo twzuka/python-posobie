@@ -2,7 +2,7 @@ document.write(String.raw`
 <section class="sec" id="ch8" data-c="8">
   <div class="sec-head" id="ch8-part-0">
     <div class="sec-num">08</div>
-    <div><span class="code">Глава 08</span><h2>Цикл for</h2><p>Как перебрать все символы строки, повторить действие нужное число раз с range() и досрочно выйти из цикла через break.</p></div>
+    <div><span class="code">Глава 08</span><h2>Циклы. Продолжение</h2><p>Как перебрать все символы строки, повторить действие нужное число раз с range() и досрочно выйти из цикла через break.</p></div>
   </div>
   <ul class="goals nos">
     <li>перебирать строку через for</li>
@@ -15,17 +15,18 @@ document.write(String.raw`
   <div class="grid">
     <div class="card" id="ch8-letters" data-old="ch8-part-1" data-s>
       <h3><span class="n">1</span>Перебор строки</h3>
-      <p>Строка — это <b>последовательность</b> символов, которые стоят по порядку. Цикл <code>for</code> берёт их по одному, с первого до последнего:</p>
+      <p><code>for</code> подходит, когда надо проверить каждый символ строки. Например, при проверке логина важно заметить даже последнюю букву или цифру.</p>
+      <p>Строка — это <b>последовательность</b> символов. Цикл <code>for</code> берёт их по одному, с первого до последнего. Посмотри, что случится с двумя одинаковыми буквами подряд.</p>
       <div class="cb"><pre>
-password = 'kitty'
-for symbol in password:
+login = 'kitty'
+for symbol in login:
     print(symbol)
 </pre><div class="out">k
 i
 t
 t
 y</div></div>
-      <p>Читается так: «для каждого <code>symbol</code> в <code>password</code> сделай…». На каждом шаге в переменную <code>symbol</code> попадает следующий символ.</p>
+      <p>На каждом шаге в <code>symbol</code> попадает следующий символ из <code>login</code>. Две буквы <code>t</code> стоят на разных местах. Цикл увидит обе.</p>
       <div class="note tip"><b class="t">Почему это удобно</b>Не нужен счётчик и не нужно знать длину строки: Python сам знает, где начало и где конец. Сколько символов — столько и шагов.</div>
     </div>
 
@@ -41,6 +42,7 @@ for letter in 'кот':
         <li>что перебираем — строку или <code>range()</code>;</li>
         <li>двоеточие и тело с отступом, как в <code>while</code> и <code>if</code>.</li>
       </ul>
+      <p>При каждом повторе переменная <code>letter</code> получает новое значение. Для строки <code>'кот'</code> это сначала <code>'к'</code>, затем <code>'о'</code>, затем <code>'т'</code>. Вручную увеличивать номер буквы не нужно. Если строка пустая, тело цикла не выполнится ни разу.</p>
     </div>
 
     <div class="card" id="ch8-in" data-old="ch8-part-3" data-s>
@@ -53,10 +55,10 @@ print('кот' in 'котлета')
 </pre><div class="out">True
 False
 True</div></div>
-      <p>Вместе с <code>for</code> получается проверка логина на запрещённые символы:</p>
+      <p>В заголовке <code>for</code> слово <code>in</code> указывает, что перебираем. Внутри <code>if</code> оно проверяет, есть ли текущий символ в списке запретов. Набор знаков возьми из своего условия.</p>
       <div class="cb"><pre>
 login = input('Логин: ')
-bad = '=?*^$@,;:#%&amp; '
+bad = '=?*^$№@_,;:#%&amp;.'
 for symbol in login:
     if symbol in bad:
         print('Нельзя использовать:', symbol)
@@ -79,7 +81,9 @@ for i in range(3):
     print('Желание', i + 1, 'записано')
 print('Все желания учтены!')
 </pre></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Люди считают с единицы, а <code>range</code> — с нуля. Для «человеческого» номера печатай <code>i + 1</code>.</div>
+      <div class="note tip"><b class="t">Номер попытки</b>В <code>range(3)</code> первый номер равен нулю. Для вывода номеров 1, 2 и 3 подойдёт <code>i + 1</code>. В <code>range(1, 4)</code> номера уже начинаются с единицы.</div>
+      <p>Когда создаёшь групповой чат, приветствие нужно каждому участнику, а сообщение о готовности чата — один раз. Какая команда получит отступ под <code>for</code>?</p>
+      <p><b>Если нужны номера от 1 до 5.</b> Начни с 1 и укажи правую границу 6. Вызов <code>range(1, 6)</code> даёт 1, 2, 3, 4, 5. Вызов <code>range(5)</code> даёт 0, 1, 2, 3, 4. Повторов поровну, значения разные.</p>
     </div>
 
     <div class="card" id="ch8-choose" data-old="ch8-part-5" data-s>
@@ -109,29 +113,30 @@ for i in range(5):
 
     <div class="card" id="ch8-break" data-old="ch8-part-6" data-s>
       <h3><span class="n">6</span>break — выйти досрочно</h3>
-      <p>Вход в аккаунт: даём 3 попытки. Но если пароль верный с первого раза, спрашивать ещё два раза глупо. <code>break</code> сразу <b>прерывает цикл</b>:</p>
+      <p>В учебной задаче «Друзья Рядом» есть три попытки. Если ответ подошёл сразу, игру пора закончить. Команда <code>break</code> <b>прерывает цикл</b>. Возьми для проверки только выдуманные данные.</p>
       <div class="cb"><pre>
 for attempt in range(3):
-    password = input('Пароль: ')
-    if password == 'kjf3g':
-        print('Вход с попытки', attempt + 1)
+    guess = input('Какое слово загадано? ')
+    if guess == 'kitty':
+        print('Угадано с попытки', attempt + 1)
         break
     print('Неверно')
 </pre></div>
       <p>После <code>break</code> Python сразу переходит к первой строке <b>после</b> цикла. <code>break</code> работает и в <code>while</code>.</p>
-      <div class="note warn"><b class="t">Осторожно</b><code>break</code> можно писать только внутри цикла. Обычно он стоит внутри <code>if</code>: «если случилось то-то — хватит».</div>
+      <div class="note warn"><b class="t">Где можно поставить break?</b><code>break</code> можно писать только внутри цикла. Обычно он стоит внутри <code>if</code>: «если случилось то-то — хватит».</div>
+      <p>При проверке логина можно прекратить перебор сразу после первого запрещённого знака. Если нужно посчитать <b>все</b> такие знаки, <code>break</code> помешает — остальные символы останутся непроверенными.</p>
     </div>
 
     <div class="card wide" id="ch8-nested" data-old="ch8-part-7" data-s>
       <h3><span class="n">7</span>Конструкции внутри друг друга</h3>
-      <p>Представь дом с двумя рядами окон. Сколько раз сработает печать? Проследи, как при каждом новом <code>i</code> счётчик <code>j</code> снова начинает с нуля.</p>
+      <p>В личном кабинете можно начинать игру несколько раз. У каждой игры свои попытки. Посмотри на короткий пример с двумя раундами. Как меняется номер попытки <code>j</code>, когда начинается следующий раунд <code>i</code>?</p>
       <div class="cb"><pre>
 for i in range(2):
     for j in range(3):
         print(i, j)
 </pre></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Ряд i</th><th scope="col">Столбец 0</th><th scope="col">Столбец 1</th><th scope="col">Столбец 2</th></tr></thead><tbody><tr><td>0</td><td>0 0</td><td>0 1</td><td>0 2</td></tr><tr><td>1</td><td>1 0</td><td>1 1</td><td>1 2</td></tr></tbody></table></div>
-      <p>Читай таблицу слева направо по рядам. Консоль выведет каждую пару на новой строке. Всего 2 × 3 = 6 повторов внутреннего действия. Позже в Turtle на месте печати будет рисунок окна.</p>
+      <p>Каждый ряд таблицы — раунд, каждый столбец — попытка. Если один раз сыграть все три попытки, а потом начать заново, номера попыток повторятся. Всего программа выведет шесть пар чисел.</p>
       <p>Циклы и условия можно вкладывать как угодно: <code>if</code> в <code>for</code>, <code>for</code> в <code>while</code>. Пример — меню с игрой «Угадай число»:</p>
       <div class="cb"><pre>
 action = input('game — играть, off — выход: ')
@@ -148,7 +153,7 @@ while action != 'off':
 
     <div class="wide" id="ch8-trace" data-old="ch8-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>for перебирает строку</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>for перебирает строку</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -183,7 +188,7 @@ while action != 'off':
 
     <div class="wide" id="ch8-stop" data-old="ch8-part-9" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>range() и break</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>range() и break</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -217,7 +222,7 @@ while action != 'off':
 
     <div class="card wide" id="ch8-practice" data-old="ch8-attempt" data-s>
       <h3>Практика. Проверка логина</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <p>Это дополнительная тренировка по теме урока. Сначала предскажи результат, затем раскрой решение и сравни со своим. На платформе следуй условию своего уровня.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Найди, сколько в логине цифр. Ожидается 2.</p><div class="cb"><pre>
 count = 0

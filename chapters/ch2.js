@@ -2,7 +2,7 @@ document.write(String.raw`
 <section class="sec" id="ch2" data-c="2">
   <div class="sec-head" id="ch2-part-0">
     <div class="sec-num">02</div>
-    <div><span class="code">Глава 02</span><h2>Переменные и ввод данных</h2><p>Как программа запоминает значения, какими бывают данные и как спросить что-то у пользователя.</p></div>
+    <div><span class="code">Глава 02</span><h2>Переменные</h2><p>Как программа запоминает значения, какими бывают данные и как спросить что-то у пользователя.</p></div>
   </div>
   <ul class="goals nos">
     <li>создавать и менять переменные</li>
@@ -15,35 +15,37 @@ document.write(String.raw`
   <div class="grid">
     <div class="card" id="ch2-variables" data-old="ch2-part-1" data-s>
       <h3><span class="n">1</span>Зачем нужны переменные</h3>
-      <p>Допустим, нужно посчитать стоимость билетов в кино. Можно написать так:</p>
+      <p>Для экскурсии нужно умножить стоимость билета на число туристов. Сначала посмотри на расчёт без переменных.</p>
       <div class="cb"><pre>
-print(350 * 4)
-</pre></div>
-      <p>Но такая программа работает только для одной цены и одного количества. Пойдут 5 друзей — придётся переписывать код. А через полгода никто не вспомнит, что такое 350 и 4.</p>
-      <p><b>Переменная</b> — это имя, за которым хранится значение. С переменными код становится понятным и подходит для любых чисел:</p>
+print(1990 * 18)
+</pre><div class="out">35820</div></div>
+      <p>Здесь <code>1990</code> — цена билета, а <code>18</code> — число туристов. Через неделю по такой записи трудно вспомнить, что нужно заменить. Имена помогут различить эти числа.</p>
+      <p>Назовём цену билета <code>ticket_price</code>, а размер группы <code>people</code>. В формуле используем эти имена.</p>
       <div class="cb"><pre>
-ticket_price = 350
-friends = 4
-print(ticket_price * friends)
-</pre><div class="out">1400</div></div>
+ticket_price = 1990
+people = 18
+total = ticket_price * people
+print(total)
+</pre><div class="out">35820</div></div>
+      <p>Представь, что добавился один турист. Какая переменная изменится? Проверь себя. К общей сумме должна прибавиться стоимость одного билета.</p>
     </div>
 
     <div class="card" id="ch2-assign" data-old="ch2-part-2" data-s>
       <h3><span class="n">2</span>Как создать переменную</h3>
       <div class="analogy"><span class="ico">📦</span><div>Представь коробку с наклейкой. Наклейка — <b>имя</b> переменной, а то, что лежит внутри, — её <b>значение</b>.</div></div>
-      <p>Переменная создаётся <b>присваиванием</b>: имя, знак <code>=</code>, значение.</p>
+      <p>Переменная создаётся <b>присваиванием</b>. Слева от <code>=</code> запиши имя, справа — значение или выражение. Пробелы с двух сторон от знака помогают прочитать запись.</p>
       <div class="cb"><pre>
 age = 14
 name = 'Аня'
 height = 1.62
 </pre></div>
-      <div class="note warn"><b class="t">Осторожно</b>Знак <code>=</code> в Python — это <b>не</b> «равно» из математики. Он значит «положи значение справа в переменную слева». Поэтому <code>age = 14</code> — правильно, а <code>14 = age</code> — ошибка.</div>
+      <div class="note warn"><b class="t">Что означает знак =?</b>Знак <code>=</code> в Python — это <b>не</b> «равно» из математики. Он значит «положи значение справа в переменную слева». Поэтому <code>age = 14</code> — правильно, а <code>14 = age</code> — ошибка.</div>
       <p>Когда переменная создана, её имя можно использовать вместо значения: <code>print(age)</code> напечатает <code>14</code>.</p>
     </div>
 
     <div class="wide" id="ch2-trace" data-old="ch2-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Переменная хранит значение, а не формулу</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Когда нужно пересчитать значение</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -73,18 +75,11 @@ score = 10
 score = score + 5
 </pre></div>
       <p>Читается так: «возьми, что лежит в <code>score</code> (10), прибавь 5 и положи результат (15) обратно в <code>score</code>». Python <b>всегда сначала считает правую часть</b>, а потом кладёт результат в переменную слева.</p>
-      <div class="note tip"><b class="t">Лайфхак</b>Для этого есть короткая запись:
-        <div class="tbl-wrap"><table class="tbl" style="margin-bottom:0">
-          <tr><th>Коротко</th><th>То же самое</th></tr>
-          <tr><td><code>x += 5</code></td><td><code>x = x + 5</code></td></tr>
-          <tr><td><code>x -= 2</code></td><td><code>x = x - 2</code></td></tr>
-          <tr><td><code>x *= 3</code></td><td><code>x = x * 3</code></td></tr>
-        </table></div>
-      </div>
+      <div class="note tip"><b class="t">Как это работает в турфирме</b>При списании бонусов цена уменьшается. В записи <code>price = price - bonus</code> справа используется прежняя цена. Когда вычитание закончится, слева сохранится новая.</div>
     </div>
 
     <div class="stepper" id="ch2-points" data-old="ch2-part-5" data-s>
-      <div class="st-top"><h3>Считаем очки</h3><span class="st-badge">Запусти по шагам</span></div>
+      <div class="st-top"><h3>Считаем очки</h3><span class="st-badge">Разбор по шагам</span></div>
       <div class="st-body" style="grid-template-columns:minmax(0,1fr)">
         <div class="st-code" style="border-right:0;border-bottom:1px solid var(--code-line)"></div>
         <div class="st-side">
@@ -94,13 +89,13 @@ score = score + 5
         </div>
       </div>
       <div class="st-ctrl"><button class="btn" type="button">◀ Назад</button><button class="btn main" type="button">Шаг ▶</button><button class="btn" type="button">↺ Сначала</button><span class="st-count"></span></div>
-      <script type="application/json">{"code":["score = 10","score = score + 5","score = score * 2","score += 1","print('Очки:', score)"],
+      <script type="application/json">{"code":["score = 10","score = score + 5","score = score * 2","score = score + 1","print('Очки:', score)"],
       "start":"Попробуй сначала сам посчитать, сколько будет очков в конце.",
       "steps":[
         {"line":1,"set":{"score":"10"},"note":"В <code>score</code> кладём 10."},
         {"line":2,"set":{"score":"15"},"note":"Правая часть: 10 + 5 = 15. Кладём 15 обратно в <code>score</code>."},
         {"line":3,"set":{"score":"30"},"note":"Правая часть: 15 · 2 = 30."},
-        {"line":4,"set":{"score":"31"},"note":"<code>score += 1</code> — то же, что <code>score = score + 1</code>: 30 + 1 = 31."},
+        {"line":4,"set":{"score":"31"},"note":"Снова берём последнее значение. Прибавляем единицу и сохраняем 31."},
         {"line":5,"out":"Очки: 31","note":"Печатаем текст и значение переменной."}
       ]}</script>
     </div>
@@ -122,7 +117,7 @@ score = score + 5
         <tr><td><code>2place</code>, <code>my age</code></td><td><span class="bad">ошибка</span> — нарушены правила</td></tr>
         <tr><td><code>ticket_price</code>, <code>username</code>, <code>total</code></td><td><span class="ok">хорошо</span> — сразу ясно, что хранится</td></tr>
       </table></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Пиши имена английскими словами маленькими буквами через <code>_</code>: <code>book_title</code>, <code>max_score</code>. Так принято у программистов на Python.</div>
+      <div class="note tip"><b class="t">Как назвать переменную из двух слов?</b>Пиши имена английскими словами маленькими буквами через <code>_</code>: <code>book_title</code>, <code>max_score</code>. Так принято у программистов на Python.</div>
     </div>
 
     <div class="card" id="ch2-types" data-old="ch2-part-7" data-s>
@@ -134,11 +129,11 @@ score = score + 5
         <tr><td><code>float</code></td><td>дробное число</td><td><code>3.5</code>, <code>0.1</code>, <code>5.0</code></td></tr>
         <tr><td><code>str</code></td><td>строка, текст</td><td><code>'Аня'</code>, <code>'42'</code>, <code>''</code></td></tr>
       </table></div>
-      <p>Обрати внимание: <code>'42'</code> в кавычках — это <b>текст</b> из двух символов, а не число. Узнать тип можно функцией <code>type()</code>:</p>
-      <div class="cb"><pre>
-print(type(42), type(4.2), type('42'))
-</pre><div class="out">&lt;class 'int'&gt; &lt;class 'float'&gt; &lt;class 'str'&gt;</div></div>
-      <div class="note warn"><b class="t">Осторожно</b>Дробь пишется через <b>точку</b>. <code>print(3,5)</code> напечатает <code>3 5</code> — для Python это два разных числа через запятую.</div>
+      <p>В <code>'42'</code> кавычки обозначают текст из двух символов. Так можно записать номер автобуса. А для расчёта стоимости 42 билетов нужно число <code>42</code>.</p>
+      <div class="note warn"><b class="t">Как записать дробное число?</b>Дробь пишется через <b>точку</b>. <code>print(3,5)</code> напечатает <code>3 5</code> — для Python это два разных числа через запятую.</div>
+      <p>У значения <code>5</code> тип <code>int</code>, у <code>5.0</code> — <code>float</code>, а у <code>'5'</code> — <code>str</code>. На экране число и текст могут выглядеть одинаково. Для проверки в примере используй <code>print(type('5'))</code>. В ответе <code>&lt;class 'str'&gt;</code> ищи слово <code>str</code>.</p>
+      <p><b>Как получить текст.</b> <code>str(5)</code> даёт строку <code>'5'</code>. Так можно соединить подпись и номер, например <code>'Тур ' + str(5)</code>.</p>
+      <p><b>Как получить дробное число.</b> <code>float('2.5')</code> даёт число <code>2.5</code>. Десятичную часть отделяй точкой. Если в условии целое количество дней, достаточно <code>int()</code>.</p>
     </div>
 
     <div class="card" id="ch2-operations" data-old="ch2-part-8" data-s>
@@ -151,45 +146,52 @@ print(type(42), type(4.2), type('42'))
         <tr><td><code>'ха' * 3</code></td><td>'хахаха'</td><td>строка повторяется</td></tr>
         <tr><td><code>'3' + 4</code></td><td class="bad">ошибка</td><td>текст и число сложить нельзя</td></tr>
       </table></div>
-      <p>Это очень важно для следующей темы — ввода.</p>
+      <p>Проверь тип каждого значения до расчёта. Если ответ состоит из повторяющихся цифр, один из множителей мог оказаться строкой.</p>
     </div>
 
     <div class="card" id="ch2-input" data-old="ch2-part-9" data-s>
-      <h3><span class="n">7</span>Функция input()</h3>
-      <p><code>input()</code> останавливает программу и ждёт, пока пользователь что-то напечатает и нажмёт <b>Enter</b>. Введённое можно сохранить в переменную.</p>
-      <div class="cb"><pre>
-name = input('Как тебя зовут? ')
-print('Привет,', name)
-</pre><div class="out">Как тебя зовут? Аня
-Привет, Аня</div></div>
-      <p>Текст в скобках — <b>подсказка</b>: его увидит пользователь, чтобы понять, что вводить.</p>
-      <div class="note tip"><b class="t">Лайфхак</b>Ставь пробел в конце подсказки: <code>'Имя: '</code>. Иначе ответ прилипнет к вопросу: <code>Имя:Аня</code>.</div>
-      <div class="note warn"><b class="t">Главное правило</b><code>input()</code> <b>всегда</b> возвращает строку <code>str</code>, даже если ввели цифры. Ввели <code>14</code> — получили <code>'14'</code>.</div>
+      <h3><span class="n">7</span>input() · как задать вопрос и запомнить ответ</h3>
+      <div class="cb" data-label="При вводе имени Аня"><pre>name = input('Как тебя зовут? ')
+print('Привет,', name)</pre><div class="out">Привет, Аня</div></div>
+      <p>Такой ответ получится, если на вопрос <code>Как тебя зовут?</code> ввести <code>Аня</code> и нажать <kbd>Enter</kbd>.</p>
+      <ol>
+        <li><code>input('Как тебя зовут? ')</code> показывает текст из скобок и ждёт. Пока ответ не введён, следующая строка не выполняется.</li>
+        <li><code>name =</code> сохраняет введённую строку под именем <code>name</code>. В неё попадает только ответ. Кавычки при вводе имени не нужны.</li>
+        <li><code>print('Привет,', name)</code> выводит приветствие и значение переменной через пробел. Если написать <code>'name'</code> в кавычках, появится само слово <code>name</code>.</li>
+      </ol>
+      <div class="note tip"><b class="t">Если в образце нет вопроса</b>Напиши <code>name = input()</code> с пустыми скобками. Программа по-прежнему ждёт ответ. Каждый вызов <code>input()</code> читает одну строку. Два ответа на разных строках требуют двух вызовов.</div>
+      <p><b>Почему получается текст?</b> Программа заранее не знает, что означает ввод. <code>007</code> может быть номером билета, где важны оба нуля. Для вычислений преврати строку в число с помощью <a href="#ch2-convert">int()</a>.</p>
+      <details><summary>Как отличить input() от print() на экране</summary>
+      <p>Текст вопроса программа показывает сама. Ответ вводишь ты. Если заменить имя на <code>Ира</code>, вопрос останется прежним, а строка приветствия изменится.</p>
+      <dl class="dialog-example"><dt>Вопрос программы</dt><dd>Как тебя зовут?</dd><dt>Твой ввод</dt><dd>Ира</dd><dt>Результат print()</dt><dd>Привет, Ира</dd></dl>
+      <p>Код пиши в поле программы на платформе. После запуска вводи ответы в поле ввода по порядку. Точный текст вопроса и пробелы бери из задания.</p></details>
     </div>
 
     <div class="card" id="ch2-convert" data-old="ch2-part-10" data-s>
-      <h3><span class="n">8</span>Преобразование типов с помощью int(), float(), str()</h3>
-      <p>Сравни <code>int(' -5 ')</code> → −5 и <code>int('+5')</code> → 5. Готовое число <code>int(3.9)</code> даёт 3, а <code>int(-3.9)</code> даёт −3. Дробная часть отбрасывается в сторону нуля. В строке <code>'3.9'</code> есть точка, поэтому сначала понадобится <code>float()</code>. Обратный путь в текст даёт <code>str(5)</code> → <code>'5'</code>.</p>
-      <p>Чтобы считать с введёнными числами, строку нужно превратить в число:</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <tr><th>Функция</th><th>Делает</th><th>Пример</th></tr>
-        <tr><td><code>int()</code></td><td>в целое число</td><td><code>int('14')</code> → 14</td></tr>
-        <tr><td><code>float()</code></td><td>в дробное число</td><td><code>float('2.5')</code> → 2.5</td></tr>
-        <tr><td><code>str()</code></td><td>в строку</td><td><code>str(14)</code> → '14'</td></tr>
-      </table></div>
+      <h3><span class="n">8</span>Как получить целое число через int()</h3>
+      <p>К цене тура нужно прибавить стоимость дополнительных услуг. Если ввести 300, <code>input()</code> вернёт строку <code>'300'</code>. Python не сможет прибавить её к числу 2500. Сначала получи из строки целое число.</p>
       <div class="cb"><pre>
-age = input('Сколько тебе лет? ')
-age = int(age)
-print('Через 5 лет тебе будет', age + 5)
-</pre><div class="out">Сколько тебе лет? 14
-Через 5 лет тебе будет 19</div></div>
-      <div class="note tip"><b class="t">Лайфхак</b>Первые две строки можно объединить в одну: <code>age = int(input('Сколько тебе лет? '))</code>. Сначала выполняется <code>input</code>, его результат сразу попадает в <code>int</code>.</div>
-      <p><code>str()</code> нужна, чтобы склеить текст с числом через <code>+</code>: <code>'Мне ' + str(14) + ' лет'</code>. Но проще передать их в <code>print</code> через запятую.</p>
+extra = input('Стоимость услуг: ')
+extra = int(extra)
+total = 2500 + extra
+print('Итого:', total)
+</pre><div class="out">Стоимость услуг: 300
+Итого: 2800</div></div>
+      <p>На второй строке <code>int()</code> получает текст из <code>extra</code> и возвращает целое число. Теперь под тем же именем хранится число. Введи только цифры суммы, без слова «рублей».</p>
+      <div class="note tip"><b class="t">Те же действия короче</b>В записи <code>extra = int(input('Стоимость услуг: '))</code> сначала выполняется ввод, затем преобразование. Фамилию и страну оставь строками. Обратное преобразование числа в текст с помощью <code>str()</code> понадобится при работе со строками.</div>
+      <p>В <code>int('12')</code> кавычки показывают, что на входе текст. Результат — число <code>12</code>. Если ввести <code>12 руб</code> или <code>3.5</code>, строка не обозначает целое число. Возникнет <a href="#fix-value">ValueError</a>.</p>
+      <details><summary>Когда оставить текст, а когда получить число?</summary>
+        <p>С именем, городом или номером билета вычислений обычно нет. Их можно оставить как есть. Чтобы прибавлять цены или вычитать бонусы, преобразуй каждый числовой ввод отдельно.</p>
+        <div class="cb"><pre>a = int(input())
+b = int(input())
+print(a + b)</pre><div class="out">7</div></div>
+        <p>Для этого примера введены <code>3</code> и <code>4</code> на разных строках. Убери оба вызова <code>int</code>, и получится <code>34</code>. Между строками знак <code>+</code> соединяет символы.</p>
+      </details>
     </div>
 
     <div class="wide" id="ch2-addition" data-old="ch2-part-11" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Почему 3 + 4 = 34</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Почему вместо 7 получается 34</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -219,7 +221,7 @@ print('Через 5 лет тебе будет', age + 5)
 
     <div class="card wide" id="ch2-practice" data-old="ch2-attempt" data-s>
       <h3>Практика. Билеты на экскурсию</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <p><b>Тренировка по желанию.</b> Предскажи, какие значения получатся после ввода. Сверь расчёт с разбором. Эти упражнения можно разобрать прямо в пособии.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Введи 3. Получиться должно 270. Если видишь много троек, какой тип остался у ввода?</p><div class="cb"><pre>
 count = ___(input('Билетов? '))
@@ -231,25 +233,25 @@ print(count * 90)
 </pre></div></details>
       </div>
       <div class="attempt">
-        <h4>2. Измени пример</h4><p>Запрашивай ещё и цену билета. Цена может быть дробной. Для 2 билетов по 80.5 получится 161.0.</p>
+        <h4>2. Измени пример</h4><p>Спроси ещё и цену билета в целых рублях. Для двух билетов по 80 рублей должно получиться 160.</p>
         <details><summary>Сверить решение шага 2</summary><div class="cb"><pre>
 count = int(input('Билетов? '))
-price = float(input('Цена? '))
+price = int(input('Цена? '))
 print(count * price)
 </pre></div></details>
       </div>
       <div class="attempt">
-        <h4>3. Напиши самостоятельно</h4><p>Узнай у туриста имя и целое число дней. Собери одну строку знаком +. Для Ани и 3 дней выведи «Аня, дней в пути: 3».</p>
+        <h4>3. Напиши самостоятельно</h4><p>Узнай у туриста имя и целое число дней. Выведи имя и число дней на одной строке. Для Ани и 3 дней выведи «Аня, дней в пути: 3».</p>
         <details><summary>Сверить решение шага 3</summary><div class="cb"><pre>
 name = input('Имя? ')
 days = int(input('Дней? '))
-print(name + ', дней в пути: ' + str(days))
+print(name + ',', 'дней в пути:', days)
 </pre></div></details>
       </div>
     </div>
 
     <div class="wide" data-quizset id="ch2-quiz" data-old="ch2-data-quizset" data-s>
-      <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
+      <div class="card" style="margin-bottom:12px"><h3>Самопроверка в пособии</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="c"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 a = 5
@@ -283,10 +285,10 @@ print(int('12') + 3)
       <ul>
         <li>Переменная — имя, за которым хранится значение. Создаётся присваиванием: <code>имя = значение</code>.</li>
         <li>Python сначала считает правую часть, потом кладёт результат в переменную. В переменной хранится значение, а не формула.</li>
-        <li><code>x += 1</code> — коротко от <code>x = x + 1</code>.</li>
+        <li>При повторном присваивании имя получит новое значение. Ранее выполненные вычисления сами не повторятся.</li>
         <li>Имя: буквы, цифры, <code>_</code>, не с цифры, без пробелов. Не используй ключевые слова. Лучше выбрать понятное английское имя.</li>
         <li>Типы: <code>int</code> — целое, <code>float</code> — дробь, <code>str</code> — текст.</li>
-        <li><code>input()</code> всегда возвращает строку. Для целого числа используй <code>int()</code>, для дробного — <code>float()</code>.</li>
+        <li><code>input()</code> всегда возвращает строку. Для расчётов с целыми числами преобразуй введённые цифры с помощью <code>int()</code>.</li>
       </ul>
     </div>
   </div>

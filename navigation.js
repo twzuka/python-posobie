@@ -26,6 +26,7 @@
   let selectedPage = toc;
   let activeId = '';
   let open = false;
+  let pilotCollapsed = true;
 
   function revealCurrent() {
     const active = links.find(link => link.classList.contains('on'));
@@ -56,7 +57,7 @@
   function setOpen(value, restoreFocus = true) {
     open = value && mobile.matches;
     document.body.classList.toggle('menu-open', open);
-    const collapsed = !mobile.matches && get('collapsed',false);
+    const collapsed = !mobile.matches && (pilot.isPilot(selectedPage) ? pilotCollapsed : get('collapsed',false));
     document.body.classList.toggle('collapsed',collapsed);
     toggle.setAttribute('aria-expanded', String(mobile.matches ? open : !collapsed));
     backdrop.hidden = !open;
@@ -76,7 +77,10 @@
   }
 
   toggle.addEventListener('click', () => {
-    if (!mobile.matches) put('collapsed',!document.body.classList.contains('collapsed'));
+    if (!mobile.matches) {
+      if (pilot.isPilot(selectedPage)) pilotCollapsed=!pilotCollapsed;
+      else put('collapsed',!document.body.classList.contains('collapsed'));
+    }
     setOpen(!open);
     revealCurrent();
   });
@@ -136,6 +140,8 @@
     intro.hidden = page !== toc;
     preparePage(page);
     updateSteps(page);
+    pilot.layout(page,path);
+    setOpen(false,false);
     document.querySelector('.reference-nav').hidden=page!==toc&&!page.matches('.reference');
     document.querySelectorAll('.reference-nav a').forEach(a=>{
       if(a.hash==='#'+page.id) a.setAttribute('aria-current','page');
@@ -147,6 +153,12 @@
 
   const aliases = new Map([...document.querySelectorAll('[data-old]')].map(el=>[el.dataset.old,el]));
   document.querySelectorAll('#ch17 [data-s]').forEach((el,i)=>{ if (!el.id) el.id='ch17-part-'+i; });
+  // В прежнем тексте эти термины были ссылками. Сохранённые адреса ведут к тому же разделу.
+  for(const [id,section] of Object.entries({
+    'ch2-hint-words-variable':'ch2-variables','ch2-hint-words-type':'ch2-types','ch2-hint-words-float':'ch2-types','ch2-hint-words-str':'ch2-types',
+    'ch8-hint-words-while':'ch8-choose','ch12-hint-words-library':'ch12-library',
+    'ch14-hint-words-color':'ch14-boat','ch16-hint-words-strip':'ch16-night','ch16-hint-words-write':'ch16-speed'
+  })) aliases.set(id,byId(section));
   const resolve = id => byId(id) || aliases.get(id);
   const line = document.querySelector('.reading-line');
   let explicitStep;
@@ -173,7 +185,7 @@
     const progress=stage?(path.stages.indexOf(stage)+fraction)/path.stages.length:fraction;
     line.style.transform='scaleX('+progress+')';
     if (!stage) return;
-    const top = header.offsetHeight+path.nav.offsetHeight+24;
+    const top = header.offsetHeight+(pilot.isLesson(selectedPage)?0:path.nav.offsetHeight)+24;
     const visible=stage.nodes;
     const chosen=visible.indexOf(explicitStep);
     const rect=explicitStep?.getBoundingClientRect();
@@ -224,6 +236,7 @@
     }
     step ||= selectedPage;
     place = {id:step.id, offset:step.getBoundingClientRect().top};
+    if(pilot.isLesson(selectedPage)) place.view=pilot.capture();
     put('place',place);
   }
   function resumeLink() {
@@ -238,7 +251,7 @@
     const step=resolve(place.id);
     const chapter=step.closest('.sec');
     course.moduleFor(chapter.id);
-    link.textContent='Продолжить · глава '+chapter.dataset.c+' →';
+    link.textContent=chapter.id==='ch17'?'К зимнему проекту →':'Продолжить · глава '+chapter.dataset.c+' →';
     byId('resume').hidden=true;
     byId('last-step').hidden=false;
     byId('last-step').textContent='Место чтения · '+heading(step);
@@ -255,7 +268,7 @@
   function buildIndex() {
     return sections.flatMap(page=>{
       const group=page.dataset.c?'lesson':page.id;
-      const blocks=[...page.querySelectorAll('.sec-head,[data-s]')];
+      const blocks=[...page.querySelectorAll('.sec-head,[data-s],#turtle-paint,#turtle-window,#ch3-strip')];
       return blocks.filter(el=>el.id && !el.matches('[data-quizset],#city-solution,[data-fixes]') &&
         !el.querySelector('[data-fixes]')).map(node=>{
         const copy=node.cloneNode(true);
@@ -266,7 +279,8 @@
         copy.querySelectorAll('.n,.st-code,.back-to-lesson').forEach(el=>el.remove());
         const text=compact(copy.textContent);
         const label=heading(node);
-        return {node,group,label,chapter:page.querySelector('h2').textContent,
+        const prefix=page.dataset.c&&page.id!=='ch17'?'Урок '+page.dataset.c+' · ':'';
+        return {node,group,label,chapter:prefix+page.querySelector('h2').textContent,
           title:normalize(label),text,key:normalize(text)};
       });
     });
@@ -276,12 +290,12 @@
   function updateSearch() {
     clearTimeout(timer);
     clear.hidden=!search.value;
-    const term=normalize(search.value);
+    const term=normalize(search.value.slice(0,400));
     results.replaceChildren();
     if (!term) {
       status.textContent='Быстрый переход';
-      const targets={lesson:['ch1','ch8-range','ch14-start'],words:['words','words-print','words-find'],fix:['fix','fix-zero','fix-pen'],keys:['keys','keys-run','keys-terminal']};
-      for(const id of targets[scope.value]||['words','fix','keys-run','ch8-range','turtle-help']){
+      const targets={lesson:['ch1-print','ch2-input','ch8-range','ch14-start'],words:['words','words-print','words-find'],fix:['fix','fix-zero','fix-pen'],keys:['keys','keys-run','keys-terminal']};
+      for(const id of targets[scope.value]||['ch1-print','ch2-input','ch5-if','ch8-range','ch10-def','turtle-help','fix']){
         const a=document.createElement('a');
         a.href='#'+id;
         a.className='search-result quick';
@@ -290,11 +304,13 @@
       }
       return;
     }
-    index ??= buildIndex();
+    index ??= [...buildIndex(),...platformGuide.entries()];
     const hits=[];
+    const preferred=book.preferredResult(term,scope.value);
     for (const item of index) {
       if (scope.value && item.group!==scope.value) continue;
-      const score=rank(item,term);
+      const score=item.guide&&item.title===term?-100:
+        !item.guide&&item.node.id===preferred?-50:rank(item,term);
       if (isFinite(score)) hits.push({item,score});
     }
     hits.sort((a,b)=>a.score-b.score || (a.item.group==='lesson')-(b.item.group==='lesson'));
@@ -305,11 +321,12 @@
       for(const {item} of hits.slice(shown,shown+24)) {
         const a=document.createElement('a');
         a.href='#'+item.node.id;
+        if(item.guide)a.dataset.taskGuide=item.guide;
         a.className='search-result';
         const title=document.createElement('h3'), context=document.createElement('p'), origin=document.createElement('span');
         handbookSearch.emphasize(title,item.label,term);
         origin.textContent=item.chapter;
-        const snippet=item.text.replace(item.label,'').trim();
+        const snippet=(!item.guide&&topicNotes[item.node.id]?.[2]) || item.text.replace(item.label,'').replace(/^[\s·]+/,'').trim();
         handbookSearch.emphasize(context,snippet,term,true);
         a.append(origin,title,context);
         chunk.append(a);
@@ -334,6 +351,7 @@
     search.select();
   }
   document.querySelector('.open-search').onclick=find;
+  byId('find-topic').onclick=()=>{scope.value='';find()};
   byId('close-search').onclick=()=>dialog.close();
   search.oninput=()=>{clearTimeout(timer);timer=setTimeout(updateSearch,80)};
   scope.onchange=updateSearch;
@@ -363,12 +381,13 @@
     const filter=selectedPage.matches('.reference') ?
       [...selectedPage.querySelectorAll('.filters input,.filters select')].map(el=>el.value) : null;
     const state={...history.state,y:scrollY,filter,query:dialog.open?[search.value,scope.value,dialog.scrollTop]:null,
-      focus:document.activeElement.closest('.gloss')?.id};
+      focus:document.activeElement.closest('.gloss')?.id,...pilot.capture()};
     history.replaceState(state,'');
+    return state;
   }
   function focusTarget(target){
-    for(let el=target;el;el=el.parentElement) if(el.tagName==='DETAILS') el.open=true;
-    if (!target.matches('a,button,input,select')) target.tabIndex=-1;
+    for(let el=target;el;el=el.parentElement) if(el.tagName==='DETAILS' && el!==target.closest('summary')?.parentElement) el.open=true;
+    if (!target.matches('a,button,input,select,summary,[tabindex]')) target.tabIndex=-1;
     target.focus({preventScroll:true});
   }
   function display(state) {
@@ -383,23 +402,27 @@
     explicitStep=target.closest("[data-s]");
     showPage(page);
     const stage=path?course.showStage(path,target):null;
+    pilot.restore(target,stage,state);
     if(stage&&!stage.nodes.includes(explicitStep)) explicitStep=null;
     const ref=target.closest('.reference article');
-    const focus=byId(state?.focus)||target;
-    if(state?.y==null) {
-      target.querySelector(':scope > .theory, :scope > .case-body')?.setAttribute('open','');
+    const focus=byId(state?.focus)||(state?.guide&&pilot.guideTarget(stage,state.guide))||target;
+    if(state?.y==null && !state?.panels && !state?.guide) {
+      target.querySelector(':scope > .theory, :scope > .case-body, :scope > .practice-more')?.setAttribute('open','');
     }
     document.querySelector('.back-to-lesson')?.remove();
+    document.querySelector('.py-guide-note')?.remove();
     if (ref && state?.back) {
       const back=document.createElement('button');
       back.className='btn back-to-lesson';
-      back.textContent='← Вернуться к тексту';
+      back.textContent=state.first?'← Вернуться к заданию':state.start?'← Вернуться на главную':'← Вернуться к тексту';
       back.onclick=()=>history.back();
       ref.prepend(back);
     }
     if(id || state?.focus) focusTarget(focus);
-    if (state?.y!=null) window.scrollTo(0,state.y);
+    if (state?.width && state.width!==innerWidth && focus.checkVisibility()) focus.scrollIntoView({block:'center'});
+    else if (state?.y!=null) window.scrollTo(0,state.y);
     else if (state?.offset!=null) window.scrollBy(0,target.getBoundingClientRect().top-state.offset);
+    else if(state?.guide&&focus!==target)focus.scrollIntoView({block:'start'});
     else if(target===page||target===stage?.node||target===page.querySelector(':scope > .sec-head')) window.scrollTo(0,0);
     else target.scrollIntoView({block:'start',behavior:'instant'});
     paintLine();
@@ -409,15 +432,16 @@
       dialog.scrollTop=state.query[2];
     }
   }
-  function go(id,resume=false){
+  function go(id,resume=false,guide=false){
     const target=resolve(id);
     if(!target) return;
     if(target===main){focusTarget(main);return}
     remember();
     snapshot();
-    const state={back:!!(target.closest('.reference article') && selectedPage.dataset.c && !dialog.open)};
-    if(resume) state.offset=place.offset;
-    if(location.hash!=='#'+id || dialog.open) history.pushState(state,'','#'+id);
+    const state={back:!!(target.closest('.reference article') && (selectedPage.dataset.c || selectedPage===toc) && !dialog.open),
+      first:pilot.isLesson(selectedPage),start:selectedPage===toc,guide};
+    if(resume) Object.assign(state,place.view,{offset:place.offset});
+    if(location.hash!=='#'+id || dialog.open || guide || history.state?.guide || document.activeElement.closest('.task-ref')) history.pushState(state,'','#'+id);
     else history.replaceState(state,'');
     display(state);
   }
@@ -425,11 +449,27 @@
     const a=event.target.closest('a[href^="#"]');
     if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     event.preventDefault();
-    go(a.hash.slice(1),a.id==='place');
+    const dest=a.hash.slice(1);
+    go(dest,a.id==='place',a.hasAttribute('data-task-guide')?(a.dataset.taskGuide||dest):false);
   });
   window.addEventListener('popstate',event=>display(event.state));
   main.addEventListener('toggle',()=>{if(path)paintLine()},true);
-  window.addEventListener('pagehide',()=>{remember();snapshot()});
+  // Chrome может зафиксировать history.state до pagehide. Сохраняем последний
+  // снимок вкладки отдельно только для перезагрузки этой же страницы урока.
+  const reloadKey='py-first-reload';
+  window.addEventListener('pagehide',()=>{
+    remember();
+    const state=snapshot();
+    if (pilot.isLesson(selectedPage)) {
+      try {sessionStorage.setItem(reloadKey,JSON.stringify({hash:location.hash,state}))} catch {}
+    }
+  });
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(reloadKey));
+    sessionStorage.removeItem(reloadKey);
+    if (saved?.hash===location.hash && performance.getEntriesByType('navigation')[0]?.type==='reload')
+      history.replaceState(saved.state,'');
+  } catch {}
   document.body.classList.add('nav-ready');
   setOpen(false,false);
   bookmarks();
@@ -438,8 +478,13 @@
   // При прямой ссылке загрузка шрифтов и иллюстраций может изменить высоту предыдущих блоков.
   const initialY=scrollY;
   document.fonts.ready.then(()=>{
+    const view=history.state;
+    if(pilot.isLesson(selectedPage) && view?.width===innerWidth && location.hash===initialHash && Math.abs(scrollY-initialY)<80) {
+      if(view.y!=null)window.scrollTo(0,view.y);
+      else if(view.offset!=null)window.scrollBy(0,resolve(initialHash.slice(1)).getBoundingClientRect().top-view.offset);
+    }
     if (location.hash!==initialHash || !initialHash || Math.abs(scrollY-initialY)>120 || history.state?.y!=null) return;
     const target=resolve(initialHash.slice(1));
-    if(target && target!==selectedPage && target!==path?.activeStage?.node && target!==selectedPage.querySelector(':scope > .sec-head')) target.scrollIntoView({block:'start'});
+    if(!view?.guide && target && target!==selectedPage && target!==path?.activeStage?.node && target!==selectedPage.querySelector(':scope > .sec-head')) target.scrollIntoView({block:'start'});
   });
 })();

@@ -2,7 +2,7 @@ document.write(String.raw`
 <section class="sec" id="ch6" data-c="6">
   <div class="sec-head" id="ch6-part-0">
     <div class="sec-num">06</div>
-    <div><span class="code">Глава 06</span><h2>Сложные условия: вложенный if и elif</h2><p>Что делать, когда вариантов больше двух: условие внутри условия и цепочка if – elif – else.</p></div>
+    <div><span class="code">Глава 06</span><h2>Вложенный условный оператор</h2><p>Что делать, когда вариантов больше двух: условие внутри условия и цепочка if – elif – else.</p></div>
   </div>
   <ul class="goals nos">
     <li>писать if внутри if</li>
@@ -56,7 +56,8 @@ if category == 'хлеб':
         print('Батон №1')
 </pre></div>
       <p>В нашем примере внутренний <code>if</code> получает <b>ещё 4 пробела</b>, всего 8.</p>
-      <div class="note tip"><b class="t">Лайфхак</b>Следи за отступами: по ним видно, какой <code>else</code> к какому <code>if</code> относится. <code>else</code> всегда стоит ровно под своим <code>if</code>.</div>
+      <div class="note tip"><b class="t">К какому if относится else?</b>Следи за отступами: по ним видно, какой <code>else</code> к какому <code>if</code> относится. <code>else</code> всегда стоит ровно под своим <code>if</code>.</div>
+      <p><b>К какому if относится else?</b> Найди у <code>else</code> и <code>if</code> одинаковый отступ. Когда выбрано молоко, Python заходит в его ветку. Ответ «фермерское» даёт «Луговое». При другом пожелании сработает внутренний <code>else</code>. Для хлеба эта пара команд целиком пропускается.</p>
     </div>
 
     <div class="card" id="ch6-order" data-old="ch6-part-3" data-s>
@@ -98,10 +99,12 @@ else:
         <li>Остальные ветки <b>пропускает</b>, даже если они тоже верны.</li>
         <li>Если ни одно не подошло — выполняется <code>else</code>. Его можно и не писать.</li>
       </ol>
+      <p>При вводе <code>обед</code> проверка на завтрак ложна. Следующая проверка верна, поэтому программа напечатает <code>Суп</code>. Переходить к ужину и перекусу ей уже не нужно.</p>
+      <p>Если второй вопрос имеет смысл только после ответа на первый, пригодится <a href="#ch6-nested">вложенный if</a>. Если надо выбрать один ответ из нескольких, удобна цепочка <code>elif</code>.</p>
     </div>
 
     <div class="card" id="ch6-priority" data-old="ch6-part-5" data-s>
-      <h3><span class="n">5</span>Порядок в elif: от строгого к мягкому</h3>
+      <h3><span class="n">5</span>Как расставить пересекающиеся условия</h3>
       <p>Оценка по баллам. Найди ошибку:</p>
       <div class="cb"><pre>
 score = int(input('Баллы: '))
@@ -111,7 +114,7 @@ elif score >= 90:
     print('Отлично')
 </pre></div>
       <p>При 95 баллах напечатается «Нормально»: условие <code>95 &gt;= 50</code> верно, и до проверки <code>&gt;= 90</code> дело не дойдёт.</p>
-      <div class="note warn"><b class="t">Правило</b>В цепочке с <code>&gt;=</code> начинай с самого большого порога: сначала 90, потом 70, потом 50.</div>
+      <div class="note warn"><b class="t">В каком порядке проверять границы?</b>В цепочке с <code>&gt;=</code> начинай с самого большого порога: сначала 90, потом 70, потом 50.</div>
     </div>
 
     <div class="card" id="ch6-choice" data-old="ch6-part-6" data-s>
@@ -138,7 +141,7 @@ elif x > 0:
 
     <div class="wide" id="ch6-trace" data-old="ch6-stepper" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Цепочка elif по шагам</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Цепочка elif по шагам</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -162,7 +165,7 @@ elif x > 0:
 
     <div class="wide" id="ch6-levels" data-old="ch6-part-8" data-s>
       <div class="stepper">
-        <div class="st-top"><h3>Вложенный if по шагам</h3><span class="st-badge">Запусти по шагам</span></div>
+        <div class="st-top"><h3>Вложенный if по шагам</h3><span class="st-badge">Разбор по шагам</span></div>
         <div class="st-body">
           <div class="st-code"></div>
           <div class="st-side">
@@ -221,7 +224,7 @@ if price &gt;= 500:
 
     <div class="card wide" id="ch6-practice" data-old="ch6-attempt" data-s>
       <h3>Практика. Одна рекомендация покупателю</h3>
-      <p>Сначала предскажи ответ на бумаге. Затем набери код в редакторе, запусти и сравни с прогнозом. Если ответ другой, найди первую строку, где изменилось значение.</p>
+      <p><b>Тренировка по желанию.</b> Проследи путь для каждого набора данных. Проверь, сколько рекомендаций получит покупатель. Эти упражнения можно разобрать прямо в пособии.</p>
       <div class="attempt">
         <h4>1. Заполни пропуск</h4><p>Нужен ровно один приз. Проверь 499 → открытка, 500 → чай, 900 → набор.</p><div class="cb"><pre>
 price = int(input('Сумма: '))
@@ -272,7 +275,7 @@ else:
     </div>
 
     <div class="wide" data-quizset id="ch6-quiz" data-old="ch6-data-quizset" data-s>
-      <div class="card" style="margin-bottom:12px"><h3>Проверь себя</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
+      <div class="card" style="margin-bottom:12px"><h3>Самопроверка в пособии</h3><div class="score"><span></span><div class="bar-p"><i></i></div><button class="btn again" type="button">Пройти заново</button></div></div>
       <div class="grid">
         <div class="quiz" data-answer="b"><p class="q">Что напечатает программа?</p><div class="cb"><pre>
 t = 15

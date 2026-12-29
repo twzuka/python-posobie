@@ -35,7 +35,7 @@ function preparePage(page) {
     if (!name) {
       label.textContent=pre.parentElement.dataset.label || (page.id==='ch17'?'Python':
         pre.closest('.attempt') && !pre.closest('details')?'С пропуском':
-        pre.closest('.quiz')?'Вопрос · возможна ошибка':'Файл .py');
+        pre.closest('.quiz')?'Вопрос · возможна ошибка':'Пример кода');
     }
     if (pre.closest('[data-read-only]')) {
       label.textContent='Ошибка · без запуска';
@@ -178,7 +178,7 @@ try {
 } catch {} // В приватном режиме хранилище может быть недоступно.
 function paintDone(){
   const d=getDone();
-  const chapters=[...document.querySelectorAll('.chapter-list a[data-ch]')];
+  const chapters=[...document.querySelectorAll('.chapter-list a[data-ch]:not([data-bonus])')];
   const next=chapters.find(a=>!d.includes(a.dataset.ch));
   const meter=document.getElementById('course-progress');
   meter.max=chapters.length;
@@ -191,8 +191,8 @@ function paintDone(){
     if(!read) a.querySelector('.read-label')?.remove();
   });
   const resume=document.getElementById('resume');
-  resume.href=next?next.hash:'#ch17';
-  resume.textContent=!next?'Вернуться к проекту →':meter.value?'Дальше · глава '+next.dataset.ch+' →':'Начать с первой главы →';
+  resume.href=next?next.hash:'#chproject';
+  resume.textContent=!next?'Вернуться к проекту →':meter.value?'Дальше · глава '+(next.dataset.ch==='project'?17:next.dataset.ch)+' →':'Начать с первой главы →';
   document.querySelectorAll('.chapter-list a[data-ch]').forEach(a=>a.classList.toggle('done',d.includes(a.dataset.ch)));
   document.querySelectorAll('.donebtn').forEach(b=>{const on=d.includes(b.dataset.ch);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.textContent=b.dataset.ch==='17'?(on?'✓ Глава пройдена':'Отметить главу пройденной'):(on?'✓ Прочитано':'Отметить прочитанной')});
 }
