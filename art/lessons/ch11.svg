@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Дистанция и время позволяют вычислить скорость.</title>
+  <rect x="25" y="67" width="273" height="84" rx="18" fill="#FF927B" />
+  <path d="M35 90H286M35 125H286" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  <rect x="215" y="55" width="13" height="108" rx="1" fill="#FFFFFF" />
+  <rect x="229" y="55" width="13" height="108" rx="1" fill="#FFFFFF" />
+  <rect x="215" y="55.0" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="62.65" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="215" y="70.3" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="77.95" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="215" y="85.6" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="93.25" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="215" y="100.9" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="108.55000000000001" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="215" y="116.2" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="123.85000000000001" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="215" y="131.5" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="139.15" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="215" y="146.8" width="13" height="8" rx="0" fill="#9F3F00" />
+  <rect x="228" y="154.45" width="13" height="8" rx="0" fill="#9F3F00" />
+  <g transform="translate(91 96) rotate(0) scale(1)">
+    <rect x="-14" y="-86" width="28" height="26" rx="5" fill="#E3710C" />
+    <g transform="translate(44 -53) rotate(38) scale(1)">
+      <rect x="-11" y="-17" width="22" height="20" rx="5" fill="#E3710C" />
+    </g>
+    <circle cx="0" cy="5" r="68" fill="#E3710C" />
+    <circle cx="0" cy="0" r="68" fill="#FFCB47" />
+    <circle cx="0" cy="0" r="56" fill="#FFFFFF" />
+    <g transform="translate(0 0) rotate(0) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(30) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(60) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(90) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(120) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(150) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(180) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(210) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(240) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(270) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(300) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(330) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <path d="M0-37V0L19 15" stroke="#7141D8" stroke-width="6" fill="none" />
+    <circle cx="0" cy="0" r="6" fill="#4D27AB" />
+  </g>
+</svg>

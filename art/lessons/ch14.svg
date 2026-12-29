@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Два иллюминатора с одинаковым радиусом.</title>
+  <rect x="98" y="23" width="29" height="62" rx="4" fill="#FB5663" />
+  <rect x="160" y="23" width="29" height="62" rx="4" fill="#FB5663" />
+  <rect x="92" y="22" width="41" height="13" rx="3" fill="#21409C" />
+  <rect x="154" y="22" width="41" height="13" rx="3" fill="#21409C" />
+  <rect x="72" y="53" width="175" height="53" rx="11" fill="#FFFFFF" />
+  <rect x="89" y="63" width="21" height="18" rx="4" fill="#78A6FF" />
+  <rect x="119" y="63" width="21" height="18" rx="4" fill="#78A6FF" />
+  <rect x="149" y="63" width="21" height="18" rx="4" fill="#78A6FF" />
+  <rect x="179" y="63" width="21" height="18" rx="4" fill="#78A6FF" />
+  <rect x="209" y="63" width="21" height="18" rx="4" fill="#78A6FF" />
+  <path d="M20 90H305L279 136Q268 156 238 156H64Q37 156 31 133Z" fill="#2F60DB" />
+  <path d="M31 91H298" stroke="#21409C" stroke-width="8" fill="none" />
+  <circle cx="106" cy="124" r="20" fill="#FFD700" stroke="#000080" stroke-width="4" />
+  <path d="M99 120l5-5" stroke="#FFF2C9" stroke-width="5" fill="none" />
+  <circle cx="206" cy="124" r="20" fill="#FFD700" stroke="#000080" stroke-width="4" />
+  <path d="M199 120l5-5" stroke="#FFF2C9" stroke-width="5" fill="none" />
+  <path d="M20 165q20-14 40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#0DBF99" stroke-width="8" fill="none" />
+</svg>

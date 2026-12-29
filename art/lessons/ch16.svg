@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>На границе 60 круг ещё зелёный.</title>
+  <path d="M62 140A98 98 0 1 1 258 140" stroke="#FFFFFF" stroke-width="38" fill="none" />
+  <path d="M62 140A98 98 0 0 1 240.6 84.3" stroke="#0DBF99" stroke-width="24" fill="none" />
+  <path d="M245.4 91.9A98 98 0 0 1 258 140" stroke="#FB5663" stroke-width="24" fill="none" />
+  <g transform="translate(160 140) rotate(-90) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <g transform="translate(160 140) rotate(-60) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <g transform="translate(160 140) rotate(-30) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <g transform="translate(160 140) rotate(0) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <g transform="translate(160 140) rotate(30) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <g transform="translate(160 140) rotate(60) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <g transform="translate(160 140) rotate(90) scale(1)">
+    <path d="M0-96V-85" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+  <path d="M154 132 231 89 166 148Z" fill="#2B5FDE" />
+  <circle cx="160" cy="140" r="13" fill="#21409C" />
+  <circle cx="160" cy="140" r="6" fill="#78A6FF" />
+  <text x="116" y="170" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="32" font-weight="700" fill="#1D4699">60</text>
+  <circle cx="197" cy="159" r="15" fill="#008000" stroke="#FFFFFF" stroke-width="3" />
+</svg>

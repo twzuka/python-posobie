@@ -1,0 +1,246 @@
+'use strict';
+// Компоненты проверяем в настоящем Chromium. Установка браузера не выполняется.
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright-core');
+const axe = require('axe-core');
+const pins = require('./pins.json');
+const {serve,ready,addresses} = require('./routes.cjs');
+const all = process.argv.includes('--all');
+const desktop = {width:1366,height:768};
+const mobile = {width:390,height:844};
+
+async function access(p) {
+  const errors = await p.evaluate(async()=>{
+    const result=await axe.run(document,{preload:false, resultTypes:['violations'],
+      runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+    return result.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]);
+  });
+  assert.deepEqual(errors,[],p.url()+' '+JSON.stringify(errors));
+}
+
+async function journey(ctx,url) {
+  const p=await ctx.newPage();
+  const open=async id=>{await p.goto(url+'#'+id);await ready(p)};
+  const active=()=>p.evaluate(()=>document.querySelector('#toc [aria-current="location"]')?.hash);
+  const find=async query=>{
+    await p.keyboard.press('Control+k');
+    await p.fill('#query',query);
+    await p.keyboard.press('Enter');
+    await ready(p);
+  };
+  await open('home');
+  await p.addScriptTag({content:axe.source});
+  await access(p);
+  await p.click('.start');
+  await ready(p);
+  assert.equal(await p.locator('article').getAttribute('id'),'ch1');
+  await p.click('.theme');
+  await ready(p);
+  assert.equal(await p.getAttribute('html','data-theme'),'dark');
+  await access(p);
+  // Не заменяем содержимое системного буфера во время тестов.
+  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{
+    value:{writeText:async text=>{window.copied=text}}
+  }));
+  await p.locator('.copy-code').first().click();
+  assert.equal(await p.evaluate(()=>window.copied),await p.locator('.source code').first().textContent());
+  await find('как повторить 5 раз');
+  assert.equal(await active(),'#ch8-range');
+  await open('ch2');
+  await p.evaluate(()=>document.getElementById('ch2-convert').scrollIntoView());
+  await p.waitForFunction(()=>history.state?.section==='ch2-convert');
+  const y=await p.evaluate(()=>scrollY);
+  await p.goBack(); await ready(p);
+  await p.goForward(); await ready(p);
+  assert.equal(await active(),'#ch2-convert');
+  await p.reload(); await ready(p);
+  assert.ok(Math.abs(await p.evaluate(()=>scrollY)-y)<2);
+  assert.equal(await p.getAttribute('html','data-theme'),'dark');
+  for (const [id,from,to] of [['m5u1-race',desktop,mobile],['ch8-range',mobile,desktop],
+                              ['ch3-errors',desktop,desktop]]) {
+    await p.setViewportSize(from); await open(id);
+    await find('словарь');
+    await p.setViewportSize(to); await ready(p);
+    await p.click('.back-reading');
+    await p.waitForURL(u=>u.hash==='#'+id);
+    await ready(p);
+    assert.equal(await active(),'#'+id);
+    const top=await p.locator('#'+id).evaluate(el=>el.getBoundingClientRect().top);
+    assert.ok(top>=50 && top<to.height, id+' y='+top);
+  }
+  await open('m5u1-race');
+  for (const size of [mobile,{width:844,height:390},desktop]) {
+    await p.evaluate(()=>document.getElementById('m5u1-race').scrollIntoView());
+    await ready(p);
+    const {width,height}=p.viewportSize();
+    await p.mouse.move(width*.68,height*.55);
+    await p.mouse.wheel(0,width===1366?320:185);
+    await p.waitForFunction(()=>document.getElementById('m5u1-race').getBoundingClientRect().top<-80);
+    await ready(p);
+    const before=await p.locator('#m5u1-race').evaluate(el=>el.getBoundingClientRect().top);
+    await p.setViewportSize(size);
+    await ready(p);
+    await ready(p);
+    const after=await p.locator('#m5u1-race').evaluate(el=>el.getBoundingClientRect().top);
+    assert.ok(Math.abs(after-before)<20, 'reflow '+size.width+' — '+before+' → '+after);
+    const read=()=>p.locator('#m5u1-race').evaluate(el=>{
+      const box=el.closest('section').getBoundingClientRect();
+      return box.top<=175&&box.bottom>175&&localStorage.getItem('python-book:place')===el.id;
+    });
+    assert.ok(await read(),'rotation '+size.width);
+    await find('словарь'); await p.click('.back-reading');
+    await p.waitForURL(u=>u.hash==='#m5u1-race'); await ready(p);
+    assert.ok(await read(),'return '+size.width);
+  }
+  await open('city-objects');
+  for(const i of [0,1]) await p.locator('#city-module .win-city-object summary').nth(i).click();
+  await p.click('#toc a[href="#city-main"]'); await ready(p);
+  await p.evaluate(()=>scrollBy(0,185)); await ready(p);
+  const winterTop=()=>p.locator('#city-main').evaluate(el=>el.getBoundingClientRect().top);
+  const original=await winterTop();
+  await find('словарь'); await p.click('.back-reading');
+  await p.waitForURL(u=>u.hash==='#city-main'); await ready(p);
+  assert.ok(Math.abs(await winterTop()-original)<2);
+  assert.equal(await p.locator('#city-module .win-city-object[open]').count(),2);
+  await p.setViewportSize({width:320,height:640});
+  await open('m5u1%2Frace');
+  await p.click('.button-menu');
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(()=>document.activeElement.matches('.button-menu'));
+  const panel=p.locator('#example-51-race');
+  const demo=panel.locator('.bd-demo');
+  const start=await demo.innerText();
+  await panel.locator('.bd-step').press('Enter');
+  assert.notEqual(await demo.innerText(),start);
+  assert.equal(await panel.locator('.code-line.live').count(),1);
+  await panel.locator('.bd-reset').press('Enter');
+  assert.equal(await demo.innerText(),start);
+  await open('ch17');
+  await p.locator('.win-city-buttons button').first().click();
+  assert.match(await p.getAttribute('.win-city-example img','src'),/sky\.png$/);
+  await p.locator('.win-city-buttons button').last().click();
+  assert.match(await p.getAttribute('.win-city-example img','src'),/city\.png$/);
+  await p.close();
+}
+
+async function inputs(ctx,url) {
+  const p=await ctx.newPage();
+  await p.goto(url);
+  const noise='<b data-noise="1">?</b>';
+  for (const q of [noise,'__proto__','%E0%A4%A','x'.repeat(9000)]) {
+    await p.goto(url+'#'+encodeURIComponent(q));
+    await ready(p);
+    assert.equal(await p.locator('.missing').count(),1);
+    assert.equal(await p.locator('[data-noise]').count(),0);
+  }
+  await p.evaluate(noise=>{
+    localStorage.setItem('python-book:place',noise);
+    localStorage.setItem('python-book:theme','blue');
+    localStorage.setItem('py-place',JSON.stringify({id:'m5u1/race'}));
+    localStorage.setItem('py-stars',JSON.stringify([{toString:1},noise,'ch17','winter']));
+  },noise);
+  await p.goto(url+'#saved'); await p.reload(); await ready(p);
+  assert.equal(await p.getAttribute('.resume','href'),'#m5u1-race');
+  assert.equal(await p.locator('.old-links a').count(),1);
+  assert.equal(await p.getAttribute('html','data-theme'),'light');
+  await p.click('.open-search');
+  for (const [q,expected] of [
+    ['модуль 5','module5'],['М5У1','m5u1'],['степень','ch1-math'],
+    ['почему не работает Print','fix-print'],['как повторить 5 раз','ch8-range'],
+    ["print(randint(1, 6)) NameError: name 'randint' is not defined",'fix-randint'],
+    ['x'.repeat(10000)+" NameError: name 'randint' is not defined",'fix-randint']
+  ]) {
+    await p.fill('#query',q);
+    assert.equal(await p.locator('#results a').first().getAttribute('href'),'#'+expected);
+  }
+  await p.fill('#query',noise);
+  assert.equal(await p.locator('[data-noise]').count(),0);
+  await p.evaluate(()=>localStorage.setItem('py-stars','{bad'));
+  await p.reload(); await ready(p);
+  assert.equal(await p.locator('.old-links a').count(),0);
+  await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{
+    get(){throw new DOMException('Blocked','SecurityError')}
+  }));
+  await p.goto(url+'#ch5-if'); await p.reload(); await ready(p);
+  await p.click('.theme'); await ready(p);
+  assert.equal(await p.getAttribute('html','data-theme'),'dark');
+  assert.equal(await p.locator('article').getAttribute('id'),'ch5');
+  await p.close();
+}
+
+async function pages(ctx,url) {
+  const p=await ctx.newPage();
+  await p.goto(url);
+  const stats=await p.evaluate(known=>{
+    const {owners,aliases}=BookData;
+    const ids=[...new Set(Object.values(owners))], links=new Set(), demos=new Set();
+    const errors=[];
+    for(const id of ids) {
+      const anchor=document.createElement('a');
+      anchor.href='#'+id;
+      document.body.append(anchor); anchor.click(); anchor.remove();
+      if(document.querySelector('article')?.id!==id || document.querySelectorAll('h1').length!==1)
+        errors.push(id);
+      const keys=Array.from(document.querySelectorAll('[id]'),el=>el.id);
+      if(new Set(keys).size!==keys.length) errors.push(id+' duplicate');
+      for(const a of document.querySelectorAll('a')) {
+        const key=a.getAttribute('href');
+        if(key==='#text') continue;
+        if(key.startsWith('#')) {
+          const value=decodeURIComponent(key.slice(1));
+          if(!Object.hasOwn(owners,value) && !Object.hasOwn(aliases,value)) errors.push(key);
+          links.add(key);
+        } else if(id!=='ch17'||!key.startsWith('https://docs.google.com/document/')) errors.push(key);
+      }
+      for(const el of document.querySelectorAll('.demo-host,.limit')) {
+        const name=el.closest('.example').id.slice(8);
+        if(!known.includes(name)||!el.children.length) errors.push(name);
+        demos.add(name);
+      }
+    }
+    return {pages:ids.length,links:links.size,demos:demos.size,errors};
+  },Object.keys(pins.examples));
+  assert.deepEqual(stats.errors,[]);
+  assert.ok(stats.pages>=33 && stats.demos>=14);
+  console.log(url.split(':')[0], stats);
+  await p.close();
+}
+
+async function check(browser,url) {
+  const ctx=await browser.newContext({viewport:desktop,locale:'ru-RU',colorScheme:'light',
+    reducedMotion:'reduce',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(7000);
+  const base=new URL('.',url).href, issues=[];
+  const local=s=>s.startsWith(base)||s.startsWith('data:');
+  await ctx.route('**/*',r=>local(r.request().url())?r.continue():r.abort());
+  ctx.on('request',r=>{if(!local(r.url()))issues.push('external '+r.url())});
+  ctx.on('response',r=>{if(r.status()>=400)issues.push(r.status()+' '+r.url())});
+  ctx.on('requestfailed',r=>{
+    if(r.failure()?.errorText!=='net::ERR_ABORTED') issues.push('request '+r.url());
+  });
+  ctx.on('weberror',e=>issues.push(e.error().stack));
+  ctx.on('console',m=>{if(m.type()==='error')issues.push(m.text().slice(0,240))});
+  try {
+    await journey(ctx,url);
+    await inputs(ctx,url);
+    await pages(ctx,url);
+    assert.deepEqual(issues,[]);
+    await addresses(ctx,url,all);
+    assert.deepEqual(issues,[]);
+  } finally {
+    await ctx.close();
+  }
+}
+
+serve(async(local,subpath)=>{
+  const options=process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:
+    {channel:process.env.BROWSER_CHANNEL||'chrome'};
+  const browser=await chromium.launch({...options,headless:true});
+  try {
+    console.log('Chromium',browser.version(),'axe-core',axe.version);
+    await check(browser,local);
+    await check(browser,subpath);
+  } finally {
+    await browser.close();
+  }
+}).catch(e=>{console.error(e);process.exitCode=1});

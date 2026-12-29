@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 370" width="552" height="370" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Одна проверка числа гостей</title>
+  <rect x="224.0" y="4" width="104" height="35" rx="18" fill="#F0E9FF" stroke="#4D27AB" stroke-width="2" />
+  <text x="276.0" y="28" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#4D27AB">Начало</text>
+  <path d="M276.0 40V56" stroke="#5A607B" stroke-width="2.5" fill="none" />
+  <g transform="translate(276.0 64) rotate(0) scale(1)">
+    <path d="M0 0L-5-10H5Z" fill="#5A607B" />
+  </g>
+  <path d="M192.0 65h184l-16 40h-184Z" fill="#DEECFF" />
+  <path d="M192.0 65h184l-16 40h-184Z" stroke="#21409C" stroke-width="2" fill="none" />
+  <text x="276.0" y="91" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#21409C">Число гостей</text>
+  <path d="M276.0 106V121" stroke="#5A607B" stroke-width="2.5" fill="none" />
+  <g transform="translate(276.0 129) rotate(0) scale(1)">
+    <path d="M0 0L-5-10H5Z" fill="#5A607B" />
+  </g>
+  <path d="M276.0 130l146.26 44 -146.26 44 -146.26 -44Z" stroke="#9F3F00" stroke-width="2" fill="#FFF2C9" />
+  <text x="276.0" y="180" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#9F3F00">Гостей ≤ 8?</text>
+  <path d="M129.74 174H57V215H130V224" stroke="#007661" stroke-width="2.5" fill="none" />
+  <g transform="translate(130 233) rotate(0) scale(1)">
+    <path d="M0 0L-5-10H5Z" fill="#007661" />
+  </g>
+  <text x="93" y="206" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#007661">Да · 8</text>
+  <path d="M36.0 234H234.0l-10 47H26.0Z" stroke="#007661" stroke-width="2" fill="#BBF7E8" />
+  <text x="130" y="264" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#007661">Мест хватает</text>
+  <path d="M130 282V300H276.0" stroke="#5A607B" stroke-width="2.5" fill="none" />
+  <path d="M422.26 174H495V215H422V224" stroke="#4D27AB" stroke-width="2.5" fill="none" />
+  <g transform="translate(422 233) rotate(0) scale(1)">
+    <path d="M0 0L-5-10H5Z" fill="#4D27AB" />
+  </g>
+  <text x="459" y="206" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#4D27AB">Нет · 9</text>
+  <path d="M328.0 234H526.0l-10 47H318.0Z" stroke="#4D27AB" stroke-width="2" fill="#F0E9FF" />
+  <text x="422" y="264" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#4D27AB">Другой сеанс</text>
+  <path d="M422 282V300H276.0" stroke="#5A607B" stroke-width="2.5" fill="none" />
+  <circle cx="276.0" cy="300" r="4" fill="#5A607B" />
+  <path d="M276.0 300V308" stroke="#5A607B" stroke-width="2.5" fill="none" />
+  <g transform="translate(276.0 316) rotate(0) scale(1)">
+    <path d="M0 0L-5-10H5Z" fill="#5A607B" />
+  </g>
+  <rect x="226.0" y="317" width="100" height="34" rx="17" fill="#F0E9FF" stroke="#4D27AB" stroke-width="2" />
+  <text x="276.0" y="340" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="19" font-weight="650" fill="#4D27AB">Конец</text>
+</svg>

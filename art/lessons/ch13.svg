@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Файлы desk.py и gallery.py лежат рядом.</title>
+  <g transform="translate(10 33) rotate(-3) scale(1)">
+    <path d="M13 0H100L138 38V121Q138 135 124 135H14Q0 135 0 121V14Q0 0 13 0" fill="#9870F0" />
+    <path d="M13-5H100L138 33V116Q138 130 124 130H14Q0 130 0 116V9Q0-5 13-5" fill="#FFFFFF" />
+    <path d="M100-5V22Q100 33 112 33H138Z" fill="#9870F0" />
+    <rect x="17" y="40" width="53" height="8" rx="3" fill="#9870F0" />
+    <rect x="17" y="57" width="86" height="8" rx="3" fill="#DCD0FF" />
+    <text x="69" y="104" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="660" fill="#252947">desk.py</text>
+  </g>
+  <g transform="translate(172 23) rotate(4) scale(1)">
+    <path d="M13 0H100L138 38V121Q138 135 124 135H14Q0 135 0 121V14Q0 0 13 0" fill="#E3710C" />
+    <path d="M13-5H100L138 33V116Q138 130 124 130H14Q0 130 0 116V9Q0-5 13-5" fill="#FFFFFF" />
+    <path d="M100-5V22Q100 33 112 33H138Z" fill="#E3710C" />
+    <rect x="17" y="40" width="53" height="8" rx="3" fill="#E3710C" />
+    <rect x="17" y="57" width="86" height="8" rx="3" fill="#DCD0FF" />
+    <text x="69" y="104" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="660" fill="#252947">gallery.py</text>
+  </g>
+</svg>

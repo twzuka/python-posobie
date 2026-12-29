@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Выбор случайного числа и измерение времени.</title>
+  <g transform="translate(221 100) rotate(0) scale(1.02)">
+    <rect x="-14" y="-86" width="28" height="26" rx="5" fill="#E3710C" />
+    <g transform="translate(44 -53) rotate(38) scale(1)">
+      <rect x="-11" y="-17" width="22" height="20" rx="5" fill="#E3710C" />
+    </g>
+    <circle cx="0" cy="5" r="68" fill="#E3710C" />
+    <circle cx="0" cy="0" r="68" fill="#FFCB47" />
+    <circle cx="0" cy="0" r="56" fill="#FFFFFF" />
+    <g transform="translate(0 0) rotate(0) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(30) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(60) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(90) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(120) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(150) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(180) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(210) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(240) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(270) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(300) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <g transform="translate(0 0) rotate(330) scale(1)">
+      <path d="M0-46v5" stroke="#9F3F00" stroke-width="3" fill="none" />
+    </g>
+    <path d="M0-37V0L19 15" stroke="#7141D8" stroke-width="6" fill="none" />
+    <circle cx="0" cy="0" r="6" fill="#4D27AB" />
+  </g>
+  <g transform="translate(81 106) rotate(-12) scale(1)">
+    <rect x="-45" y="-37" width="90" height="90" rx="18" fill="#E3710C" />
+    <rect x="-45" y="-45" width="90" height="90" rx="18" fill="#FFFFFF" />
+    <circle cx="0" cy="0" r="8" fill="#4D27AB" />
+    <circle cx="-21" cy="-21" r="8" fill="#4D27AB" />
+    <circle cx="21" cy="21" r="8" fill="#4D27AB" />
+    <circle cx="-21" cy="21" r="8" fill="#4D27AB" />
+    <circle cx="21" cy="-21" r="8" fill="#4D27AB" />
+  </g>
+</svg>

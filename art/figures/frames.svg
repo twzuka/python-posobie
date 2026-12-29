@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 207" width="380" height="207" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Два вызова одной функции рисования</title>
+  <rect x="1" y="1" width="378" height="205" rx="12" fill="#FFFFFF" stroke="#D8D7EF" stroke-width="2" />
+  <path d="M35 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M60 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M85 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M110 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M135 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M160 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M185 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M210 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M235 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M260 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M285 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M310 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M335 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M360 22V156" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 135H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 125H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 115H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 105H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 95H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 85H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 75H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 65H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 55H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 45H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M25 35H365" stroke="#D8D7EF" stroke-width="1" fill="none" />
+  <path d="M22 90H360M210 155V22" stroke="#5A607B" stroke-width="1.6" fill="none" />
+  <g transform="translate(368 90) rotate(0) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#5A607B" />
+  </g>
+  <g transform="translate(210 14) rotate(-90) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#5A607B" />
+  </g>
+  <text x="359" y="81" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="650" fill="#5A607B">x</text>
+  <text x="222" y="25" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="650" fill="#5A607B">y</text>
+  <path d="M60 135V70H180V135M230 135V70H320V135" stroke="#008080" stroke-width="5" fill="none" />
+  <text x="120" y="54" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="660" fill="#007661">120</text>
+  <text x="275" y="54" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="660" fill="#007661">90</text>
+  <circle cx="60" cy="135" r="5" fill="#4D27AB" />
+  <circle cx="230" cy="135" r="5" fill="#4D27AB" />
+  <path d="M180 135H224" stroke="#4D27AB" stroke-width="2.5" fill="none" stroke-dasharray="5 5" />
+  <g transform="translate(226 135) rotate(0) scale(1)">
+    <path d="M0 0 -12 -6 -12 6Z" fill="#4D27AB" />
+  </g>
+  <rect x="188" y="105" width="34" height="24" rx="4" fill="#FFFFFF" />
+  <text x="205" y="123" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="650" fill="#4D27AB">50</text>
+  <text x="82" y="184" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600" fill="#4D27AB">(−150, −45)</text>
+  <text x="246" y="184" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600" fill="#4D27AB">(20, −45)</text>
+  <path d="M60 142V161M230 142V161" stroke="#4D27AB" stroke-width="1.8" fill="none" />
+</svg>

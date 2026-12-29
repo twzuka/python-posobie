@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Остановка из прямых линий и автобус рядом с ней.</title>
+  <path d="M20 156H300" stroke="#2F60DB" stroke-width="4" fill="none" />
+  <path d="M149 37H282V153H149Z" fill="#DEECFF" />
+  <path d="M149 153V37H282V153" stroke="#2B5FDE" stroke-width="8" fill="none" />
+  <rect x="134" y="27" width="163" height="20" rx="7" fill="#0DBF99" />
+  <path d="M211 155V119H259V155" stroke="#2F60DB" stroke-width="7" fill="none" />
+  <rect x="200" y="112" width="71" height="11" rx="4" fill="#9870F0" />
+  <rect x="193" y="51" width="50" height="43" rx="5" fill="#FFFFFF" />
+  <rect x="201" y="58" width="34" height="8" rx="3" fill="#FB5663" />
+  <path d="M202 76H232M202 83H221" stroke="#78A6FF" stroke-width="4" fill="none" />
+  <g transform="translate(13 67) rotate(0) scale(0.8)">
+    <path d="M0 78V21Q0 0 22 0H163Q177 0 185 15L200 47V83Q200 93 188 93H13Q0 93 0 78Z" fill="#FFCB47" />
+    <rect x="0" y="56" width="200" height="23" rx="0" fill="#E3710C" />
+    <rect x="9" y="12" width="30" height="35" rx="5" fill="#DEECFF" />
+    <rect x="45" y="12" width="30" height="35" rx="5" fill="#DEECFF" />
+    <rect x="81" y="12" width="30" height="35" rx="5" fill="#DEECFF" />
+    <rect x="118" y="12" width="31" height="75" rx="4" fill="#21409C" />
+    <rect x="122" y="16" width="23" height="52" rx="2" fill="#78A6FF" />
+    <path d="M158 12H168Q174 12 177 20L188 46H158Z" fill="#DEECFF" />
+    <rect x="184" y="65" width="16" height="13" rx="3" fill="#FFFFFF" />
+    <rect x="1" y="63" width="8" height="11" rx="2" fill="#D3354F" />
+    <rect x="4" y="87" width="192" height="7" rx="4" fill="#9F3F00" />
+    <circle cx="36" cy="92" r="17" fill="#252947" />
+    <circle cx="36" cy="92" r="8" fill="#DCD0FF" />
+    <circle cx="166" cy="92" r="17" fill="#252947" />
+    <circle cx="166" cy="92" r="8" fill="#DCD0FF" />
+    <path d="M18 36l12-12M56 37l12-12M92 36l12-12" stroke="#FFFFFF" stroke-width="4" fill="none" />
+  </g>
+</svg>

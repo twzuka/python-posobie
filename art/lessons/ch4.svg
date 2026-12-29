@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Вложенный вызов. Введённое слово имеет четыре буквы.</title>
+  <g transform="translate(16 19) rotate(0) scale(1)">
+    <rect x="0" y="5" width="288" height="148" rx="18" fill="#7141D8" />
+    <rect x="0" y="0" width="288" height="148" rx="18" fill="#FFFFFF" />
+    <path d="M0 20Q0 0 20 0H268Q288 0 288 20V30H0Z" fill="#DCD0FF" />
+    <circle cx="16" cy="15" r="4.5" fill="#7141D8" />
+    <circle cx="31" cy="15" r="4.5" fill="#E3710C" />
+    <circle cx="46" cy="15" r="4.5" fill="#007661" />
+  </g>
+  <rect x="31" y="62" width="258" height="91" rx="14" fill="#DCD0FF" />
+  <rect x="43" y="73" width="178" height="69" rx="10" fill="#FFFFFF" />
+  <text x="133" y="116" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="30" font-weight="700" fill="#4D27AB">'Маяк'</text>
+  <rect x="226" y="72" width="54" height="70" rx="10" fill="#65E5C2" />
+  <text x="253" y="117" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="32" font-weight="740" fill="#005344">4</text>
+</svg>

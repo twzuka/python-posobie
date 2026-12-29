@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Два отдельных следа пера.</title>
+  <g transform="translate(21 13) rotate(0) scale(1)">
+    <rect x="0" y="5" width="267" height="159" rx="18" fill="#2F60DB" />
+    <rect x="0" y="0" width="267" height="159" rx="18" fill="#FFFFFF" />
+    <path d="M0 20Q0 0 20 0H247Q267 0 267 20V30H0Z" fill="#DEECFF" />
+    <circle cx="16" cy="15" r="4.5" fill="#2F60DB" />
+    <circle cx="31" cy="15" r="4.5" fill="#E3710C" />
+    <circle cx="46" cy="15" r="4.5" fill="#007661" />
+  </g>
+  <circle cx="39" cy="28" r="4.6" fill="#FB5663" />
+  <circle cx="55" cy="28" r="4.6" fill="#FFCB47" />
+  <circle cx="70" cy="28" r="4.6" fill="#0DBF99" />
+  <path d="M51 151h199M85 51v110M150 51v110M215 51v110" stroke="#D8D7EF" stroke-width="2" fill="none" />
+  <path d="M143 93L133 133Q130 150 153 141L171 130" stroke="#7141D8" stroke-width="12" fill="none" />
+  <circle cx="153" cy="66" r="9" fill="#7141D8" />
+  <g transform="translate(177 126) rotate(44) scale(1.15)">
+    <rect x="-12" y="-92" width="24" height="78" rx="3" fill="#FFCB47" />
+    <rect x="-12" y="-108" width="24" height="20" rx="6" fill="#FB5663" />
+    <rect x="-12" y="-94" width="24" height="9" rx="1" fill="#78A6FF" />
+    <rect x="0" y="-85" width="12" height="71" rx="1" fill="#F6A738" />
+    <path d="M-12-14 0 9 12-14Z" fill="#FFCC93" />
+    <path d="M-5 0 0 10 5 0Z" fill="#252947" />
+  </g>
+</svg>

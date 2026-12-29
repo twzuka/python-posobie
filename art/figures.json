@@ -1,0 +1,167 @@
+[
+  {
+    "at": "ch1-algorithm",
+    "title": "Алгоритм для двух недель",
+    "markup": "<div class=\"flow\"><div><div class=\"chip blue\"><span>Дней в неделе</span><code>7</code></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip accent\"><span>Умножить на два</span><code>7 × 2</code></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip green\"><span>Показать ответ</span><code>14</code></div></div></div>",
+    "type": "algorithm",
+    "note": "",
+    "after": 3
+  },
+  {
+    "at": "example-11-pair",
+    "title": "Что происходит внутри скобок",
+    "markup": "<div class=\"compare\"><div><b>Текст</b><code><mark>'7 * 2'</mark></code><span>На экране <code>7 * 2</code></span></div><div><b>Вычисление</b><code>'Дней:', <mark>7 * 2</mark></code><span>На экране <code>Дней: 14</code></span></div></div>",
+    "type": "literal",
+    "note": "В кавычках звёздочка остаётся знаком. За пределами кавычек она задаёт умножение."
+  },
+  {
+    "at": "ch2-variables",
+    "title": "Как имена связаны со значениями",
+    "markup": "<div class=\"formula\"><div class=\"chip blue\"><span>people</span><code>18</code></div><span>×</span><div class=\"chip blue\"><span>price</span><code>120</code></div><span>=</span><div class=\"chip green\"><span>total</span><code>2160</code></div></div>",
+    "type": "names",
+    "note": "Сначала Python находит числа по именам <code>people</code> и <code>price</code>. Имя <code>total</code> получит уже готовое число.",
+    "after": "end"
+  },
+  {
+    "at": "example-13-slice",
+    "title": "Граница среза",
+    "markup": "<div class=\"slices\"><div><code>[0:4]</code><div class=\"chars\"><span class=\"hit\">К<small>0</small></span><span class=\"hit\">и<small>1</small></span><span class=\"hit\">н<small>2</small></span><span class=\"hit\">о<small>3</small></span><span class=\"bar\">␣<small>4</small></span></div><b>Кино</b></div><div><code>[7:9]</code><div class=\"chars\"><span class=\"hit\">1<small>7</small></span><span class=\"hit\">8<small>8</small></span><span class=\"bar\"> <small>9</small></span></div><b>18</b></div></div>",
+    "type": "slice",
+    "note": "Черта стоит перед правой границей. Под номером 4 — пробел. Число 9 отмечает конец строки, символа с этим номером нет."
+  },
+  {
+    "at": "ch5-chart",
+    "title": "Два пути после одной проверки",
+    "markup": "",
+    "type": " responsive-plot",
+    "note": "Восемь и девять — примеры для двух разных запусков. В одном запуске программа выбирает только одну ветвь.",
+    "after": "end",
+    "svg": "seats.svg",
+    "alt": "После ввода число гостей сравнивают с 8. Для восьми гостей мест хватает. Для девяти выбирают другой сеанс. Оба пути заканчиваются.",
+    "small": "seats-small.svg"
+  },
+  {
+    "at": "ch6-priority",
+    "title": "Первая подходящая ветвь",
+    "markup": "<div class=\"choices\"><div><strong>9 мин</strong><span><code>9 &gt;= 30</code> · нет</span><span><code>9 &gt;= 10</code> · нет</span><b>Стихотворение</b></div><div><strong>10 мин</strong><span><code>10 &gt;= 30</code> · нет</span><span><code>10 &gt;= 10</code> · да</span><b>Рассказ</b></div><div><strong>30 мин</strong><span><code>30 &gt;= 30</code> · да</span><span><em>Вторую пропускаем</em></span><b>Глава</b></div></div>",
+    "type": "fork",
+    "note": "",
+    "after": "end"
+  },
+  {
+    "at": "ch8-range",
+    "title": "Правая граница не входит в диапазон",
+    "markup": "<div class=\"tapes\"><div><code>range(3)</code><div class=\"tape\"><b>0</b><b>1</b><b>2</b><span>3</span></div><small>3 числа</small></div><div><code>range(1, 4)</code><div class=\"tape\"><b>1</b><b>2</b><b>3</b><span>4</span></div><small>3 числа</small></div></div>",
+    "type": "range",
+    "note": "Справа от пунктирной черты — число, до которого цикл уже не дойдёт.",
+    "after": 3
+  },
+  {
+    "at": "ch10-parameters",
+    "title": "Имена меняются, порядок остаётся",
+    "markup": "<div class=\"param-links\"><div><span class=\"cap\">Первый вызов</span><div><code>picture → title</code><b>«Утро»</b></div><div><code>name → author</code><b>«Ася»</b></div></div><div><span class=\"cap\">Второй вызов</span><div><code>picture → title</code><b>«Тени»</b></div><div><code>name → author</code><b>«Лев»</b></div></div></div>",
+    "type": "parameters",
+    "note": "",
+    "after": 4
+  },
+  {
+    "at": "ch10-return",
+    "title": "Что увидит основная программа",
+    "markup": "<div class=\"compare\"><div><code>return width</code><b>Вызов вернул 8</b><span>В <code>used</code> записано <code>8</code>. Можно вычитать.</span></div><div><code>print(width)</code><b>На экране 8</b><span>Без <code>return</code> в <code>value</code> попало <code>None</code>.</span></div></div>",
+    "type": "return-value",
+    "note": "",
+    "after": "end"
+  },
+  {
+    "at": "ch11-speed",
+    "title": "Почему 6.2 на табло хватает",
+    "markup": "<div class=\"flow\"><div><div class=\"chip blue\"><span>Вызов speed</span><code>100 / 16.0</code></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip accent\"><span>Хранится в value</span><code>6.25</code></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip green\"><span>На табло</span><code>6.2</code><small>round(value, 1)</small></div></div></div>",
+    "type": "speed",
+    "note": "Для сравнения с порогом программа всё ещё берёт <code>6.25</code>. Округление изменило только то, что показал <code>print</code>.",
+    "after": "end"
+  },
+  {
+    "at": "ch12-time",
+    "title": "Длительность — расстояние между отметками",
+    "markup": "",
+    "type": "",
+    "note": "Пока программа ждёт слово «стоп», начальная отметка не сдвигается.",
+    "after": "end",
+    "svg": "time.svg",
+    "alt": "Начало и конец — показания часов. Разница в этом запуске равна 2,4 секунды.",
+    "small": ""
+  },
+  {
+    "at": "example-34-desk",
+    "title": "Один вопрос, два файла",
+    "markup": "<div class=\"flow\"><div><div class=\"chip blue\"><span>desk.py</span><code>Где фото Утро?</code><small>Находит «утро»</small></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip accent\"><span>gallery.py</span><code>find_hall('утро')</code><small>Возвращает строку</small></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip green\"><span>desk.py</span><code>Зал 2</code><small>Печатает ответ</small></div></div></div>",
+    "type": "imports",
+    "note": "Если программа не узнает ни одного названия, она задаст уточняющий вопрос без вызова <code>find_hall</code>."
+  },
+  {
+    "at": "example-41-ports",
+    "title": "Начало окружности и её центр",
+    "markup": "",
+    "type": "",
+    "note": "Сплошная синяя граница — след пера. Сетка и пунктир помогают прочитать координаты. В окне программы их нет.",
+    "svg": "ports.svg",
+    "alt": "Нижние точки окон находятся в (−50, −20) и (50, −20). Оба центра на 20 шагов выше. Между окнами перо поднято.",
+    "small": ""
+  },
+  {
+    "at": "example-44-scene",
+    "title": "Как проверить расстояние между контурами",
+    "markup": "",
+    "type": "",
+    "note": "Фиолетовые точки отмечают начало каждого контура. Между ними по горизонтали 170 шагов. Из них 120 занял первый рисунок, поэтому свободно 50.",
+    "svg": "frames.svg",
+    "alt": "Левый контур от −150 до −30, правый от 20 до 110. У каждого две вертикали высотой 65. Промежуток 50 шагов.",
+    "small": ""
+  },
+  {
+    "at": "m5u1-objects",
+    "title": "Два объекта на одном поле",
+    "markup": "<div class=\"strip\"><div><div class=\"role coral\">{svg:red-turtle.svg}<div><b>Красная</b><span>Движется вправо</span></div></div></div><div><div class=\"role ocean\">{svg:blue-turtle.svg}<div><b>Синяя</b><span>Остаётся на месте</span></div></div></div></div>",
+    "type": "pair",
+    "note": "У каждой своё положение. Команда для красной не меняет положение синей.",
+    "after": 2
+  },
+  {
+    "at": "m5u1-methods",
+    "title": "Как устроен вызов метода",
+    "markup": "<div class=\"anatomy\"><div><code>t1</code><span>объект</span></div><div><code>.forward</code><span>метод</span></div><div><code><span>(</span><b>5</b><span>)</span></code><span>аргумент</span></div></div>",
+    "type": "syntax",
+    "note": "",
+    "after": 1
+  },
+  {
+    "at": "m5u2-several",
+    "title": "На кого нажали, тот и повернул",
+    "markup": "<div class=\"strip\"><div><div class=\"role coral\">{svg:red-left.svg}<div><b>red</b><span>На 90° влево</span></div></div></div><div><div class=\"role ocean\">{svg:blue-right.svg}<div><b>blue</b><span>На 90° вправо</span></div></div></div></div>",
+    "type": "pair",
+    "note": "Перед первым щелчком обе смотрят вправо. Здесь для каждой показан её первый поворот.",
+    "after": "end"
+  },
+  {
+    "at": "example-54-two",
+    "title": "Одно описание — два экземпляра",
+    "markup": "<div class=\"class-node\"><code>Hero</code><span>name · health · print_info()</span></div><div class=\"branches\"></div><div class=\"strip\"><div><div class=\"role ocean\">{svg:mage.svg}<div><code>north</code><b>Север</b><span>Здоровье 12</span></div></div></div><div><div class=\"role coral\">{svg:fighter.svg}<div><code>spark</code><b>Искра</b><span>Здоровье 9 → 7</span></div></div></div></div>",
+    "type": "pair class-tree",
+    "note": "Строка <code>spark.health = 7</code> меняет одно поле Искры. У Севера значение осталось прежним."
+  },
+  {
+    "at": "example-54-round",
+    "title": "Как распределяется удар",
+    "markup": "<div class=\"flow\"><div><div class=\"chip blue\"><span>Атакует north</span><code>Сила 5</code></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip accent\"><span>Броня spark</span><code>3 → 0</code><small>Задержала 3</small></div></div><span class=\"between\" aria-hidden=\"true\"></span><div><div class=\"chip green\"><span>Здоровье spark</span><code>9 → 7</code><small>Остаток 5 − 3 = 2</small></div></div></div>",
+    "type": "damage",
+    "note": "Метод сначала находит остаток удара по прежней броне. Только потом он меняет броню и здоровье."
+  },
+  {
+    "at": "m5u5-extra",
+    "title": "Что наследуют два класса",
+    "markup": "<div class=\"class-node\"><code>Hero</code><span>name · health · show()</span></div><div class=\"branches\"></div><div class=\"strip\"><div><div class=\"role ocean\">{svg:guard.svg}<div><code>Guard</code><b>Охранник</b><span>Добавляет <code>warn()</code></span></div></div></div><div><div class=\"role forest\">{svg:healer.svg}<div><code>Healer</code><b>Лекарь</b><span>Хранит <code>bandages</code></span></div></div></div></div>",
+    "type": "pair class-tree",
+    "note": "У лекаря есть ещё метод <code>help_friend()</code>. Без перевязок повторный вызов оставляет здоровье друга равным 7.",
+    "after": 3
+  }
+]

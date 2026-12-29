@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Охранник со щитом и лекарь. Их умения различаются.</title>
+  <g transform="translate(100 111) scale(1.05 1.05)">
+    <path d="M-55 58Q-52 22-23 16V-2H26L31 20Q51 26 55 58Z" fill="#4D27AB" />
+    <path d="M-40 58Q-35 26-15 24H15Q43 24 41 58Z" fill="#7141D8" />
+    <rect x="-13" y="8" width="26" height="24" rx="6" fill="#FFCC93" />
+    <path d="M-39-4Q-54-64-12-64Q39-68 44-26L37 15Q22 24 10 20L-28 19Z" fill="#924438" />
+    <circle cx="-33" cy="-7" r="9" fill="#FFCC93" />
+    <circle cx="35" cy="-7" r="9" fill="#FFCC93" />
+    <path d="M-32-32Q-25-51 8-44Q36-42 33-11Q34 19 4 23Q-29 24-32-5Z" fill="#FFCC93" />
+    <path d="M-37-2Q-43-46-26-53Q16-75 37-40L37-8Q22-12 17-35Q3-19-21-16L-13-26Q-26-24-29-4Z" fill="#924438" />
+    <path d="M-13-10L-5-12M14-12 22-11" stroke="#924438" stroke-width="3" fill="none" />
+    <rect x="-11" y="-5" width="6" height="10" rx="3" fill="#252947" />
+    <rect x="15" y="-5" width="6" height="10" rx="3" fill="#252947" />
+    <path d="M1 11q7 4 12-2" stroke="#924438" stroke-width="2.7" fill="none" />
+    <path d="M-30 17Q0 29 31 15L44 29Q13 48-37 32Z" fill="#9870F0" />
+    <circle cx="8" cy="35" r="6" fill="#FFCB47" />
+    <path d="M-45-34Q-45-72 0-73Q43-73 46-34V-14L32-26Q0-44-32-25L-45-14Z" fill="#2F60DB" />
+    <rect x="-6" y="-77" width="12" height="42" rx="4" fill="#78A6FF" />
+    <path d="M-79 9-50-1-21 9V27Q-22 50-50 60Q-79 48-79 27Z" fill="#FFCB47" />
+    <path d="M-72 14-50 6-28 14V27Q-29 43-50 53Q-72 42-72 27Z" fill="#21409C" />
+    <path d="M-50 6V53Q-72 42-72 27V14Z" fill="#78A6FF" />
+  </g>
+  <g transform="translate(219 111) scale(-1.05 1.05)">
+    <path d="M-55 58Q-52 22-23 16V-2H26L31 20Q51 26 55 58Z" fill="#007661" />
+    <path d="M-40 58Q-35 26-15 24H15Q43 24 41 58Z" fill="#0DBF99" />
+    <rect x="-13" y="8" width="26" height="24" rx="6" fill="#F1A470" />
+    <path d="M-39-4Q-54-64-12-64Q39-68 44-26L37 15Q22 24 10 20L-28 19Z" fill="#5D3559" />
+    <circle cx="-35" cy="-46" r="23" fill="#5D3559" />
+    <circle cx="29" cy="-45" r="21" fill="#5D3559" />
+    <circle cx="-33" cy="-7" r="9" fill="#F1A470" />
+    <circle cx="35" cy="-7" r="9" fill="#F1A470" />
+    <path d="M-32-32Q-25-51 8-44Q36-42 33-11Q34 19 4 23Q-29 24-32-5Z" fill="#F1A470" />
+    <path d="M-37-2Q-43-46-26-53Q16-75 37-40L37-8Q22-12 17-35Q3-19-21-16L-13-26Q-26-24-29-4Z" fill="#5D3559" />
+    <path d="M-13-10L-5-12M14-12 22-11" stroke="#5D3559" stroke-width="3" fill="none" />
+    <rect x="-11" y="-5" width="6" height="10" rx="3" fill="#252947" />
+    <rect x="15" y="-5" width="6" height="10" rx="3" fill="#252947" />
+    <path d="M1 11q7 4 12-2" stroke="#5D3559" stroke-width="2.7" fill="none" />
+    <path d="M-30 17Q0 29 31 15L44 29Q13 48-37 32Z" fill="#65E5C2" />
+    <circle cx="8" cy="35" r="6" fill="#FFCB47" />
+    <path d="M-36-30Q-7-61 35-31" stroke="#65E5C2" stroke-width="7" fill="none" />
+    <g transform="translate(-48 28) rotate(-11) scale(1)">
+      <rect x="-9" y="-32" width="19" height="18" rx="5" fill="#E3710C" />
+      <rect x="-22" y="-18" width="45" height="44" rx="14" fill="#65E5C2" />
+      <path d="M-18 3H19V14Q17 24 9 24H-9Q-18 24-18 14Z" fill="#007661" />
+      <path d="M-13-7v7" stroke="#FFFFFF" stroke-width="4" fill="none" />
+    </g>
+  </g>
+</svg>

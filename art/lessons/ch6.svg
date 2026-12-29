@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="320" height="192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Бумажная книга и электронная версия требуют разных проверок.</title>
+  <g transform="translate(13 49) rotate(-6) scale(0.96)">
+    <path d="M0 4Q44-10 80 12Q116-10 160 4V122Q120 113 80 129Q40 113 0 122Z" fill="#007661" />
+    <path d="M6-4Q47-14 80 5Q113-14 154-4V112Q116 104 80 122Q43 104 6 112Z" fill="#FFFFFF" />
+    <path d="M80 6v114" stroke="#D8D7EF" stroke-width="3" fill="none" />
+    <path d="M19 23q23-4 46 4M94 27q21-7 46-4" stroke="#78A6FF" stroke-width="6" fill="none" />
+    <path d="M19 42q23-4 46 4M94 46q21-7 46-4" stroke="#D8D7EF" stroke-width="6" fill="none" />
+    <path d="M19 61q23-4 46 4M94 65q21-7 46-4" stroke="#D8D7EF" stroke-width="6" fill="none" />
+    <path d="M19 80q23-4 46 4M94 84q21-7 46-4" stroke="#D8D7EF" stroke-width="6" fill="none" />
+  </g>
+  <g transform="translate(185 20) rotate(6) scale(0.99)">
+    <rect x="0" y="0" width="114" height="146" rx="14" fill="#21409C" />
+    <rect x="7" y="8" width="100" height="120" rx="9" fill="#DEECFF" />
+    <rect x="16" y="17" width="82" height="46" rx="5" fill="#78A6FF" />
+    <rect x="18" y="76" width="76" height="6" rx="3" fill="#2F60DB" />
+    <rect x="18" y="91" width="68" height="6" rx="3" fill="#2F60DB" />
+    <rect x="18" y="106" width="60" height="6" rx="3" fill="#2F60DB" />
+    <circle cx="58" cy="137" r="4" fill="#FFFFFF" />
+  </g>
+</svg>
