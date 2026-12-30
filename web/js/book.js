@@ -71,7 +71,7 @@
   const count = n => n + ' ' + ({one:'урок',few:'урока',many:'уроков'}[plural.select(n)]||'уроков');
   const partTitle = m => `Модуль ${m.n} <span aria-hidden="true">·</span> ${E(m.title)}`;
   const getPage = id => pages[id] || (id==='ch17'?winter:modules.find(m=>m.id===id));
-  const heading = id => getPage(id)?.title || 'Карта книги';
+  const heading = id => getPage(id)?.title || 'Содержание';
   const destination = key => {
     if(typeof key!=='string'||!/^[a-zA-Z0-9_/-]{1,128}$/.test(key)) return null;
     const aid = Object.hasOwn(aliases,key) ? aliases[key] : key;
@@ -94,34 +94,65 @@
   function tocLink(id, label, cls='', prefix='') {
     return `<a href="#${id}" class="${cls}"${current===id?' aria-current="page"':''}>${prefix}<span>${E(label)}</span></a>`;
   }
-  function subdivisions(p) {
-    if(current!==p.id) return '';
-    return `<div class="parts">${sectionList(p).map((s,i)=>tocLink(s.id,(p.m?(i+1)+'. ':'')+s.title,'part')).join('')}</div>`;
+  const sectionLinks = p => sectionList(p).map((s,i)=>
+    tocLink(s.id,(p.m?(i+1)+'. ':'')+s.title,'part')).join('');
+  function tocEntry(id) {
+    const p=pages[id];
+    const link=p.m?tocLink(id,p.title):tocLink(id,p.title,'ref-link',icon(id));
+    return link+(current===id?`<div class="parts">${sectionLinks(p)}</div>`:'');
   }
+  function tocGroup(p) {
+    const special=p===winter, key='toc-'+p.id;
+    const open=current===p.id||(!special&&pages[current]?.m===p.n);
+    const label=special?'Разделы главы «'+p.title+'»':'Уроки модуля «'+p.title+'»';
+    return `<div class="group ${special?'rail-group':'mod-'+p.n}">
+      <div class="group-head">
+        ${tocLink(p.id,p.title,special?'special-link':'module-link',special?icon('snow'):art(p.n,'icon'))}
+        <button type="button" class="toc-toggle" aria-label="${E(label)}" aria-expanded="${open}" aria-controls="${key}">${icon('right')}</button>
+      </div>
+      <div id="${key}" class="${special?'parts':'chapters'}"${open?'':' hidden'}>
+        ${special?sectionLinks(p):p.lessons.map(tocEntry).join('')}
+      </div></div>`;
+  }
+  function expand(button, open) {
+    // Only the lesson lists share an accordion. The winter outline is independent.
+    if(open && button.closest('.modules')) {
+      for(const other of $$('.modules .toc-toggle[aria-expanded="true"]',toc))
+        if(other!==button) expand(other,false);
+    }
+    button.setAttribute('aria-expanded',String(open));
+    byId(button.getAttribute('aria-controls')).hidden=!open;
+  }
+  toc.addEventListener('click',event=>{
+    const button=event.target.closest('.toc-toggle');
+    if(!button)return;
+    const open=button.getAttribute('aria-expanded')!=='true';
+    expand(button,open);
+    // Closing a long list above this button can move the focused group out of view.
+    exposeInToc(true,open?byId(button.getAttribute('aria-controls')).firstElementChild:button);
+  });
   function renderToc() {
-    const on = pages[current]?.m;
     toc.innerHTML = `<div class="toc-label">Оглавление</div>
       ${tocLink('home','Главная','toc-home',icon('home'))}
-      <div class="modules">${modules.map(m => `<details class="group mod-${m.n}"${(on===m.n||m.id===current)?' open':''}>
-        <summary>${art(m.n,'icon')}<span>${E(m.title)}</span>${icon('right')}</summary>
-        <div class="chapters">
-          ${tocLink(m.id,'Обзор модуля')}
-          ${m.lessons.map(id=>tocLink(id,pages[id].title)+subdivisions(pages[id])).join('')}
-        </div></details>`).join('')}</div>
-      <div class="rail-group">${tocLink('ch17',winter.title,'special-link',icon('snow'))}${subdivisions(winter)}</div>
+      <div class="modules">${modules.map(tocGroup).join('')}</div>
+      ${tocGroup(winter)}
       <div class="rail-group refs"><div class="toc-label">Справочник</div>
-      ${refs.map(id=>tocLink(id,pages[id].title,'ref-link',icon(id))+subdivisions(pages[id])).join('')}</div>`;
-    $$('.group',toc).forEach(g=>g.addEventListener('toggle',()=>{
-      if (!g.open) return;
-      $$('.group[open]',toc).forEach(other=>{if(other!==g) other.open=false});
-    }));
+      ${refs.map(tocEntry).join('')}</div>`;
   }
-  function exposeInToc(force=false) {
-    const item = $('[aria-current="location"]',toc)||$('[aria-current="page"]',toc);
-    if(!item||!toc.clientHeight||(!force&&toc.matches(':focus-within,:hover')))return;
+  function exposeInToc(force=false,target=null) {
+    const active = target||$('[aria-current="location"]',toc)||$('[aria-current="page"]',toc);
+    if(!active||!toc.clientHeight||(!force&&toc.matches(':focus-within,:hover')))return;
+    const head=active.closest('.group')?.querySelector('.group-head');
+    const item=active.closest('[hidden]')?head:active;
     const rail=toc.getBoundingClientRect(), pos=item.getBoundingClientRect();
-    if(pos.height && (pos.top<rail.top+6||pos.bottom>rail.bottom-6))
+    if(!pos.height)return;
+    // When space permits, keep both the group control and the current part in view.
+    const top=head?.getBoundingClientRect().top;
+    if(force && head && pos.bottom-top<=toc.clientHeight-12) {
+      if(top<rail.top+6||pos.bottom>rail.bottom-6)toc.scrollTop+=top-rail.top-6;
+    } else if(pos.top<rail.top+6||pos.bottom>rail.bottom-6) {
       toc.scrollTop+=pos.top-rail.top-toc.clientHeight*.34;
+    }
   }
   function drawerLayout() {
     if(narrow.matches) drawer.append(toc);
@@ -174,17 +205,11 @@
     return `<section class="old-links"><h2 id="saved" tabindex="-1">Закладки</h2>${saved.join('')||'<p>В этом браузере нет прежних закладок. Нужный раздел можно найти через поиск по книге.</p>'}</section>`;
   }
   function home() {
-    const [first,...rest] = modules;
     return `<article id="home" class="map">
-      <div class="map-title"><h1>Карта книги</h1><span>${modules.length} модулей · ${count(lessons.length)}</span></div>
+      <div class="map-title"><h1>Содержание</h1><span>${modules.length} модулей · ${count(lessons.length)}</span></div>
+      <p class="map-intro">Здесь ты найдёшь понятные объяснения Python, примеры кода, наглядные схемы и разборы распространённых ошибок. Выбери нужную тему или вернись к материалу, который изучаешь сейчас.</p>
       ${resume()}
-      <div class="cover mod-1">
-        <div><div class="kicker">Модуль 1</div>
-        <h2><a href="#module1">${E(first.title)} ${icon('right')}</a></h2>
-        <p>${E(first.desc)}</p><a class="start" href="#${first.lessons[0]}">Открыть первый урок ${icon('arrow')}</a></div>
-        ${art(1,'scene',alt[0])}
-      </div>
-      <div class="map-list">${rest.map(m=>`<a href="#${m.id}" class="map-row mod-${m.n}">
+      <div class="map-list">${modules.map(m=>`<a href="#${m.id}" class="map-row mod-${m.n}">
         <div class="tile">${art(m.n)}${art(m.n,'icon')}</div>
         <div><div class="kicker">Модуль ${m.n} · ${count(m.lessons.length)}</div>
         <h2>${E(m.title)}</h2><p>${E(m.desc)}</p></div>${icon('arrow')}</a>`).join('')}</div>
@@ -194,7 +219,7 @@
   }
   function modulePage(m) {
     return `<article id="${m.id}" class="module mod-${m.n}">
-      <div class="cover"><div><a class="kicker" href="#home">Карта книги</a> <span class="kicker">· Модуль ${m.n}</span>
+      <div class="cover"><div><a class="kicker" href="#home">Содержание</a> <span class="kicker">· Модуль ${m.n}</span>
       <h1>${E(m.title)}</h1><p>${E(m.desc)}</p></div>
       ${art(m.n,'scene',alt[m.n-1])}</div>
       <h2>Уроки модуля</h2>
@@ -506,11 +531,9 @@
       $('.missing',main)?.remove();
       main.insertAdjacentHTML('afterbegin','<p class="missing" role="status">Такого раздела нет. Найди тему по названию или выбери модуль.</p>');
     }
-    const branch=$('[aria-current="page"]',toc)?.closest('details');
-    if(branch&&!branch.open){
-      $$('.group[open]',toc).forEach(g=>g.open=false);
-      branch.open=true;
-    }
+    const branch=$('[aria-current="page"]',toc)?.closest('.group');
+    const toggle=branch?.querySelector('.toc-toggle');
+    if(toggle?.getAttribute('aria-expanded')==='false') expand(toggle,true);
     referenceReturn(id);
     bring(dest,restore,focus);
     mark(id);
@@ -560,7 +583,7 @@
   visit(decode(initial.slice(1)),resumed,Boolean(initial));
   if(initial&&!resumed?.section) addEventListener('load',()=>requestAnimationFrame(()=>{
     const dest=destination(decode(initial.slice(1)));
-    if(navVersion===1&&readerAction===0&&dest&&document.activeElement===document.body) {
+    if(navVersion===1&&readerAction===0&&dest&&(document.activeElement===document.body||document.activeElement===toc)) {
       bring(dest,undefined,true);
       mark(dest.id);
     }

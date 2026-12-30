@@ -9,6 +9,7 @@
   --mark:#ffe29a; --shade:rgba(30,22,89,.12); --top:66px; --rail:280px;
   --gutter:clamp(26px,4.4vw,82px); --measure:916px; --read:74ch; --tap:44px;
   --radius:16px; --curve:10px; --tone:var(--accent); --tint:var(--soft);
+  --section-space:26px;
   color-scheme:light;
 }
 html[data-theme=dark] {
@@ -46,36 +47,38 @@ main:focus,main [tabindex="-1"]:focus {outline:0}
 .skip:focus {position:fixed; z-index:20; top:10px; left:12px; padding:10px 18px; background:var(--bg)}
 .icon {display:block; flex:none; width:1.25rem; height:1.25rem}
 [data-icon] {display:inline-flex; flex:none; align-items:center; justify-content:center}
-.top,.tools,.brand,.tool,.monogram,.toc-home,.ref-link,.special-link,summary,.map-title,.start,.resume,.winter-link,.dialog-top,.field {display:flex; align-items:center}
+.top,.tools,.brand,.tool,.toc-home,.ref-link,.group-head a,summary,.map-title,.resume,.winter-link,.dialog-top,.field {display:flex; align-items:center}
 .top {position:sticky; top:0; z-index:10; height:var(--top); padding:0 28px; background:var(--bg); border-bottom:1px solid var(--line); gap:16px}
 .brand {color:var(--ink); gap:11px; font-size:1.19rem; font-weight:660; letter-spacing:-.025em; text-decoration:none; white-space:nowrap}
-.monogram {width:39px; height:39px; justify-content:center; border-radius:11px; font-size:1.28rem; font-weight:800; letter-spacing:-.05em; background:var(--soft); color:var(--accent)}
-.monogram span {color:var(--orange)}
+.brand img {flex:none; width:39px; height:39px}
 .tools {gap:10px; margin-left:auto}
 .tool {justify-content:center; min-width:var(--tap); min-height:var(--tap); border:1px solid var(--line); border-radius:var(--curve); background:var(--surface); gap:9px; padding:7px 14px; font-size:.9rem; line-height:1.3; font-weight:520}
 .tool:hover,.tool:focus-visible {background:var(--soft); border-color:var(--bold-line)}
 .tool .icon {width:18px; height:18px}
-.open-search {width:clamp(14rem,18vw,17.5rem); font-weight:440; color:var(--muted); justify-content:flex-start}
+.open-search {width:clamp(15.5rem,18vw,17.5rem); white-space:nowrap; font-weight:440; color:var(--muted); justify-content:flex-start}
 kbd {padding:3px 6px; margin-left:auto; color:var(--muted); background:var(--bg); font:500 .8rem/1 var(--font); border:1px solid var(--line); border-radius:5px}
 .button-menu {display:none}
 .shell {max-width:1890px; margin:0 auto; display:grid; grid-template-columns:var(--rail) minmax(0,1fr)}
 .rail {position:sticky; top:var(--top); height:calc(100vh - var(--top)); height:calc(100dvh - var(--top)); border-right:1px solid var(--line); background:var(--surface)}
 .rail::before {content:""; position:absolute; inset:0 100% 0 auto; width:max(0px,50vw - 945px); background:var(--surface)}
 #toc {height:100%; overflow:auto; overscroll-behavior:contain; padding:27px 15px 36px; font-size:.92rem; line-height:1.38; scrollbar-width:thin; scrollbar-color:var(--bold-line) transparent}
+/* Старая ссылка #toc открывает содержание. Панель уже стоит под шапкой. */
+#toc:target {scroll-margin-top:var(--top)}
 .toc-label,.kicker {font-weight:660; color:var(--accent); text-decoration:none; text-transform:uppercase; font-size:.82rem; letter-spacing:.073em; line-height:1.5}
 .toc-label {color:var(--muted); margin:0 11px 12px; font-size:.76rem; letter-spacing:.105em}
-#toc a,.group summary {text-decoration:none; border-radius:8px; min-height:42px; color:var(--ink); padding:10px 11px; gap:10px; overflow-wrap:anywhere}
-#toc a:hover,.group summary:hover {background:var(--bg); color:var(--accent)}
+#toc a {text-decoration:none; border-radius:8px; min-height:42px; color:var(--ink); padding:10px 11px; gap:10px; overflow-wrap:anywhere}
+#toc a:hover,.toc-toggle:hover {background:var(--bg); color:var(--accent)}
 #toc a[aria-current=page] {font-weight:620; background:var(--soft); color:var(--accent); box-shadow:inset 3px 0 var(--accent)}
 #toc a[aria-current=location] {color:var(--accent); font-weight:570; background:var(--bg); box-shadow:inset 2px 0 var(--accent)}
 .toc-home {font-weight:600; margin-bottom:10px}
 .toc-home .icon,.ref-link .icon {width:17px; color:var(--muted)}
 a[aria-current] .icon {color:inherit}
-.group summary {font-weight:615; list-style:none; min-height:49px}
-.group summary::-webkit-details-marker {display:none}
-.group summary img {width:25px; height:25px; flex:none}
-.group summary .i-right {margin-left:auto; color:var(--muted); width:15px; transition:transform .15s}
-.group[open] summary .i-right {transform:rotate(90deg)}
+.group-head {display:grid; grid-template-columns:minmax(0,1fr) var(--tap); align-items:center; gap:6px; padding-block:2px}
+#toc .group-head a {min-height:var(--tap); font-weight:615; padding:8px 2px 8px 10px; gap:8px; line-height:1.34}
+.group-head img,.group-head .i-snow {width:24px; height:24px; flex:none}
+.toc-toggle {display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:8px; color:var(--muted)}
+.toc-toggle .i-right {width:17px; transition:transform .15s}
+.toc-toggle[aria-expanded=true] .i-right {transform:rotate(90deg)}
 .chapters {margin:0 0 6px 16px}
 .chapters a,.parts a {display:flex; align-items:center}
 #toc .chapters a,#toc .parts a {padding:9px 11px 9px 14px; min-height:39px}
@@ -83,7 +86,7 @@ a[aria-current] .icon {color:inherit}
 #toc .parts a {font-size:.865rem; color:var(--muted); line-height:1.42; min-height:36px; border-radius:0 7px 7px 0; padding:8px 8px 8px 12px}
 #toc .parts a[aria-current] {color:var(--accent)}
 .rail-group {margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
-.special-link,.ref-link {font-weight:510}
+.ref-link {font-weight:510}
 .special-link .icon {color:var(--blue)}
 .refs .toc-label {margin-bottom:6px}
 main {width:min(calc(100% - 2 * var(--gutter)),var(--measure)); min-width:0; margin:0 auto; padding:38px 0 80px}
@@ -95,30 +98,25 @@ main article {min-width:0; overflow-wrap:anywhere}
 .mod-5 {--tone:var(--red); --tint:var(--red-soft)}
 .kicker {color:var(--tone)}
 a.kicker:hover {text-decoration:underline}
-.map-title {justify-content:space-between; margin-bottom:22px; gap:12px; flex-wrap:wrap}
+.map-title {justify-content:space-between; margin-bottom:12px; gap:12px; flex-wrap:wrap}
 .map-title h1 {font-size:clamp(1.95rem,3vw,2.32rem)}
 .map-title span {font-size:.97rem; color:var(--muted); font-weight:490}
-.resume {margin:-4px 0 20px; gap:10px; padding:7px 0; font-size:.97rem; line-height:1.5; color:var(--muted); text-decoration:none}
+.map-intro {font-size:1.075rem; line-height:1.6; color:var(--muted); text-wrap:pretty}
+.resume {margin-top:10px; gap:10px; min-height:var(--tap); padding:6px 0; font-size:.97rem; line-height:1.5; color:var(--muted); text-decoration:none}
 .resume b {color:var(--accent); font-weight:570; padding-left:5px}
 .resume:hover b {text-decoration:underline}
 .resume .i-arrow {color:var(--accent)}
-.cover {position:relative; display:grid; grid-template-columns:1.06fr 1fr; align-items:center; background:var(--tint); padding:29px 34px; gap:20px; border-radius:20px}
-.cover h1,.cover h2 {font-size:clamp(1.85rem,3vw,2.6rem); line-height:1.12; letter-spacing:-.04em; margin:10px 0 13px}
-.cover h2 a {color:var(--ink); text-decoration:none}
-.cover h2 a::after {content:""; position:absolute; inset:0; border-radius:20px}
-.cover h2 a:hover {color:var(--tone)}
-.cover .i-right {width:.52em; height:.52em; color:var(--tone); display:inline; vertical-align:baseline}
+.cover {display:grid; grid-template-columns:1.06fr 1fr; align-items:center; background:var(--tint); padding:29px 34px; gap:20px; border-radius:20px}
+.cover h1 {font-size:clamp(1.85rem,3vw,2.6rem); line-height:1.12; letter-spacing:-.04em; margin:10px 0 13px}
 .cover p {font-size:1.08rem; max-width:39ch; line-height:1.56}
 .scene {width:100%; height:auto; aspect-ratio:5/3}
-.start {position:relative; z-index:1; gap:10px; width:fit-content; min-height:44px; margin-top:19px; color:var(--accent); border:1px solid color-mix(in srgb,var(--accent) 40%,var(--bg)); background:var(--bg); border-radius:10px; text-decoration:none; font-weight:600; font-size:.98rem; line-height:1.32; padding:10px 15px}
-.start:hover {border-color:currentColor; box-shadow:0 3px 11px var(--shade)}
-.map-list {margin-top:12px}
-.map-row,.lesson-list a,.winter-link {display:flex; text-decoration:none; color:var(--ink); align-items:center; gap:26px; padding:18px 6px; border-bottom:1px solid var(--line)}
-.map-row .tile {background:var(--tint); width:clamp(145px,21%,193px); padding:2px 8px; border-radius:14px; flex:none}
+.map-list {margin-top:22px; border-top:1px solid var(--line)}
+.map-row,.lesson-list a,.winter-link {display:flex; text-decoration:none; color:var(--ink); align-items:center; gap:24px; padding:15px 6px; border-bottom:1px solid var(--line)}
+.map-row .tile {background:var(--tint); width:clamp(144px,18%,165px); padding:2px 8px; border-radius:14px; flex:none}
 .map-row .kicker,.winter-link .kicker {font-size:.78rem}
 .map-row h2,.winter-link h2,.module>h2 {font-size:1.48rem; margin:4px 0}
 .map-row p,.lesson-list a span span {display:block; font-size:.99rem; line-height:1.5; color:var(--muted)}
-.map-row .icon,.winter-link .i-arrow,.lesson-list a>.icon {margin-left:auto; width:24px; color:var(--tone); transition:transform .18s}
+.map-row>.i-arrow,.winter-link .i-arrow,.lesson-list a>.icon {margin-left:auto; width:24px; color:var(--tone); transition:transform .18s}
 .map-row:hover h2,.winter-link:hover h2,.lesson-list a:hover b {color:var(--tone)}
 .map-row:hover .i-arrow,.winter-link:hover .i-arrow,.lesson-list a:hover>.icon {transform:translateX(4px)}
 .winter-link {--tone:var(--blue); padding:22px 6px; border:none; gap:18px}
@@ -144,7 +142,14 @@ a.kicker:hover {text-decoration:underline}
 .intro p {font-size:1.1rem; line-height:1.6; max-width:var(--read); color:var(--muted)}
 .intro .lead-art {flex:none; width:26%; min-width:213px; max-width:246px; border-radius:18px; background:var(--tint); padding:5px; overflow:hidden}
 .intro svg:not(.icon) {display:block; width:100%; height:auto}
-.chapter-section {margin-top:39px; min-width:0}
+.lesson > .intro {border-bottom:0; padding-bottom:0}
+.lesson > .chapter-section {
+  border-top:1px solid var(--line);
+  margin-top:var(--section-space);
+  padding-top:var(--section-space);
+}
+.lesson > .chapter-section > :last-child {margin-bottom:0}
+.chapter-section {min-width:0}
 .chapter-section>h2,.entry h3 {margin-bottom:15px}
 .ordinal {font-size:.725em; font-weight:630; color:var(--accent); display:inline-block; margin-right:.58em}
 .permalink {display:inline-flex; justify-content:center; vertical-align:middle; min-width:35px; padding:5px; opacity:0; color:var(--muted)}
@@ -173,7 +178,7 @@ th code {background:var(--bg)}
 .index-table>span:nth-child(n+8) b {background:var(--green-soft); color:var(--teal)}
 .index-table>span:is(:nth-child(5),:nth-child(7))>:last-child {font:.87rem var(--font); color:var(--muted)}
 .reference .intro p+p {margin-top:16px; line-height:1.95; font-size:1rem}
-.reference .chapter-section {padding-bottom:13px; border-bottom:2px solid var(--accent)}
+.reference .chapter-section {margin-top:39px; padding-bottom:13px; border-bottom:2px solid var(--accent)}
 .reference .chapter-section h2 {margin:0}
 .entry {padding:22px 0; border-bottom:1px solid var(--line)}
 .entry h3,.entry p {margin:0}
@@ -224,6 +229,11 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
   .cover {padding:24px; gap:10px}
   .index-table {gap:3px}
 }
+@media (min-width:931px) and (max-width:1170px) {
+  #toc {padding-inline:8px}
+  .group-head {gap:2px}
+  #toc .group-head a {padding-inline:6px 0; gap:6px}
+}
 @media (max-width:930px) {
   :root {--top:62px; --gutter:clamp(20px,5vw,46px)}
   .top {padding:0 var(--gutter); gap:12px}
@@ -236,7 +246,7 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
   .tools {gap:7px}
 }
 @media (max-width:710px) {
-  :root {--gutter:20px}
+  :root {--gutter:20px; --section-space:19px}
   .brand {font-size:1rem; gap:8px}
   .tool:not(.return) {padding:6px; background:none; border-color:transparent}
   .tool:not(.return) .icon {width:21px; height:21px}
@@ -245,21 +255,20 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
   .tools button>span+span,kbd {display:none}
   .open-search {width:auto; justify-content:center; color:var(--ink)}
   .top {padding:0 10px; gap:7px}
-  .monogram {width:34px; height:34px; font-size:1.1rem; border-radius:9px}
+  .brand img {width:34px; height:34px}
   .intro {gap:15px 20px; padding-bottom:22px; display:block}
   .intro .lead-art {display:none}
   .intro p,.lesson,.reference {font-size:1.035rem; line-height:1.63}
-  .chapter-section {margin-top:30px}
+  .reference .chapter-section {margin-top:30px}
   .chapter-section>h2 {margin-bottom:12px}
   .permalink {min-width:26px; padding:3px}
   .cover {padding:20px; grid-template-columns:1.14fr .86fr; gap:6px}
   .cover p {font-size:1rem}
-  .cover h1,.cover h2 {font-size:1.78rem}
+  .cover h1 {font-size:1.78rem}
   .map-row {gap:16px; padding:17px 0}
-  .map-row .tile {width:28%; padding:4px}
   .map-row h2,.winter-link h2 {font-size:1.25rem}
   .map-row p {font-size:.94rem}
-  .map-row .icon {width:19px}
+  .map-row>.i-arrow {width:19px}
   .lesson-list b {font-size:1.08rem}
   .lesson-list a {gap:12px}
   .num {width:32px; height:32px}
@@ -275,19 +284,19 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
 }
 @media (max-width:550px) {
   :root {--gutter:17px; --top:58px}
-  .map-title {gap:4px 10px; margin-bottom:18px}
+  .map-title {gap:4px 10px; margin-bottom:10px}
+  .map-intro {font-size:1rem; line-height:1.52}
   .map-title h1 {font-size:1.75rem}
   .map-title span {font-size:.9rem}
   .cover {position:relative; display:flex; flex-direction:column; align-items:stretch; padding:18px; gap:8px; border-radius:15px}
   .cover>.scene {width:min(72%,245px); align-self:center; order:-1; margin:0 auto 4px}
-  .cover h1,.cover h2 {margin:5px 0 7px}
-  .start {margin-top:13px}
-  .map-list {margin-top:3px}
-  .map-row {position:relative; gap:12px}
-  .map-row p {display:none}
-  .map-row h2 {font-size:1.12rem; margin:4px 0 0}
+  .cover h1 {font-size:clamp(1.55rem,8vw,1.78rem); margin:5px 0 7px}
+  .map-list {margin-top:17px}
+  .map-row {gap:12px}
+  .map-row p {line-height:1.42}
+  .map-row h2 {font-size:1.15rem; margin:4px 0 6px}
   .map-row .kicker,.winter-link .kicker {font-size:.79rem; letter-spacing:.045em}
-  .map-row .tile {width:29%; padding:3px; border-radius:10px}
+  .map-row .tile {padding:3px; border-radius:10px}
   .map-row>.i-arrow {width:16px}
   .winter-link {padding:22px 0; gap:12px}
   .winter-link h2 {font-size:1.12rem}
@@ -315,20 +324,19 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
 @media (max-width:405px) {
   :root {--gutter:16px}
   .brand {font-size:.99rem}
-  .brand .monogram {display:none}
+  .brand img {width:28px; height:28px}
   .top {padding:0 6px; gap:1px}
   .tools {gap:0}
   .map-title {align-items:flex-start; flex-direction:column}
   .map-row {gap:9px}
   .map-row .kicker {letter-spacing:.025em}
-  .map-row h2 {font-size:1.04rem}
+  .map-row h2 {font-size:1.1rem}
   td,th {padding:8px 5px}
   .intro h1 {font-size:1.75rem}
   .index-table>span:is(:nth-child(5),:nth-child(7))>:last-child {font-size:.76rem}
 }
 @media (max-width:339px) {
   .brand {font-size:.93rem}
-  .map-row>.i-arrow {display:none}
   .tools .tool:not(.return) {min-width:40px}
 }
 @media (max-height:460px) {
@@ -342,7 +350,7 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
 }
 @media (forced-colors:active) {
   #toc a[aria-current] {outline:2px solid Highlight}
-  .tool,.start {border:1px solid ButtonText}
+  .tool,.toc-toggle {border:1px solid ButtonText}
 }
 @media print {
   .top,.rail,.pager,.permalink,.copy-code,.back-reading,.demo-host button,.skip,dialog {display:none !important}
@@ -401,7 +409,6 @@ html[data-theme=dark] {
   .theme {padding:6px}
 }
 @container toolbar (max-width:33rem) {
-  .brand .monogram {display:none}
   .brand {white-space:normal; line-height:1.12; font-size:min(1.06rem,4.35cqi)}
 }
 @container toolbar (max-width:22rem) {
@@ -409,10 +416,6 @@ html[data-theme=dark] {
   .tools .tool:not(.return) {min-width:40px}
   .tools .tool .icon,.top .tool .icon {max-width:22px; max-height:22px}
 }
-
-
-.monogram {font-size:min(21px,1.28rem); line-height:1}
-@media(max-width:710px){.monogram{font-size:min(18px,1.1rem)}}
 
 
 .old-links {border-top:1px solid var(--line); padding-top:25px}
