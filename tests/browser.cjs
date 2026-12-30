@@ -31,7 +31,16 @@ async function journey(ctx,url) {
   await open('home');
   await p.addScriptTag({content:axe.source});
   await access(p);
-  await p.click('.start');
+  assert.equal(await p.textContent('h1'),'Содержание');
+  assert.equal(await p.locator('.resume').count(),0);
+  assert.equal(await p.getAttribute('.brand img','src'),await p.getAttribute('link[rel="icon"]','href'));
+  assert.deepEqual(await p.locator('.map-row').evaluateAll(rows=>rows.map(a=>a.hash)),
+    ['#module1','#module2','#module3','#module4','#module5']);
+  assert.equal(await p.locator('#toc .ref-link').count(),3);
+  assert.doesNotMatch(await p.innerText('body'),/Открыть первый урок|Обзор (модуля|курса)/);
+  await p.click('.map-row[href="#module1"]');
+  await ready(p);
+  await p.click('.lesson-list a[href="#ch1"]');
   await ready(p);
   assert.equal(await p.locator('article').getAttribute('id'),'ch1');
   await p.click('.theme');
@@ -123,6 +132,64 @@ async function journey(ctx,url) {
   await p.close();
 }
 
+async function outline(ctx,url) {
+  const p=await ctx.newPage();
+  const toggle=p.locator('button[aria-controls="toc-ch17"]');
+  const parts=p.locator('#toc-ch17');
+  const check=async expanded=>{
+    assert.equal(await toggle.getAttribute('aria-expanded'),String(expanded));
+    assert.equal(await parts.isVisible(),expanded);
+  };
+  const flip=async (key,expanded)=>{
+    const position=()=>p.evaluate(()=>[location.hash,scrollY,localStorage.getItem('python-book:place')]);
+    const before=await position();
+    await toggle.press(key); await ready(p);
+    await check(expanded);
+    assert.ok(await toggle.evaluate(el=>el===document.activeElement));
+    assert.deepEqual(await position(),before);
+  };
+  // У старой ссылки на содержание и боковой панели один и тот же идентификатор.
+  await p.goto(url+'#toc'); await ready(p);
+  assert.equal(await p.evaluate(()=>scrollY),0);
+  assert.ok(await p.locator('#home h1').evaluate(el=>el===document.activeElement));
+  await check(false);
+  await p.click('.mod-4 .toc-toggle');
+  await flip('Space',true);
+  assert.ok(await p.isVisible('#toc-module4'));
+  assert.equal(await parts.locator('a').count(),12);
+  await flip('Enter',false);
+  await p.click('#toc .special-link'); await ready(p);
+  assert.equal(await p.getAttribute('article','id'),'ch17');
+  await check(true);
+  await parts.locator('[href="#city-review"]').click(); await ready(p);
+  await flip('Space',false);
+  await p.setViewportSize(mobile); await ready(p);
+  await p.click('.open-search');
+  await p.fill('#query','Новогодний город');
+  await p.keyboard.press('Enter'); await ready(p);
+  await p.click('.button-menu');
+  await check(true);
+  assert.equal(await parts.locator('[aria-current="location"]').getAttribute('href'),'#city-map');
+  await flip('Enter',false);
+  await flip('Space',true);
+  await p.keyboard.press('Escape'); await ready(p);
+  assert.ok(await p.locator('.button-menu').evaluate(el=>el===document.activeElement));
+  await p.click('.brand'); await ready(p);
+  assert.equal(await p.locator('.resume').getAttribute('href'),'#city-map');
+  await p.setViewportSize({width:320,height:640});
+  await p.goto(url+'#ch1'); await ready(p);
+  await p.click('.button-menu');
+  const next=p.locator('.mod-2 .toc-toggle');
+  await next.scrollIntoViewIfNeeded();
+  await next.press('Space'); await ready(p);
+  assert.ok(await next.evaluate(button=>{
+    const bounds=document.getElementById('toc').getBoundingClientRect();
+    const rect=button.getBoundingClientRect();
+    return button===document.activeElement && rect.top>=bounds.top && rect.bottom<=bounds.bottom;
+  }));
+  await p.close();
+}
+
 async function inputs(ctx,url) {
   const p=await ctx.newPage();
   await p.goto(url);
@@ -146,6 +213,10 @@ async function inputs(ctx,url) {
   await p.click('.open-search');
   for (const [q,expected] of [
     ['модуль 5','module5'],['М5У1','m5u1'],['степень','ch1-math'],
+    ['Рисование в Turtle','module4'],['Turtle. Математика для разработчика','module4'],
+    ['Объекты и классы','module5'],['Объектно-ориентированное программирование','module5'],
+    ['Turtle. Условный оператор','ch16'],['ООП. События','m5u2'],['события','m5u2'],
+    ['Классы','m5u4'],['Наследование. Продолжение','m5u6'],
     ['почему не работает Print','fix-print'],['как повторить 5 раз','ch8-range'],
     ['где ставить двоеточие','ch5-if'],['куда поставить двоеточие','ch5-if'],
     ['где поставить двоеточие?','ch5-if'],['куда ставить двоеточие','ch5-if'],
@@ -233,6 +304,7 @@ async function check(browser,url) {
   ctx.on('console',m=>{if(m.type()==='error')issues.push(m.text().slice(0,240))});
   try {
     await journey(ctx,url);
+    await outline(ctx,url);
     await inputs(ctx,url);
     await pages(ctx,url);
     assert.deepEqual(issues,[]);

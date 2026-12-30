@@ -1,1 +1,8 @@
-<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#f0eaff"/><path fill="#5e31cb" fill-rule="evenodd" d="M6 11h7a6 6 0 0 1 0 12h-3v5H6zm4 3v6h2.5a3 3 0 0 0 0-6zM18 16h4l3 8 2.5-8h4L26 30q-1 4-7 3v-3q3 0 4-2z"/><circle cx="33" cy="26" r="2.5" fill="#b75103"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Python handbook">
+  <rect width="64" height="64" rx="13" fill="#f4f0e9"/>
+  <defs><path id="snake" d="M22 24v-2c0-7.5 5.8-11.6 13-11.6h3c7 0 11.5 4.8 11.5 11.6v2c0 7.1-5.6 11.7-13 11.7H26.2C19.7 35.7 15.5 40 15.5 46.2 9.6 44.3 7.7 39.6 8.2 34.1 8.8 27.7 14.6 24 22 24Z"/></defs>
+  <use href="#snake" transform="rotate(180 32 32)" fill="#0f4a88"/>
+  <use href="#snake" fill="#ffb900" stroke="#f4f0e9" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="40.5" cy="17.7" r="2" fill="#f4f0e9"/>
+  <circle cx="23.5" cy="46.3" r="2" fill="#f4f0e9"/>
+</svg>

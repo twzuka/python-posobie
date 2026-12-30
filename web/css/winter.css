@@ -38,8 +38,8 @@
 }
 .winter .win-grid > [data-win-section],
 .winter #city-objects {
-  margin-block-start: clamp(26px, 4.35cqi, 40px);
-  padding-block-start: clamp(24px, 3.8cqi, 35px);
+  margin-block-start: var(--section-space);
+  padding-block-start: var(--section-space);
   border-top: 1px solid var(--line);
 }
 .winter :is(.win-sec-head, .win-card, .win-city-result > div, .win-city-intro, details) > p,
