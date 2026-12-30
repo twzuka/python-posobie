@@ -37,7 +37,8 @@ async function journey(ctx,url) {
   assert.deepEqual(await p.locator('.map-row').evaluateAll(rows=>rows.map(a=>a.hash)),
     ['#module1','#module2','#module3','#module4','#module5','#module6','#module7']);
   assert.equal(await p.getAttribute('#home .grad-link','href'),'#graduation');
-  assert.equal(await p.locator('#toc .ref-link').count(),3);
+  assert.deepEqual(await p.locator('#toc .ref-link').evaluateAll(as=>as.map(a=>a.hash)),['#words','#fix']);
+  assert.equal(await p.locator('#home a[href^="#keys"]').count(),0);
   assert.doesNotMatch(await p.innerText('body'),/Открыть первый урок|Обзор (модуля|курса)/);
   await p.click('.map-row[href="#module1"]');
   await ready(p);
@@ -286,7 +287,11 @@ async function inputs(ctx,url) {
   assert.equal(await p.locator('.old-links a').count(),1);
   assert.equal(await p.getAttribute('html','data-theme'),'light');
   await p.click('.open-search');
+  assert.deepEqual(await p.locator('#results a').evaluateAll(as=>as.map(a=>a.hash)),['#words','#fix']);
   for (const [q,expected] of [
+    ['чтение программы','ch1-rules'],['как читать код','ch4-nested'],
+    ['как запустить первый пример','ch1-print'],['висит на input','ch2-input'],
+    ['как остановить программу','ch7-infinite'],['проверить код','ch11-bug'],
     ['модуль 5','module5'],['М5У1','m5u1'],['степень','ch1-math'],
     ['Основы языка','module1'],['Основы Python','module1'],
     ['Управляющие конструкции','module2'],['Условия и циклы','module2'],
@@ -313,6 +318,7 @@ async function inputs(ctx,url) {
     await p.fill('#query',q);
     const first=await p.locator('#results a').evaluateAll(links=>links[0]?.getAttribute('href'));
     assert.equal(first,'#'+expected,q);
+    assert.equal(await p.locator('#results a[href^="#keys"]').count(),0,q);
   }
   await p.fill('#query',noise);
   assert.equal(await p.locator('[data-noise]').count(),0);
