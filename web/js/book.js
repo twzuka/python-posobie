@@ -16,7 +16,6 @@
     snow:'M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M20 13l-4 1 1 4M4 13l4 1-1 4M20 11l-4-1 1-4',
     words:'M12 6C8 3 5 4 2 4v15c3 0 6-1 10 2 4-3 7-2 10-2V4c-3 0-6-1-10 2Zm0 0v15',
     fix:'M12 3 1.8 21h20.4L12 3Zm0 6v5m0 3v.4',
-    keys:'M4 3h12l4 4v14H4zM9 9l3 3-3 3m4 0h3',
     history:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',
     copy:'M9 9h11v12H9zM15 6V3H4v12h2', check:'M4 12l5 5L20 6',
     link:'M9 15l6-6M7.5 10 5 12.5a4.6 4.6 0 0 0 6.5 6.5l2.5-2.5M10 7.5 12.5 5a4.6 4.6 0 0 1 6.5 6.5L16.5 14'
@@ -36,7 +35,8 @@
   const lessons = [...modules.flatMap(m => m.lessons), graduation];
   // A title alone should never replace the reader's last explanation.
   const readable = id => id==='ch17'||(lessons.includes(id)&&pages[id].sections.length>0);
-  const refs = ['words','fix','keys'];
+  const listedRefs = ['words','fix'];
+  const refs = [...listedRefs,'keys']; // Сохраняем прямой вход по старым ссылкам.
   const winter = {id:'ch17',title:'Новогодний город',sections:WinterBook.sections};
   const main = $('#text'), toc = $('#toc'), drawer = $('#drawer'), menu = $('.button-menu');
   const dialog = $('#lookup'), input = $('#query'), results = $('#results'), meaning = $('#meaning');
@@ -142,7 +142,7 @@
       <div class="rail-group" role="group" aria-label="Выпускной">${tocEntry(graduation)}</div>
       ${tocGroup(winter)}
       <div class="rail-group refs"><div class="toc-label">Справочник</div>
-      ${refs.map(tocEntry).join('')}</div>`;
+      ${listedRefs.map(tocEntry).join('')}</div>`;
   }
   function exposeInToc(force=false,target=null) {
     const active = target||$('[aria-current="location"]',toc)||$('[aria-current="page"]',toc);
@@ -200,6 +200,7 @@
       if(typeof value!=='string')continue;
       const target=destination(value);
       if(!target||seen.has(target.id)||target.pid==='home')continue;
+      if(target.pid==='keys'&&location.hash!=='#saved')continue;
       const p=getPage(target.pid);
       if(!p) continue;
       const section=p.sections?.find(s=>s.id===target.id);
@@ -270,7 +271,7 @@
     results.scrollTop=0;
     if(!q){
       count.textContent='Например, «как повторить 5 раз» или «NameError».';
-      results.innerHTML=refs.map(id=>`<a href="#${id}">${icon(id)}<b>${E(pages[id].title)}</b></a>`).join('');
+      results.innerHTML=listedRefs.map(id=>`<a href="#${id}">${icon(id)}<b>${E(pages[id].title)}</b></a>`).join('');
       return;
     }
     if(!search)search=BookSearch.create(BookSearch.records(BookData).concat(WinterBook.records()));

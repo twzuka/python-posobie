@@ -164,13 +164,13 @@
     if (looksJoined(s)) return ['ch2-convert', 'ch2-types'];
     if (/вместо/.test(s) && /получ|выв[ое]|печат/.test(s) && /\d+ \D+\d+/.test(s)) return ['fix-logic', 'ch11-bug'];
     if (/скоб(?:к|ок)/.test(s) && (has('пропуск', 'ошибка') || /забыл|не .*закры|потеря|не хват|перепут/.test(s)))
-      return ['fix-bracket', 'ch1-errors', 'keys-editor'];
+      return ['fix-bracket', 'ch1-errors'];
     if (/код|подчеркн|строк/.test(s) && /красн/.test(s) && /почему|подсве|ошиб|подчерк|программ/.test(s))
-      return ['ch1-errors', 'keys-editor', 'fix'];
+      return ['ch1-errors', 'fix'];
     if (has('ввод', 'input') && (has('завис') || /замер|застыл|не идет дальше/.test(s)))
-      return ['ch2-input', 'keys-terminal', 'fix-loop'];
+      return ['ch2-input', 'fix-loop'];
     if (/программ|код|окно/.test(s) && /замерл|застыл|не отвеча|не идет дальше/.test(s))
-      return ['fix-loop', 'keys-terminal', 'ch2-input'];
+      return ['fix-loop', 'ch2-input'];
     if (has('отступ') && /не так|неправ|как исправ/.test(s)) return ['fix-indent', 'fix-align', 'ch5-if'];
     if (has('print', 'принт') && /не работ|не видит|не распозна|большой букв/.test(s)) return ['fix-print', 'ch1-errors', 'ch1-print'];
     if (has('функция') && has('вывод') && trouble) return ['ch10-return', 'fix-return', 'fix-none'];
@@ -179,7 +179,7 @@
     if (has('символ') && /не совпад|не равн|различа|отлича/.test(s) && /букв|регистр/.test(s))
       return ['ch3-lower', 'ch5-strings', 'fix-find'];
     if (/файл/.test(s) && /двух|два|нескольк/.test(s) && /объедин|собра|соедини|запуст/.test(s))
-      return ['ch13-modules', 'keys-modules'];
+      return ['ch13-modules'];
     if (/монетк|подброс.*монет|брос.*монет|орел.*решк/.test(s)) return ['ch12-library'];
 
     // For object behaviour, the receiver and the event matter as much as the verb.
@@ -228,7 +228,7 @@
     if (has('черепаха') && trouble && /не двига|не едет|не идет|не сдви|не движ/.test(s))
       return ['m5u1-errors', 'fix-bound', 'ch14-start'];
     if (has('черепаха') && has('остановка') && !has('цикл', 'граница', 'завис'))
-      return ['keys-terminal', 'ch14-start', 'm5u2-edge'];
+      return ['ch7-infinite', 'ch14-start', 'm5u2-edge'];
     if (has('рисовать') && !trouble && /квадрат|многоугол/.test(s)) return ['ch15-square'];
     if (has('черепаха') && !trouble) {
       if (/\bwhile\b/.test(s)) return ['ch15-radius', 'ch7-loop'];
@@ -266,7 +266,7 @@
       if (has('цикл') && trouble && (has('запуск') && !has('остановка', 'завис') || /ни (?:разу|одного)|не выполн|пропуска|не (?:заход|зашел|вход)/.test(s)))
         return ['fix-skip', 'ch7-loop'];
       if (has('завис') || trouble && has('остановка') || /без конца|снова и снова|все время|постоянно|одно и то же|не переста/.test(s))
-        return ['fix-loop', 'ch7-infinite', 'keys-terminal', 'ch8-break'];
+        return ['fix-loop', 'ch7-infinite', 'ch8-break'];
       if (has('цикл') && /(?:один|первый) раз|одн[ау] попытк/.test(s)) return ['fix-early', 'ch7-loop'];
       if (has('цикл') && has('остановка')) return ['ch8-break', 'ch7-infinite'];
       if (has('цикл') && has('сумма') && /сумм|нак[ао]п/.test(s)) return trouble ? ['fix-total', 'ch7-total'] : ['ch7-total', 'ch7-repeat'];
@@ -319,7 +319,7 @@
     if (has('строка') && has('число') && /в (?:целое )?число|из (?:строки|текста)/.test(s)) return ['ch2-convert'];
     if (has('ввод') && has('число')) return ['ch2-convert'];
     if (has('ввод') && /имя|ответ|данные|строк|текст|клавиатур|возраст|фамили/.test(s)) return ['ch2-input'];
-    if (has('запуск') && /пример|программ|код/.test(s) && !trouble) return ['keys-run'];
+    if (has('запуск') && /пример|программ|код/.test(s) && !trouble) return ['ch1-print'];
     if (has('вывод') && /числ|ответ|экран|текст|слов|результат|сообщение/.test(s)) return ['ch1-print'];
     return [];
   }
@@ -385,6 +385,7 @@
       addressOnly: !m.lessons.some(id => pages[id].sections.length)
     }));
     for (const page of Object.values(pages)) {
+      if (page.id === 'keys') continue;
       const chapter = page.title;
       const lesson = page.m || page.id === graduation;
       rows.push({id: page.id, title: chapter, chapter, kind: lesson ? 'chapter' : page.id,

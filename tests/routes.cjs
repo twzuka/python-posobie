@@ -73,7 +73,8 @@ async function addresses(ctx,url,all) {
   const {owners,aliases}=JSON.parse(raw.slice(raw.indexOf('=')+1).trim().slice(0,-1));
   const routes=all ? [...Object.keys(owners),...Object.keys(aliases)] :
     ['home','ch1','ch5-if','ch8-range','chproject','ch17','m5u1/race','city-review',
-      'ch1-run','words-algorithm','fix-print','keys-terminal','pairCode','toc',
+      'ch1-run','words-algorithm','fix-print','pairCode','toc',
+      'keys','keys-group-run','keys-terminal','keys-group-commands','keys-commands',
       'module6','m6u8','module7','m7u1','graduation'];
   async function worker(jobs) {
     const p=await ctx.newPage();
