@@ -47,7 +47,7 @@ main:focus,main [tabindex="-1"]:focus {outline:0}
 .skip:focus {position:fixed; z-index:20; top:10px; left:12px; padding:10px 18px; background:var(--bg)}
 .icon {display:block; flex:none; width:1.25rem; height:1.25rem}
 [data-icon] {display:inline-flex; flex:none; align-items:center; justify-content:center}
-.top,.tools,.brand,.tool,.toc-home,.ref-link,.group-head a,summary,.map-title,.resume,.winter-link,.dialog-top,.field {display:flex; align-items:center}
+.top,.tools,.brand,.tool,.toc-home,.ref-link,.grad-link,.group-head a,summary,.map-title,.resume,.single-link,.dialog-top,.field {display:flex; align-items:center}
 .top {position:sticky; top:0; z-index:10; height:var(--top); padding:0 28px; background:var(--bg); border-bottom:1px solid var(--line); gap:16px}
 .brand {color:var(--ink); gap:11px; font-size:1.19rem; font-weight:660; letter-spacing:-.025em; text-decoration:none; white-space:nowrap}
 .brand img {flex:none; width:39px; height:39px}
@@ -87,12 +87,14 @@ a[aria-current] .icon {color:inherit}
 #toc .parts a[aria-current] {color:var(--accent)}
 .rail-group {margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
 .ref-link {font-weight:510}
+#toc .grad-link {font-weight:615}
+.grad-link .i-cap {color:var(--accent)}
 .special-link .icon {color:var(--blue)}
 .refs .toc-label {margin-bottom:6px}
 main {width:min(calc(100% - 2 * var(--gutter)),var(--measure)); min-width:0; margin:0 auto; padding:38px 0 80px}
 main article {min-width:0; overflow-wrap:anywhere}
-.mod-1 {--tone:var(--accent); --tint:var(--soft)}
-.mod-2 {--tone:var(--teal); --tint:var(--green-soft)}
+.mod-1,.mod-6 {--tone:var(--accent); --tint:var(--soft)}
+.mod-2,.mod-7 {--tone:var(--teal); --tint:var(--green-soft)}
 .mod-3 {--tone:var(--orange); --tint:var(--orange-soft)}
 .mod-4 {--tone:var(--blue); --tint:var(--blue-soft)}
 .mod-5 {--tone:var(--red); --tint:var(--red-soft)}
@@ -111,16 +113,17 @@ a.kicker:hover {text-decoration:underline}
 .cover p {font-size:1.08rem; max-width:39ch; line-height:1.56}
 .scene {width:100%; height:auto; aspect-ratio:5/3}
 .map-list {margin-top:22px; border-top:1px solid var(--line)}
-.map-row,.lesson-list a,.winter-link {display:flex; text-decoration:none; color:var(--ink); align-items:center; gap:24px; padding:15px 6px; border-bottom:1px solid var(--line)}
+.map-row,.lesson-list a,.single-link {display:flex; text-decoration:none; color:var(--ink); align-items:center; gap:24px; padding:15px 6px; border-bottom:1px solid var(--line)}
 .map-row .tile {background:var(--tint); width:clamp(144px,18%,165px); padding:2px 8px; border-radius:14px; flex:none}
-.map-row .kicker,.winter-link .kicker {font-size:.78rem}
-.map-row h2,.winter-link h2,.module>h2 {font-size:1.48rem; margin:4px 0}
+.map-row .kicker,.single-link .kicker {font-size:.78rem}
+.map-row h2,.single-link h2,.module>h2 {font-size:1.48rem; margin:4px 0}
 .map-row p,.lesson-list a span span {display:block; font-size:.99rem; line-height:1.5; color:var(--muted)}
-.map-row>.i-arrow,.winter-link .i-arrow,.lesson-list a>.icon {margin-left:auto; width:24px; color:var(--tone); transition:transform .18s}
-.map-row:hover h2,.winter-link:hover h2,.lesson-list a:hover b {color:var(--tone)}
-.map-row:hover .i-arrow,.winter-link:hover .i-arrow,.lesson-list a:hover>.icon {transform:translateX(4px)}
-.winter-link {--tone:var(--blue); padding:22px 6px; border:none; gap:18px}
-.winter-link>.i-snow {color:var(--blue); width:48px; height:48px; padding:8px; border-radius:50%; background:var(--blue-soft)}
+.map-row>.i-arrow,.single-link .i-arrow,.lesson-list a>.icon {margin-left:auto; width:24px; color:var(--tone); transition:transform .18s}
+.map-row:hover h2,.single-link:hover h2,.lesson-list a:hover b {color:var(--tone)}
+.map-row:hover .i-arrow,.single-link:hover .i-arrow,.lesson-list a:hover>.icon {transform:translateX(4px)}
+.single-link {padding:22px 6px; gap:18px}
+.winter-link {--tone:var(--blue); --tint:var(--blue-soft); border:none}
+.single-link>.icon:first-child {color:var(--tone); width:48px; height:48px; padding:8px; border-radius:50%; background:var(--tint)}
 .module>h2 {margin:32px 0 13px}
 .lesson-list {list-style:none; padding:0; border-top:1px solid var(--line)}
 .lesson-list a {gap:17px; padding:18px 5px}
@@ -266,7 +269,7 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
   .cover p {font-size:1rem}
   .cover h1 {font-size:1.78rem}
   .map-row {gap:16px; padding:17px 0}
-  .map-row h2,.winter-link h2 {font-size:1.25rem}
+  .map-row h2,.single-link h2 {font-size:1.25rem}
   .map-row p {font-size:.94rem}
   .map-row>.i-arrow {width:19px}
   .lesson-list b {font-size:1.08rem}
@@ -295,11 +298,11 @@ dialog .dialog-top {justify-content:space-between; gap:18px; margin-bottom:15px}
   .map-row {gap:12px}
   .map-row p {line-height:1.42}
   .map-row h2 {font-size:1.15rem; margin:4px 0 6px}
-  .map-row .kicker,.winter-link .kicker {font-size:.79rem; letter-spacing:.045em}
+  .map-row .kicker,.single-link .kicker {font-size:.79rem; letter-spacing:.045em}
   .map-row .tile {padding:3px; border-radius:10px}
   .map-row>.i-arrow {width:16px}
-  .winter-link {padding:22px 0; gap:12px}
-  .winter-link h2 {font-size:1.12rem}
+  .single-link {padding:22px 0; gap:12px}
+  .single-link h2 {font-size:1.12rem}
   .num {font-size:.93rem}
   .lesson-list a {padding:15px 0; gap:11px}
   .lesson-list a>span span {font-size:.94rem}

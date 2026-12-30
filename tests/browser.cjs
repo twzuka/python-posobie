@@ -35,7 +35,8 @@ async function journey(ctx,url) {
   assert.equal(await p.locator('.resume').count(),0);
   assert.equal(await p.getAttribute('.brand img','src'),await p.getAttribute('link[rel="icon"]','href'));
   assert.deepEqual(await p.locator('.map-row').evaluateAll(rows=>rows.map(a=>a.hash)),
-    ['#module1','#module2','#module3','#module4','#module5']);
+    ['#module1','#module2','#module3','#module4','#module5','#module6','#module7']);
+  assert.equal(await p.getAttribute('#home .grad-link','href'),'#graduation');
   assert.equal(await p.locator('#toc .ref-link').count(),3);
   assert.doesNotMatch(await p.innerText('body'),/Открыть первый урок|Обзор (модуля|курса)/);
   await p.click('.map-row[href="#module1"]');
@@ -190,6 +191,80 @@ async function outline(ctx,url) {
   await p.close();
 }
 
+async function sectionRefresh(ctx,url) {
+  const p=await ctx.newPage();
+  await p.goto(url+'#ch16-err-item'); await ready(p);
+  // Воспроизводим изменение высоты текста и сдвиг окна в одном кадре.
+  const position=await p.evaluate(()=>{
+    const h=document.getElementById('ch16-errors');
+    const top=h.getBoundingClientRect().top;
+    document.documentElement.style.overflowAnchor='none';
+    h.closest('section').previousElementSibling.style.marginBottom='64px';
+    scrollBy(0,150);
+    return top;
+  });
+  // Перед обновлением ждём, пока ResizeObserver вернёт заголовок на место.
+  await p.waitForFunction(y=>Math.abs(document.getElementById('ch16-errors').getBoundingClientRect().top-y)<2,position);
+  for(const phase of ['layout','reload']) {
+    if(phase==='reload')await p.reload();
+    await ready(p);
+    const top=await p.locator('#ch16-errors').evaluate(h=>h.getBoundingClientRect().top);
+    assert.ok(Math.abs(top-position)<2,phase+' #ch16-errors y='+top);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('python-book:place')),'ch16-errors');
+  }
+  await p.close();
+}
+
+async function lastLessons(ctx,url) {
+  const p=await ctx.newPage();
+  await p.goto(url+'#ch5-if'); await ready(p);
+  const items=await p.evaluate(()=>{
+    const {modules,pages,graduation}=BookData;
+    return [...modules.slice(5).flatMap(m=>m.lessons),graduation]
+      .map(id=>({id,title:pages[id].title,filled:pages[id].sections.length>0}));
+  });
+  assert.ok(items.length>=13);
+  await p.click('.brand'); await ready(p);
+  await p.click('.map-row.mod-6'); await ready(p);
+  const offset=await p.evaluate(()=>{
+    const link=document.querySelector('.lesson-list a[href="#m6u8"]');
+    link.scrollIntoView({block:'center'});
+    const y=scrollY;
+    link.click();
+    return y;
+  });
+  assert.ok(offset>0);
+  await p.waitForSelector('article#m6u8');
+  await p.goBack(); await p.waitForSelector('article#module6'); await ready(p);
+  assert.ok(Math.abs(await p.evaluate(()=>scrollY)-offset)<2);
+  await p.click('.lesson-list a[href="#m6u1"]');
+  let place='ch5-if';
+  for(const {id,title,filled} of items) {
+    await ready(p);
+    assert.equal(await p.getAttribute('article','id'),id);
+    assert.equal(await p.textContent('h1'),title);
+    assert.equal(await p.getAttribute('#toc [aria-current="page"]','href'),'#'+id);
+    if(!filled) {
+      assert.deepEqual(await p.locator('article > *').evaluateAll(els=>els.map(e=>e.tagName)),['H1','NAV']);
+      assert.equal(await p.evaluate(()=>localStorage.getItem('python-book:place')),place);
+    } else place=id;
+    await p.click('.pager a:last-child');
+  }
+  await ready(p);
+  assert.equal(await p.getAttribute('.resume','href'),'#'+place);
+  await p.setViewportSize(mobile);
+  await p.click('.button-menu');
+  await p.click('#toc .grad-link'); await ready(p);
+  assert.equal(await p.getAttribute('article','id'),'graduation');
+  await p.click('.open-search');
+  for(const q of ['Python','Простой редактор','игра','списки','симулятор','тест']) {
+    await p.fill('#query',q);
+    const links=await p.locator('#results a').evaluateAll(rows=>rows.map(a=>a.hash.slice(1)));
+    assert.ok(!items.some(x=>!x.filled && links.includes(x.id)),q);
+  }
+  await p.close();
+}
+
 async function inputs(ctx,url) {
   const p=await ctx.newPage();
   await p.goto(url);
@@ -216,6 +291,7 @@ async function inputs(ctx,url) {
     ['Основы языка','module1'],['Основы Python','module1'],
     ['Управляющие конструкции','module2'],['Условия и циклы','module2'],
     ['Вложенные управляющие конструкции','ch9-plan'],
+    ['М6У8','m6u8'],['модуль 7','module7'],['М7У4','m7u4'],['урок 36','graduation'],
     ['Рисование в Turtle','module4'],['Turtle. Математика для разработчика','module4'],
     ['Объекты и классы','module5'],['Объектно-ориентированное программирование','module5'],
     ['Turtle. Условный оператор','ch16'],['ООП. События','m5u2'],['события','m5u2'],
@@ -286,7 +362,7 @@ async function pages(ctx,url) {
     return {pages:ids.length,links:links.size,demos:demos.size,errors};
   },Object.keys(pins.examples));
   assert.deepEqual(stats.errors,[]);
-  assert.ok(stats.pages>=33 && stats.demos>=14);
+  assert.ok(stats.pages>=48 && stats.demos>=14);
   console.log(url.split(':')[0], stats);
   await p.close();
 }
@@ -308,6 +384,8 @@ async function check(browser,url) {
   try {
     await journey(ctx,url);
     await outline(ctx,url);
+    await sectionRefresh(ctx,url);
+    await lastLessons(ctx,url);
     await inputs(ctx,url);
     await pages(ctx,url);
     assert.deepEqual(issues,[]);

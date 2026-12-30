@@ -374,20 +374,23 @@
 
   // The builder emits a small, fixed subset of HTML. Preserve spaces between
   // neighbouring table cells and list items without requiring a DOM or server.
-  function records({modules, pages}) {
+  function records({modules, pages, graduation}) {
     const entities = {lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ', amp: '&'};
     const text = s => s.replace(/<[^>]+>/g, ' ')
       .replace(/&(lt|gt|quot|apos|#39|nbsp|amp);/g, (_, key) => entities[key]);
     const body = parts => parts.map(part => typeof part === 'string' ? text(part) :
       [part.code, part.stdin, part.stdout].filter(Boolean).join(' ')).join(' ').replace(/\s+/g, ' ').trim();
     const rows = modules.map(m => ({
-      id: m.id, title: m.title, chapter: 'Модуль ' + m.n, kind: 'module', body: m.desc
+      id: m.id, title: m.title, chapter: 'Модуль ' + m.n, kind: 'module', body: m.desc,
+      addressOnly: !m.lessons.some(id => pages[id].sections.length)
     }));
     for (const page of Object.values(pages)) {
       const chapter = page.title;
-      rows.push({id: page.id, title: chapter, chapter, kind: page.m ? 'chapter' : page.id, body: body(page.intro)});
+      const lesson = page.m || page.id === graduation;
+      rows.push({id: page.id, title: chapter, chapter, kind: lesson ? 'chapter' : page.id,
+        body: body(page.intro), addressOnly: !page.sections.length});
       for (const section of page.sections) {
-        rows.push({id: section.id, title: section.title, chapter, kind: page.m ? 'section' : page.id, body: body(section.blocks)});
+        rows.push({id: section.id, title: section.title, chapter, kind: lesson ? 'section' : page.id, body: body(section.blocks)});
       }
     }
     return rows;
@@ -395,7 +398,9 @@
 
   function create(records) {
     const {topics = {}, prefer = {}, related = {}} = global.BookTerms || {};
-    const docs = new Map(records.map(d => [d.id, d]));
+    // Урок по номеру можно открыть всегда. В тематическом поиске участвует только материал.
+    const addresses = new Map(records.map(d => [d.id, d]));
+    const docs = new Map(records.filter(d => !d.addressOnly).map(d => [d.id, d]));
     const chapters = records.filter(d => d.kind === 'chapter');
     const modules = new Map((global.BookData?.modules || []).map(m => [m.n, m]));
     const ordinals = ['первый', 'второй', 'третий', 'четвертый', 'пятый', 'шестой', 'седьмой', 'восьмой', 'девятый', 'десятый'];
@@ -485,7 +490,7 @@
       const marker = input.length > 600 ? lastError(plain(input.slice(-600))) || lastError(q) : lastError(q);
       if (!q && !marker) return [];
       const target = !marker && input.length <= 600 ? address(q) : undefined;
-      if (target !== undefined) return docs.has(target) ? [{...docs.get(target), score: 1800}] : [];
+      if (target !== undefined) return addresses.has(target) ? [{...addresses.get(target), score: 1800}] : [];
       const result = new Map();
       function pin(id, score) {
         if (docs.has(id)) result.set(id, Math.max(score, result.get(id) || 0));

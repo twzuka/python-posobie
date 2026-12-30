@@ -1,7 +1,7 @@
 /* Общая оболочка. Обычные скрипты работают и с file://, и в подкаталоге Pages. */
 (() => {
   'use strict';
-  const {pages, modules, owners, aliases} = BookData;
+  const {pages, modules, graduation, owners, aliases} = BookData;
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const byId = id => document.getElementById(id);
@@ -10,6 +10,7 @@
     menu:'M3 5h18M3 12h18M3 19h18', x:'M5 5l14 14M5 19 19 5',
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
     right:'M8.5 5 15.5 12 8.5 19', arrow:'M3 12h18m-7-7 7 7-7 7', back:'M21 12H3m7-7-7 7 7 7',
+    cap:'M2 9 12 4l10 5-10 5L2 9Z M6 11v5c3 3 9 3 12 0v-5 M22 9v7',
     home:'M2.5 11 12 3l9.5 8M5 9v12h5v-7h4v7h5V9',
     theme:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 3a9 9 0 0 0 0 18Z',
     snow:'M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M20 13l-4 1 1 4M4 13l4 1-1 4M20 11l-4-1 1-4',
@@ -32,7 +33,9 @@
       return raw && raw.length<=131072 ? JSON.parse(raw) : null;
     }catch(_){return null}
   }
-  const lessons = modules.flatMap(m => m.lessons);
+  const lessons = [...modules.flatMap(m => m.lessons), graduation];
+  // A title alone should never replace the reader's last explanation.
+  const readable = id => id==='ch17'||(lessons.includes(id)&&pages[id].sections.length>0);
   const refs = ['words','fix','keys'];
   const winter = {id:'ch17',title:'Новогодний город',sections:WinterBook.sections};
   const main = $('#text'), toc = $('#toc'), drawer = $('#drawer'), menu = $('.button-menu');
@@ -57,7 +60,7 @@
   if (/Mac/i.test(navigator.platform)) $('kbd').dataset.keys='⌘ K';
 
   function art(n, size='scene', hint='') {
-    const small=size==='icon', folder=small&&n===5?'':theme()+'/';
+    const small=size==='icon', folder=n>=6||(small&&n===5)?'':theme()+'/';
     return `<img class="art ${size}" data-art alt="${E(hint)}" width="${small?48:480}" height="${small?48:288}" src="assets/map/${folder}0${n}-${size}.svg">`;
   }
   const alt = [
@@ -98,8 +101,9 @@
     tocLink(s.id,(p.m?(i+1)+'. ':'')+s.title,'part')).join('');
   function tocEntry(id) {
     const p=pages[id];
-    const link=p.m?tocLink(id,p.title):tocLink(id,p.title,'ref-link',icon(id));
-    return link+(current===id?`<div class="parts">${sectionLinks(p)}</div>`:'');
+    const link=id===graduation?tocLink(id,p.title,'grad-link',icon('cap')):
+      p.m?tocLink(id,p.title):tocLink(id,p.title,'ref-link',icon(id));
+    return link+(current===id&&p.sections.length?`<div class="parts">${sectionLinks(p)}</div>`:'');
   }
   function tocGroup(p) {
     const special=p===winter, key='toc-'+p.id;
@@ -135,6 +139,7 @@
     toc.innerHTML = `<div class="toc-label">Оглавление</div>
       ${tocLink('home','Главная','toc-home',icon('home'))}
       <div class="modules">${modules.map(tocGroup).join('')}</div>
+      <div class="rail-group" role="group" aria-label="Выпускной">${tocEntry(graduation)}</div>
       ${tocGroup(winter)}
       <div class="rail-group refs"><div class="toc-label">Справочник</div>
       ${refs.map(tocEntry).join('')}</div>`;
@@ -183,7 +188,7 @@
   });
   function resume() {
     const target = [get('place'),legacy('place')?.id].map(destination)
-      .find(v=>v&&(pages[v.pid]?.m||v.pid==='ch17'));
+      .find(v=>v&&readable(v.pid));
     if(!target) return '';
     const p=getPage(target.pid), title=p.sections.find(s=>s.id===target.id)?.title;
     return `<a class="resume" href="#${target.id}">${icon('history')}<span>Продолжить чтение <b>${E(p.title)}${title?' · '+E(title):''}</b></span>${icon('arrow')}</a>`;
@@ -206,25 +211,26 @@
   }
   function home() {
     return `<article id="home" class="map">
-      <div class="map-title"><h1>Содержание</h1><span>${modules.length} модулей · ${count(lessons.length)}</span></div>
+      <div class="map-title"><h1>Содержание</h1><span>${modules.length} модулей и выпускной · ${lessons.length} занятий</span></div>
       <p class="map-intro">Здесь ты найдёшь понятные объяснения Python, примеры кода, наглядные схемы и разборы распространённых ошибок. Выбери нужную тему или вернись к материалу, который изучаешь сейчас.</p>
       ${resume()}
       <div class="map-list">${modules.map(m=>`<a href="#${m.id}" class="map-row mod-${m.n}">
         <div class="tile">${art(m.n)}${art(m.n,'icon')}</div>
         <div><div class="kicker">Модуль ${m.n} · ${count(m.lessons.length)}</div>
-        <h2>${E(m.title)}</h2><p>${E(m.desc)}</p></div>${icon('arrow')}</a>`).join('')}</div>
-      <a class="winter-link" href="#ch17">${icon('snow')}<div><span class="kicker">Специальная глава</span><h2>Новогодний город</h2></div>${icon('arrow')}</a>
+        <h2>${E(m.title)}</h2>${m.desc?`<p>${E(m.desc)}</p>`:''}</div>${icon('arrow')}</a>`).join('')}</div>
+      <a class="single-link grad-link" href="#${graduation}">${icon('cap')}<h2>${E(heading(graduation))}</h2>${icon('arrow')}</a>
+      <a class="single-link winter-link" href="#ch17">${icon('snow')}<div><span class="kicker">Специальная глава</span><h2>Новогодний город</h2></div>${icon('arrow')}</a>
       ${oldLinks()}
     </article>`;
   }
   function modulePage(m) {
     return `<article id="${m.id}" class="module mod-${m.n}">
       <div class="cover"><div><a class="kicker" href="#home">Содержание</a> <span class="kicker">· Модуль ${m.n}</span>
-      <h1>${E(m.title)}</h1><p>${E(m.desc)}</p></div>
+      <h1>${E(m.title)}</h1>${m.desc?`<p>${E(m.desc)}</p>`:''}</div>
       ${art(m.n,'scene',alt[m.n-1])}</div>
       <h2>Уроки модуля</h2>
       <ol class="lesson-list">${m.lessons.map((id,i)=>`<li><a href="#${id}"><span class="num">${i+1}</span>
-      <span><b>${E(pages[id].title)}</b><span>${E(pages[id].task)}</span></span>${icon('arrow')}</a></li>`).join('')}</ol>
+        <span><b>${E(pages[id].title)}</b>${pages[id].task?`<span>${E(pages[id].task)}</span>`:''}</span>${icon('arrow')}</a></li>`).join('')}</ol>
       ${neighbors(modules.map(x=>x.id),m.id)}
     </article>`;
   }
@@ -243,13 +249,18 @@
     return out+'</section>';
   }
   function chapter(p) {
+    if(!p.sections.length) {
+      return `<article class="lesson" id="${p.id}"><h1>${E(p.title)}</h1>${neighbors(lessons,p.id)}</article>`;
+    }
     const m=modules[p.m-1];
-    const lead=m?`<a class="kicker" href="#${m.id}">${partTitle(m)}</a>`:'<span class="kicker">Справочник</span>';
+    const lesson=lessons.includes(p.id);
+    const lead=m?`<a class="kicker" href="#${m.id}">${partTitle(m)}</a>`:
+      lesson?'<a class="kicker" href="#home">Выпускной</a>':'<span class="kicker">Справочник</span>';
     const picture = m ? BookExamples.lead(p.id,art(m.n)) : '';
-    return `<article class="${m?'lesson mod-'+m.n:'reference'}" id="${p.id}">
+    return `<article class="${m?'lesson mod-'+m.n:lesson?'lesson':'reference'}" id="${p.id}">
       <div class="intro"><div>${lead}<h1>${E(p.title)}</h1>${p.intro.join('')}</div>${picture}</div>
       ${p.sections.map((s,i)=>sectionHTML(s,i,p)).join('')}
-      ${m?neighbors(lessons,p.id):`<a class="ref-top" href="#${p.id}">К началу справочника ↑</a>`}
+      ${lesson?neighbors(lessons,p.id):`<a class="ref-top" href="#${p.id}">К началу справочника ↑</a>`}
     </article>`;
   }
 
@@ -341,7 +352,7 @@
     }
     else if(pages[pid]) {
       main.innerHTML=chapter(pages[pid]);
-      if(pages[pid].m) {
+      if(readable(pid)) {
         const dispose=BookExamples.mount(main,pages[pid]);
         if(typeof dispose==='function')cleanup.push(dispose);
         glossary();
@@ -377,7 +388,7 @@
       point={id,version:navVersion,offset:aligned?null:heading.getBoundingClientRect().top-$('.top').offsetHeight};
     if(activeSection===id) return;
     activeSection=id;
-    if(pages[current]?.m||current==='ch17') save('place',id);
+    if(readable(current)) save('place',id);
     let section=id;
     if(refs.includes(current)&&id!==current) {
       for(const s of pages[current].sections) {
@@ -434,8 +445,10 @@
   function remember() {
     clearTimeout(scrollTimer);
     if(lastAnchor!==location.hash||lastAnchor.length>513||!destination(activeSection))return;
+    // В длинном списке ссылку можно открыть раньше, чем браузер сообщит о прокрутке.
+    const scrolledList=!stops.length&&scrollY>0;
     const state={...history.state,route:location.hash,section:activeSection,
-      offset:aligned?null:byId(activeSection)?.getBoundingClientRect().top,
+      offset:aligned&&!scrolledList?null:byId(activeSection)?.getBoundingClientRect().top,
       width:innerWidth,height:innerHeight};
     if(current==='ch17')state.hints=$$('details',main).map(el=>el.open);
     try{history.replaceState(state,'')}catch(_){}
@@ -448,7 +461,7 @@
     $('.back-reading',main)?.remove();
     const state=history.state;
     const origin=destination(state?.reading);
-    if(!origin||(!pages[origin.pid]?.m&&origin.pid!=='ch17'))return;
+    if(!origin||!readable(origin.pid))return;
     const host=id===current?$('.intro>div',main):byId(id).parentElement;
     const back=document.createElement('a');
     back.className='back-reading'; back.href='#'+origin.id;
@@ -491,6 +504,12 @@
     requestedPosition=scrollY;
     aligned=!Number.isFinite(restore);
   }
+  function realign(dest,restore) {
+    bring(dest,restore,false);
+    mark(dest.id);
+    // При смене шрифта прокрутка могла записать в историю соседний раздел.
+    if(history.state?.route===location.hash)remember();
+  }
   // Шрифты и демонстрации могут изменить высоту текста через несколько кадров.
   // Любое действие читателя снимает привязку к заголовку.
   function pin(dest,restore) {
@@ -503,7 +522,7 @@
         if(version!==navVersion||readerAction!==action)return;
         const top=anchor.getBoundingClientRect().top+scrollY;
         if(Math.abs(top-y)<1)return;
-        y=top;bring(dest,restore,false);mark(id);
+        y=top;realign(dest,restore);
       });
       settle.observe(main);
     }
@@ -542,8 +561,7 @@
     pin(dest,restore);
     document.fonts.ready.then(()=>requestAnimationFrame(()=>{
       if(version!==navVersion||readerAction!==action)return;
-      bring(dest,restore,false);
-      mark(id);
+      realign(dest,restore);
     }));
   }
   if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -559,7 +577,7 @@
     if(location.hash!==a.hash){
       let state=null;
       if(refs.includes(destination(key).pid)){
-        const oneStep=Boolean(pages[current]?.m||current==='ch17');
+        const oneStep=readable(current);
         const reading=oneStep?activeSection:history.state?.reading;
         if(reading)state={reading,oneStep};
       }

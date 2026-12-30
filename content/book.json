@@ -126,8 +126,33 @@
           "task": "Заметить касание и развернуть препятствие"
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "Основы разработки игр на PyGame",
+      "lessons": [
+        {"file": "lessons/24-m6u1.md"},
+        {"file": "lessons/25-m6u2.md"},
+        {"file": "lessons/26-m6u3.md"},
+        {"file": "lessons/27-m6u4.md"},
+        {"file": "lessons/28-m6u5.md"},
+        {"file": "lessons/29-m6u6.md"},
+        {"file": "lessons/30-m6u7.md"},
+        {"file": "lessons/31-m6u8.md"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Серия ИТ-марафонов",
+      "lessons": [
+        {"file": "lessons/32-m7u1.md"},
+        {"file": "lessons/33-m7u2.md"},
+        {"file": "lessons/34-m7u3.md"},
+        {"file": "lessons/35-m7u4.md"}
+      ]
     }
   ],
+  "graduation": "lessons/36-graduation.md",
   "references": [
     "reference/glossary.md",
     "reference/errors.md",

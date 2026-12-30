@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="288" viewBox="0 0 480 288" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Проекты ИТ-марафона и финишный флажок</title>
+  <style>@media (prefers-color-scheme:dark){.paper{fill:#2d2944}.ink{stroke:#bc9bff}}</style>
+  <path d="M43 238H334q71 0 71-70V86" stroke="#47caa3" stroke-width="10" stroke-dasharray="13 21"/>
+  <rect x="23" y="44" width="208" height="146" rx="24" fill="#00735b"/>
+  <rect x="23" y="35" width="208" height="146" rx="24" fill="#47caa3"/>
+  <rect class="paper" x="32" y="68" width="190" height="104" rx="16" fill="#fcfaff"/>
+  <path d="M48 52h1m19 0h1m19 0h1" stroke="#fcfaff" stroke-width="11"/>
+  <path class="ink" d="m77 100-24 20 24 20m52-40 24 20-24 20m-18-47-16 54" stroke="#7043c4" stroke-width="12"/>
+  <rect x="158" y="119" width="203" height="144" rx="24" fill="#7043c4"/>
+  <rect x="158" y="110" width="203" height="144" rx="24" fill="#9970f0"/>
+  <rect class="paper" x="167" y="143" width="185" height="102" rx="16" fill="#fcfaff"/>
+  <path d="M181 127h1m19 0h1m19 0h1" stroke="#fcfaff" stroke-width="11"/>
+  <path d="M192 218q23-91 68-30t67-24" stroke="#47caa3" stroke-width="10"/>
+  <circle cx="260" cy="188" r="14" fill="#ffcd52" stroke="#ef9e31" stroke-width="5"/>
+  <path class="ink" d="M405 136V32" stroke="#7043c4" stroke-width="10"/>
+  <path d="M301 41c38 21 63-20 104-6v66c-41-14-66 27-104 6Z" fill="#ffcd52"/>
+  <path d="M301 41q18 10 35 4v33q-17 6-35-4Zm35 37 34-11v33l-34 11Zm34-44q18-6 35 1v33q-17-7-35-1Z" fill="#ce6619"/>
+</svg>
