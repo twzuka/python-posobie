@@ -37,7 +37,8 @@ def compile_book(winter):
     pages, examples, modules, files = {}, {}, [], set()
 
     def add(file, number=0, task='', prefix=''):
-        folder = 'lessons' if number else 'reference'
+        # Справочники имеют номер 0, у выпускного нет номера модуля.
+        folder = 'reference' if number == 0 else 'lessons'
         require(re.fullmatch(folder + r'/[a-z0-9_-]+\.md', file), f'Проверь путь {file}')
         require(file not in files, f'Повтор статьи {file}')
         files.add(file)
@@ -48,15 +49,17 @@ def compile_book(winter):
         pages[page['id']] = page
         return page['id']
 
-    require(len(catalog['modules']) == 5, 'У карты должно быть пять модулей')
+    require(len(catalog['modules']) == 7, 'У карты должно быть семь модулей')
     for n, module in enumerate(catalog['modules'], 1):
         mid = f'module{n}'
         require(n == module['id'] and mid not in owners, f'Проверь порядок модулей возле {mid}')
         owners[mid] = mid
-        ids = [add(entry['file'], n, entry['task'], module.get('stripPrefix', ''))
+        ids = [add(entry['file'], n, entry.get('task', ''), module.get('stripPrefix', ''))
                for entry in module['lessons']]
-        require(ids and all(pages[i]['task'].strip() for i in ids), f'Пустое описание в {mid}')
-        modules.append(dict(id=mid, n=n, title=module['title'], desc=module['desc'], lessons=ids))
+        require(ids and all(not pages[i]['sections'] or pages[i]['task'].strip() for i in ids),
+                f'Пустое описание в {mid}')
+        modules.append(dict(id=mid, n=n, title=module['title'], desc=module.get('desc', ''), lessons=ids))
+    graduation = add(catalog['graduation'], None)
     refs = [add(name) for name in catalog['references']]
     require(refs == ['words', 'fix', 'keys'], 'Проверь три справочника в book.json')
     wanted = {p.relative_to(CONTENT).as_posix() for p in CONTENT.glob('*/*.md')}
@@ -71,7 +74,7 @@ def compile_book(winter):
         require(re.fullmatch('[a-zA-Z][a-zA-Z0-9_/-]{0,127}', key) and key not in owners
                 and key not in {'saved', 'text', 'constructor'}
                 and target in owners, f'Неправильный старый адрес #{key} → #{target}')
-    book = dict(modules=modules, pages=pages, owners=owners, aliases=aliases)
+    book = dict(modules=modules, graduation=graduation, pages=pages, owners=owners, aliases=aliases)
     fragments = [item for page in pages.values() for s in [page['intro'], *(x['blocks'] for x in page['sections'])]
                  for item in s if isinstance(item, str)]
     for fragment in [winter, *fragments]:
@@ -107,9 +110,9 @@ def static_files():
         require(re.fullmatch(r'[a-z0-9-]+\.woff2', name), name)
         names.add('assets/fonts/' + name)
     for mode in ('light', 'dark'):
-        for n in range(1, 6):
+        for n in range(1, 8):
             for kind in ('scene', 'icon'):
-                folder = '' if n == 5 and kind == 'icon' else mode + '/'
+                folder = '' if n >= 6 or (n == 5 and kind == 'icon') else mode + '/'
                 names.add(f'assets/map/{folder}{n:02d}-{kind}.svg')
     for tile in ('house', 'sky', 'lamp', 'shop', 'city'):
         names.add(f'assets/winter-city/{tile}.png')

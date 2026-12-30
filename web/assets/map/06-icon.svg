@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none" stroke-linecap="round">
+  <title>Игровой контроллер</title>
+  <path d="M24 24h32q11 0 14 12l5 17c3 12-8 17-16 9l-7-8H28l-7 8c-8 8-19 3-16-9l5-17q3-12 14-12Z" fill="#7043c4"/>
+  <path d="M24 19h32q11 0 14 12l5 17c3 12-8 17-16 9l-7-8H28l-7 8c-8 8-19 3-16-9l5-17q3-12 14-12Z" fill="#9970f0"/>
+  <path d="M17 35h16m-8-8v16" stroke="#fcfaff" stroke-width="6"/>
+  <circle cx="51" cy="39" r="5" fill="#74ffce"/>
+  <circle cx="62" cy="30" r="5" fill="#ffdf88"/>
+</svg>

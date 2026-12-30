@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="288" viewBox="0 0 480 288" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Игровой контроллер с крестовиной и кнопками</title>
+  <style>@media (prefers-color-scheme:dark){.edge{stroke:#6440bd}.panel{stroke:#2d2944}}</style>
+  <path d="M240 97V56c0-21 14-32 35-32h43c20 0 34 11 34 30" stroke="#9970f0" stroke-width="12"/>
+  <path d="M109 93V75q0-15 17-15h46q17 0 17 15v16m102 0V75q0-15 17-15h46q17 0 17 15v18" stroke="#7043c4" stroke-width="17"/>
+  <defs>
+    <path id="pad" d="M143 68h194c38 0 61 23 71 58l22 78c14 52-37 76-71 43l-43-43H164l-43 43c-34 33-85 9-71-43l22-78c10-35 33-58 71-58Z"/>
+  </defs>
+  <use href="#pad" y="11" fill="#7043c4"/>
+  <use href="#pad" fill="#9970f0"/>
+  <path d="M64 180l14-51c10-34 31-54 66-54h192c35 0 56 20 66 54l14 51" stroke="#baa1ff" stroke-width="11"/>
+  <path class="edge" d="M140 146h200" stroke="#e6dcff" stroke-width="106"/>
+  <path class="panel" d="M140 146h200" stroke="#fcfaff" stroke-width="94"/>
+  <path d="M113 147h53m-26-26v53" stroke="#7043c4" stroke-width="22"/>
+  <path d="M111 143h56m-27-28v56" stroke="#9970f0" stroke-width="19"/>
+  <path d="M221 163h10m18 0h10" stroke="#baa1ff" stroke-width="12"/>
+  <path d="M226 129h28" stroke="#47caa3" stroke-width="9"/>
+  <circle cx="341" cy="123" r="14" fill="#ce6619"/>
+  <circle cx="341" cy="119" r="14" fill="#ffcd52"/>
+  <circle cx="315" cy="149" r="14" fill="#00735b"/>
+  <circle cx="315" cy="145" r="14" fill="#47caa3"/>
+  <circle cx="367" cy="149" r="14" fill="#ca4051"/>
+  <circle cx="367" cy="145" r="14" fill="#ff7865"/>
+  <circle cx="341" cy="175" r="14" fill="#7043c4"/>
+  <circle cx="341" cy="171" r="14" fill="#9970f0"/>
+</svg>

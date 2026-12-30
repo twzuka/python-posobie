@@ -53,10 +53,18 @@ def digest(data):
 def verify(dist, snapshot):
     book = payload(dist, 'book')
     pages, owners, aliases = (book[k] for k in ('pages', 'owners', 'aliases'))
-    lessons = [key for m in book['modules'] for key in m['lessons']]
+    lessons = [key for m in book['modules'] for key in m['lessons']] + [book['graduation']]
     programs = {b['id']: b for p in pages.values() for s in p['sections']
                 for b in s['blocks'] if isinstance(b, dict)}
-    check(len(lessons) >= 23 and len(programs) >= 100, 'Исчезли главы или примеры')
+    check(len(lessons) >= 36 and len(programs) >= 100, 'Исчезли главы или примеры')
+    check(book['graduation'] == 'graduation' and lessons.count('graduation') == 1, 'Выпускной')
+    for n, count in [(6, 8), (7, 4)]:
+        ids = book['modules'][n-1]['lessons']
+        check(ids[:count] == [f'm{n}u{i}' for i in range(1, count+1)], f'Порядок уроков модуля {n}')
+    for key in lessons:
+        page = pages[key]
+        if not page['sections']:
+            check(not page['intro'] and not page['task'] and page['title'].strip(), f'Заголовок {key}')
     check(set(pages) - set(lessons) == {'words', 'keys', 'fix'}, 'Справочники')
     check('chproject' in lessons and 'ch17' not in lessons, 'Два проекта должны оставаться раздельными')
     check(len(owners) >= 372 and len(aliases) >= 690, 'Потеря адресов')
@@ -100,6 +108,28 @@ def edit(project, original):
     index = content / 'book.json'
     raw = index.read_bytes()
     menu = json.loads(raw)
+    # Дополняем один из заголовков в тестовой копии. Ссылка должна остаться прежней.
+    for module in menu['modules']:
+        entry = next((e for e in module['lessons'] if 'task' not in e), None)
+        if not entry:
+            continue
+        path = content / entry['file']
+        heading = path.read_bytes()
+        key = module['lessons'].index(entry)
+        pid = payload(dist, 'book')['modules'][module['id']-1]['lessons'][key]
+        path.write_bytes(heading + '\n\nВводный абзац.\n'.encode())
+        run(project, error='Нужно начало статьи')
+        path.write_bytes(path.read_bytes() + '\n<a id="qa-section"></a>\n## Пример\n\nОписание.\n'.encode())
+        entry['task'] = 'Разобрать пример'
+        index.write_text(json.dumps(menu, ensure_ascii=False), encoding='utf-8')
+        run(project)
+        check(payload(dist, 'book')['owners']['qa-section'] == pid, 'Адрес при дополнении урока')
+        path.write_bytes(heading)
+        del entry['task']
+        index.write_bytes(raw)
+        run(project)
+        check(hashes(dist) == original, 'Обратимость дополнения урока')
+        break
     new = content / 'lessons/qa-fixture-lesson.md'
     menu['modules'][0]['lessons'].append(dict(file='lessons/qa-fixture-lesson.md', task='Увидеть результат'))
     index.write_text(json.dumps(menu, ensure_ascii=False), encoding='utf-8')

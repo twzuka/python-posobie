@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none" stroke-linecap="round">
+  <title>Финишный флажок ИТ-марафона</title>
+  <path d="M9 66h32q24 0 24-23" stroke="#47caa3" stroke-width="7" stroke-dasharray="5 9"/>
+  <path d="M65 48V10" stroke="#9970f0" stroke-width="7"/>
+  <path d="M9 17c20 9 36-12 56-5v32c-20-7-36 14-56 5Z" fill="#ffcd52"/>
+  <path d="M9 17q9 5 19 2v16q-10 3-19-2Zm19 18 18-7v16l-18 7Zm18-23q10-4 19 0v16q-9-4-19 0Z" fill="#ce6619"/>
+</svg>

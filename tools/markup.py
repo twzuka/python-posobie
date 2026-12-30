@@ -89,7 +89,11 @@ def blocks(s, anchor, examples):
 
 def article(text, module, task, prefix, owners, examples):
     headings = list(ANCHOR.finditer(text))
-    require(len(headings) > 1 and not text[:headings[0].start()].strip(), 'Нужно начало статьи и разделы')
+    # Без подписи в каталоге допустим только заголовок урока с постоянным адресом.
+    title_only = (module != 0 and not task and len(headings) == 1
+                  and not text[headings[0].end():].strip())
+    require((len(headings) > 1 or title_only) and not text[:headings[0].start()].strip(),
+            'Нужно начало статьи и разделы')
     pid = headings[0][1]
     title = headings[0][3].removeprefix(prefix).strip()
     require(title and re.fullmatch('[a-z][a-z0-9_-]*', pid), 'Проверь заголовок урока')
@@ -101,12 +105,12 @@ def article(text, module, task, prefix, owners, examples):
                 and anchor not in {'saved', 'constructor'} and not anchor.startswith('example-'),
                 f'Повтор или занятый адрес #{anchor}')
         require(title.strip(), f'Пустой заголовок #{anchor}')
-        require(level == 1 if i == 0 else (level == 2 or (not module and level == 3)),
+        require(level == 1 if i == 0 else (level == 2 or (module == 0 and level == 3)),
                 f'Неожиданный уровень заголовка #{anchor}')
         owners[anchor] = pid
         end = headings[i+1].start() if i+1 < len(headings) else len(text)
         parts = list(blocks(text[m.end():end], anchor, examples))
-        require(parts or (not module and level == 2), f'Пустой раздел #{anchor}')
+        require(parts or title_only or (module == 0 and level == 2), f'Пустой раздел #{anchor}')
         if i == 0:
             require(all(isinstance(v, str) for v in parts), 'Введение должно содержать только текст')
             page['intro'] = parts
