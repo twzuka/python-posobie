@@ -504,6 +504,12 @@
     requestedPosition=scrollY;
     aligned=!Number.isFinite(restore);
   }
+  function realign(dest,restore) {
+    bring(dest,restore,false);
+    mark(dest.id);
+    // При смене шрифта прокрутка могла записать в историю соседний раздел.
+    if(history.state?.route===location.hash)remember();
+  }
   // Шрифты и демонстрации могут изменить высоту текста через несколько кадров.
   // Любое действие читателя снимает привязку к заголовку.
   function pin(dest,restore) {
@@ -516,7 +522,7 @@
         if(version!==navVersion||readerAction!==action)return;
         const top=anchor.getBoundingClientRect().top+scrollY;
         if(Math.abs(top-y)<1)return;
-        y=top;bring(dest,restore,false);mark(id);
+        y=top;realign(dest,restore);
       });
       settle.observe(main);
     }
@@ -555,8 +561,7 @@
     pin(dest,restore);
     document.fonts.ready.then(()=>requestAnimationFrame(()=>{
       if(version!==navVersion||readerAction!==action)return;
-      bring(dest,restore,false);
-      mark(id);
+      realign(dest,restore);
     }));
   }
   if('scrollRestoration' in history)history.scrollRestoration='manual';

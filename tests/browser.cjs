@@ -191,6 +191,30 @@ async function outline(ctx,url) {
   await p.close();
 }
 
+async function sectionRefresh(ctx,url) {
+  const p=await ctx.newPage();
+  await p.goto(url+'#ch16-err-item'); await ready(p);
+  // Воспроизводим изменение высоты текста и сдвиг окна в одном кадре.
+  const position=await p.evaluate(()=>{
+    const h=document.getElementById('ch16-errors');
+    const top=h.getBoundingClientRect().top;
+    document.documentElement.style.overflowAnchor='none';
+    h.closest('section').previousElementSibling.style.marginBottom='64px';
+    scrollBy(0,150);
+    return top;
+  });
+  // Перед обновлением ждём, пока ResizeObserver вернёт заголовок на место.
+  await p.waitForFunction(y=>Math.abs(document.getElementById('ch16-errors').getBoundingClientRect().top-y)<2,position);
+  for(const phase of ['layout','reload']) {
+    if(phase==='reload')await p.reload();
+    await ready(p);
+    const top=await p.locator('#ch16-errors').evaluate(h=>h.getBoundingClientRect().top);
+    assert.ok(Math.abs(top-position)<2,phase+' #ch16-errors y='+top);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('python-book:place')),'ch16-errors');
+  }
+  await p.close();
+}
+
 async function lastLessons(ctx,url) {
   const p=await ctx.newPage();
   await p.goto(url+'#ch5-if'); await ready(p);
@@ -360,6 +384,7 @@ async function check(browser,url) {
   try {
     await journey(ctx,url);
     await outline(ctx,url);
+    await sectionRefresh(ctx,url);
     await lastLessons(ctx,url);
     await inputs(ctx,url);
     await pages(ctx,url);
