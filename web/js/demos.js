@@ -241,15 +241,15 @@
     const frames=[
       ['blue_step = randint(2, 7)','Последний раунд крупным планом. Уже выбраны шаги для красной (+'+rs+') и синей (+'+bs+').'],
       ['t1.forward(red_step)', 'Красная сделала шаг. '+r+' + '+rs+' = '+red+'. '+(red>=200?'Она уже на финише, но ход синей ещё впереди.':'Теперь ход синей.')],
-      ['t2.forward(blue_step)', 'Синяя тоже сделала шаг. '+b+' + '+bs+' = '+blue+'. Теперь можно снова проверить условие цикла.'],
-      ['while t1.xcor() < finish and t2.xcor() < finish:', (red>=200?'У красной уже '+red:'У синей уже '+blue)+'. Условие «обе левее 200» ложно. Нового раунда не будет.'],
+      ['t2.forward(blue_step)', 'Синяя тоже сделала шаг. '+b+' + '+bs+' = '+blue+'. Теперь можно проверить, завершилась ли гонка.'],
+      ['finished = t1.xcor() >= finish or t2.xcor() >= finish', (red>=200?'У красной уже '+red:'У синей уже '+blue)+'. Хотя бы одна участница достигла финиша. Нового раунда не будет.'],
       ['red_x = t1.xcor()', 'Сохраним '+red+' для красной. Это значение останется в red_x, даже если она уйдёт с дорожки.'],
       ['blue_x = t2.xcor()', 'У синей запомним '+blue+'. Координаты обеих участниц теперь можно сравнить.'],
       ['best = max(red_x, blue_x)', 'max('+red+', '+blue+') даёт '+best+'. '+(tie?'Обе достигли этого значения.':'Этого значения достигла только '+(redWins?'красная.':'синяя.'))],
-      ['if red_x == best:', redWins?'У красной x = '+best+'. Ей предстоит танец в центре.':'У красной '+red+', меньше '+best+'. Её танец пропускаем.']
+      ['if finished and red_x == best:', redWins?'У красной x = '+best+'. Ей предстоит танец в центре.':'У красной '+red+', меньше '+best+'. Её танец пропускаем.']
     ];
     if(redWins) frames.push(['dance(t1)', 'Красная перешла в центр и сделала полный оборот. Значение red_x осталось равным '+red+'.','red']);
-    frames.push(['if blue_x == best:', blueWins ?
+    frames.push(['if finished and blue_x == best:', blueWins ?
       (tie?'Второй if проверяется отдельно. У синей тоже '+best+'. Она тоже станцует.':'У синей '+best+'. Это лучший результат. Осталось вызвать её танец.') :
       'У синей '+blue+', меньше '+best+'. Второй танец пропускаем. Победила красная.']);
     if(blueWins) frames.push(['dance(t2)',tie?'Ничья. Обе станцевали по очереди. В центре синяя перекрыла красную.':'Победила синяя. Она перешла в центр и сделала полный оборот. На дорожке отмечен её результат.','blue']);
@@ -327,17 +327,18 @@
     let from=-50,to=50,x=from;
     const stride=30, positions=[{x,from,to}];
     for(let k=0;k<6;k++) {
+      x+=Math.sign(to-x)*stride;
       const left=Math.abs(to-x);
-      if(left<=stride) {
+      if(left<stride) {
         x=to;
         [from,to]=[to,from];
-      } else x+=Math.sign(to-x)*stride;
+      }
       positions.push({x,from,to,left});
     }
     const axis=value=>176+2.54*value;
     return {max:6,at(i) {
       const {x,from,to,left}=positions[i], remaining=Math.abs(to-x), backwards=to<from;
-      const p=axis(x), turned=left<=stride;
+      const p=axis(x), turned=left<stride;
       const cmd=!i?'block.set_move(-50, 0, 50, 0)':turned?'block.make_step()':'self.forward(self.step)';
       const chart=label(axis(from),40,'Старт','muted')+label(axis(to),40,'Конец','muted')+
         line(49,100,303,100,'guide',3)+
@@ -348,11 +349,9 @@
         group(p,100,backwards?180:0,stroke('M-7 0H7M1 -6L7 0L1 6','paper',2.5))+
         label(176,194,remaining<stride?'Осталось '+remaining+', обычный шаг '+stride:'До конца '+remaining,remaining<stride?'red':'muted');
       let note;
-      if(!i) note='От старта до конца 100 шагов. За один вызов make_step квадрат пройдёт не больше 30.';
-      else if(turned) note='Вместо полного шага прошли последние '+left+'. Метод set_move поменял концы местами и направил квадрат влево.';
-      else if(remaining<stride) note='Полный шаг с 40 на 70 увёл бы квадрат за край. До конца пути осталось всего 10.';
-      else if(i===6) note='Шестой вызов завершён. После разворота координата уменьшалась на 30 при каждом шаге.';
-      else note='До конца было '+left+', больше 30. Квадрат сдвинулся '+(backwards?'влево':'вправо')+' на полный шаг.';
+      if(!i) note='Между точками 100 шагов. Сначала квадрат пройдёт 30, затем проверит остаток.';
+      else if(turned) note='После шага квадрат на '+minus(backwards?40:-40)+'. До края осталось '+left+'. В том же вызове set_move переносит его на '+minus(x)+' и разворачивает '+(backwards?'влево.':'вправо.');
+      else note='Квадрат прошёл 30 '+(backwards?'влево':'вправо')+'. До края осталось '+remaining+'. Места хватит ещё на один шаг.';
       return {cmd,chart,note,stats:metric('x = '+minus(x),'red')+metric(i?'Вызов '+i+' из 6':'Старт')};
     }};
   }
