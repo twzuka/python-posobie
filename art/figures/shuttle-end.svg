@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132" width="260" height="132" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Как квадрат доходит до края</title>
+  <path d="M20 46H240" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <path d="M240 10V56M240 84V116" fill="none" stroke="#5A607B" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <rect x="12" y="38" width="16" height="16" rx="0" fill="#FFFFFF" stroke="#AC283E"/>
+  <text x="20" y="75" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">10</text>
+  <rect x="177" y="38" width="16" height="16" rx="0" fill="#FFFFFF" stroke="#AC283E"/>
+  <text x="185" y="75" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">40</text>
+  <rect x="232" y="38" width="16" height="16" rx="0" fill="#AC283E" stroke="#AC283E"/>
+  <text x="240" y="75" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">50</text>
+  <path d="M20 27H183" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M179 22l5 5-5 5" fill="none" stroke="#21409C" stroke-width="2"/>
+  <text x="102" y="16" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">+30</text>
+  <path d="M185 27H238" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M234 22l5 5-5 5" fill="none" stroke="#21409C" stroke-width="2"/>
+  <text x="212" y="16" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">+10</text>
+  <path d="M230 102H75m5-5-5 5 5 5" fill="none" stroke="#007661" stroke-width="2"/>
+  <text x="151" y="124" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Обратный путь</text>
+</svg>

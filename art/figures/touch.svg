@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 245" width="260" height="245" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Два исхода хода</title>
+  <text x="130" y="19" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Очко! Назад на старт</text>
+  <rect x="2" y="29" width="108" height="83" rx="5" fill="#FFFFFF" stroke="#5A607B"/>
+  <rect x="47" y="89" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <path d="M86 60l18 10-18 10Z" fill="#4D27AB" stroke="#4D27AB" stroke-width="2"/>
+  <rect x="47" y="34" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <circle cx="82" cy="70" r="9" fill="#007661" stroke="none"/>
+  <rect x="150" y="29" width="108" height="83" rx="5" fill="#FFFFFF" stroke="#5A607B"/>
+  <rect x="195" y="89" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <path d="M234 60l18 10-18 10Z" fill="#4D27AB" stroke="#4D27AB" stroke-width="2"/>
+  <rect x="195" y="34" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <circle cx="166" cy="70" r="9" fill="#007661" stroke="none"/>
+  <path d="M117 70h24" fill="none" stroke="#007661" stroke-width="2"/>
+  <path d="M137 65l5 5-5 5" fill="none" stroke="#007661" stroke-width="2"/>
+  <text x="130" y="149" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#AC283E">Столкновение. Игра окончена</text>
+  <rect x="2" y="159" width="108" height="83" rx="5" fill="#FFFFFF" stroke="#5A607B"/>
+  <rect x="47" y="219" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <path d="M86 190l18 10-18 10Z" fill="#4D27AB" stroke="#4D27AB" stroke-width="2"/>
+  <rect x="47" y="164" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <circle cx="32" cy="200" r="9" fill="#007661" stroke="none"/>
+  <rect x="150" y="159" width="108" height="83" rx="5" fill="#FFFFFF" stroke="#5A607B"/>
+  <rect x="195" y="219" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <rect x="195" y="189" width="18" height="18" rx="0" fill="#AC283E" stroke="none"/>
+  <circle cx="192" cy="200" r="9" fill="#007661" stroke="none"/>
+  <path d="M117 200h24" fill="none" stroke="#AC283E" stroke-width="2"/>
+  <path d="M137 195l5 5-5 5" fill="none" stroke="#AC283E" stroke-width="2"/>
+  <text x="56" y="130" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">Счёт 0</text>
+  <text x="204" y="130" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Счёт 1</text>
+</svg>

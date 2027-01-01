@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" width="260" height="210" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Три ответа, два повтора</title>
+  <rect x="2" y="2" width="256" height="33" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="130" y="24" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">answer == 'нет'</text>
+  <circle cx="14" cy="63" r="12" fill="#9F3F00" stroke="none"/>
+  <text x="14" y="68" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">1</text>
+  <text x="56" y="68" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">«нет»</text>
+  <path d="M83 63h15" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <path d="M94 58l5 5-5 5" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <rect x="106" y="48" width="119" height="30" rx="6" fill="#FFF2C9" stroke="#9F3F00"/>
+  <text x="165" y="68" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#9F3F00">Новый ввод</text>
+  <path d="M226 63H249V86H34v7" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <path d="M30 90l4 4 4-4" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <circle cx="14" cy="109" r="12" fill="#9F3F00" stroke="none"/>
+  <text x="14" y="114" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">2</text>
+  <text x="56" y="114" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">«нет»</text>
+  <path d="M83 109h15" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <path d="M94 104l5 5-5 5" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <rect x="106" y="94" width="119" height="30" rx="6" fill="#FFF2C9" stroke="#9F3F00"/>
+  <text x="165" y="114" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#9F3F00">Новый ввод</text>
+  <path d="M226 109H249V132H34v7" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <path d="M30 136l4 4 4-4" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <circle cx="14" cy="155" r="12" fill="#007661" stroke="none"/>
+  <text x="14" y="160" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">3</text>
+  <text x="56" y="160" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">«да»</text>
+  <path d="M83 155h15" fill="none" stroke="#007661" stroke-width="2"/>
+  <path d="M94 150l5 5-5 5" fill="none" stroke="#007661" stroke-width="2"/>
+  <rect x="106" y="140" width="119" height="30" rx="6" fill="#BBF7E8" stroke="#007661"/>
+  <text x="165" y="160" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Выход</text>
+  <path d="M165 171v12m-4-4 4 4 4-4" fill="none" stroke="#007661" stroke-width="2"/>
+  <text x="165" y="202" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Запись готова</text>
+</svg>

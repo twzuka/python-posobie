@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 256" width="260" height="256" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Когда нужен второй ввод</title>
+  <rect x="2" y="2" width="256" height="34" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="130" y="24" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#21409C">Выбрана бумажная книга?</text>
+  <path d="M130 36V48H51M130 48H188" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M51 48v12m-4-4 4 4 4-4" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M188 48v12m-4-4 4 4 4-4" fill="none" stroke="#21409C" stroke-width="2"/>
+  <text x="51" y="78" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#4D27AB">Нет</text>
+  <text x="188" y="78" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Да</text>
+  <rect x="2" y="87" width="99" height="61" rx="7" fill="#F0E9FF" stroke="#4D27AB"/>
+  <text x="51" y="110" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#4D27AB">Открыть</text>
+  <text x="51" y="131" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#4D27AB">на экране</text>
+  <rect x="120" y="87" width="137" height="61" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="188" y="110" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#007661">Узнать число</text>
+  <text x="188" y="131" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#007661">экземпляров</text>
+  <path d="M188 148v13m-4-4 4 4 4-4" fill="none" stroke="#007661" stroke-width="2"/>
+  <text x="188" y="180" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">copies > 0</text>
+  <path d="M188 188V199H95M188 199H225" fill="none" stroke="#007661" stroke-width="2"/>
+  <path d="M95 199v10m-4-4 4 4 4-4" fill="none" stroke="#007661" stroke-width="2"/>
+  <path d="M225 199v10m-4-4 4 4 4-4" fill="none" stroke="#007661" stroke-width="2"/>
+  <text x="95" y="227" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Да</text>
+  <text x="225" y="227" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#9F3F00">Нет</text>
+  <text x="95" y="248" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Забрать</text>
+  <text x="225" y="248" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Очередь</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 174" width="260" height="174" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Почему получились два ответа</title>
+  <text x="79" y="17" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">В памяти</text>
+  <text x="220" y="17" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">На экране</text>
+  <rect x="2" y="28" width="154" height="64" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="79" y="49" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#21409C">Строки</text>
+  <text x="79" y="77" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">'3' + '4'</text>
+  <path d="M163 60h13" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M172 55l5 5-5 5" fill="none" stroke="#21409C" stroke-width="2"/>
+  <rect x="185" y="28" width="72" height="64" rx="7" fill="#FFFFFF" stroke="#21409C"/>
+  <text x="221" y="67" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="20" font-weight="600" fill="#21409C">34</text>
+  <rect x="2" y="107" width="154" height="64" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="79" y="128" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#007661">Числа после int</text>
+  <text x="79" y="156" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">3 + 4</text>
+  <path d="M163 139h13" fill="none" stroke="#007661" stroke-width="2"/>
+  <path d="M172 134l5 5-5 5" fill="none" stroke="#007661" stroke-width="2"/>
+  <rect x="185" y="107" width="72" height="64" rx="7" fill="#FFFFFF" stroke="#007661"/>
+  <text x="221" y="146" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="20" font-weight="600" fill="#007661">7</text>
+</svg>

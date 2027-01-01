@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 226" width="260" height="226" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Один шаг в отладчике</title>
+  <text x="130" y="16" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">distance = 200    seconds = 40</text>
+  <rect x="1" y="30" width="258" height="66" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <path d="M8 41v13l8-6.5Z" fill="#21409C" stroke="#21409C" stroke-width="2"/>
+  <text x="22" y="53" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start" font-size="14" font-weight="600" fill="#252947">value = distance / seconds</text>
+  <text x="130" y="81" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">У value ещё нет значения</text>
+  <rect x="1" y="112" width="258" height="66" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <path d="M8 123v13l8-6.5Z" fill="#007661" stroke="#007661" stroke-width="2"/>
+  <text x="22" y="135" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start" font-size="14" font-weight="600" fill="#252947">return value</text>
+  <text x="130" y="163" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Теперь value равно 5.0</text>
+  <path d="M130 96v13m-4-4 4 4 4-4" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <rect x="1" y="192" width="258" height="32" rx="6" fill="#FFE0E2" stroke="#AC283E"/>
+  <text x="130" y="213" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#AC283E">С лишним × 2 вышло бы 10.0</text>
+</svg>

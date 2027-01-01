@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 179" width="260" height="179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Откуда отсчитать поворот</title>
+  <text x="130" y="18" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#4D27AB">left(120)</text>
+  <path d="M10 147H144" fill="none" stroke="#21409C" stroke-width="3"/>
+  <path d="M83 142l5 5-5 5" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M144 147H251" fill="none" stroke="#5A607B" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M144 147L83 41" fill="none" stroke="#007661" stroke-width="3"/>
+  <path d="M82 54L83 41L95 48" fill="none" stroke="#007661" stroke-width="3"/>
+  <path d="M102 147A42 42 0 0 1 123 110.63" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <path d="M210 147A66 66 0 0 0 111 89.84" fill="none" stroke="#4D27AB" stroke-width="2"/>
+  <path d="M114 80L111 89.84L122 92" fill="none" stroke="#4D27AB" stroke-width="2"/>
+  <circle cx="144" cy="147" r="4" fill="#252947" stroke="none"/>
+  <text x="81" y="120" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="#9F3F00">60°</text>
+  <text x="180" y="69" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="600" fill="#4D27AB">120°</text>
+  <text x="47" y="170" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">Шли</text>
+  <text x="202" y="170" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#5A607B">Прямо</text>
+  <text x="42" y="46" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#007661">Теперь</text>
+</svg>

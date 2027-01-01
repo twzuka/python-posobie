@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130" width="260" height="130" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>От черты к точке</title>
+  <path d="M34 56V113M34 13V16" fill="none" stroke="#4D27AB" stroke-width="8"/>
+  <path d="M41 113C92 110 92 17 44 15" fill="none" stroke="#5A607B" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M51 10L43 15L51 21" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <text x="103" y="22" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start" font-size="15" font-weight="600" fill="#252947">1. penup()</text>
+  <text x="103" y="68" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start" font-size="15" font-weight="600" fill="#252947">2. goto(x, y)</text>
+  <text x="103" y="116" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start" font-size="15" font-weight="600" fill="#252947">3. pendown()</text>
+  <path d="M90 7v115" fill="none" stroke="#5A607B" stroke-width="1"/>
+</svg>
