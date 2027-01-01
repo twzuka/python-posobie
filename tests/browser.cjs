@@ -55,6 +55,20 @@ async function journey(ctx,url) {
   }));
   await p.locator('.copy-code').first().click();
   assert.equal(await p.evaluate(()=>window.copied),await p.locator('.source code').first().textContent());
+  // Сравниваем первый переход для объяснения, ошибки и похожей команды.
+  for (const [query, target] of [
+    ['как засечь время', 'ch12-time'],
+    ['как запустить таймер', 'ch12-timer'],
+    ['как создать героя', 'm5u4-class'],
+    ['поле героя не создано', 'm5u4-errors'],
+    ['как создать спрайт', 'm5u5-sprite'],
+    ['ошибка создания спрайта', 'm5u5-errors'],
+    ['управление спрайтом', 'm5u5-control']
+  ]) {
+    await find(query);
+    assert.equal(new URL(p.url()).hash, '#' + target, query);
+    assert.equal(await p.evaluate(() => document.activeElement.id), target, query);
+  }
   await find('как повторить 5 раз');
   assert.equal(await active(),'#ch8-range');
   await open('ch2');
