@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 133" width="260" height="133" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Где начинается новая копия</title>
+  <path d="M6 97l40-69.28 40 69.28Z" fill="none" stroke="#007661" stroke-width="2.5"/>
+  <circle cx="6" cy="97" r="4" fill="#252947" stroke="none"/>
+  <path d="M144 97l40-69.28 40 69.28Z" fill="none" stroke="#007661" stroke-width="2.5"/>
+  <path d="M144 97L200.57 40.43L123.29 19.73Z" fill="none" stroke="#4D27AB" stroke-width="2.5"/>
+  <path d="M175 97A31 31 0 0 0 165.92 75.08" fill="none" stroke="#9F3F00" stroke-width="2"/>
+  <text x="190" y="90" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#9F3F00">45°</text>
+  <circle cx="144" cy="97" r="4" fill="#252947" stroke="none"/>
+  <text x="49" y="124" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">1 фигура</text>
+  <text x="184" y="124" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#4D27AB">2 фигуры</text>
+</svg>

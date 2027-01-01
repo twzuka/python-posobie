@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 195" width="260" height="195" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ввели два ответа. Проверили оба?</title>
+  <text x="54" y="18" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Два ввода</text>
+  <text x="144" y="18" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Раздел</text>
+  <text x="218" y="18" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Номер</text>
+  <rect x="2" y="29" width="103" height="35" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="54" y="52" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">парк   2</text>
+  <rect x="112" y="29" width="64" height="35" rx="7" fill="#FFF2C9" stroke="#9F3F00"/>
+  <text x="144" y="52" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#9F3F00">Нет</text>
+  <rect x="186" y="29" width="64" height="35" rx="7" fill="#FFFFFF" stroke="#5A607B"/>
+  <text x="218" y="52" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#5A607B">—</text>
+  <rect x="2" y="74" width="103" height="35" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="54" y="97" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">море   1</text>
+  <rect x="112" y="74" width="64" height="35" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="144" y="97" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Да</text>
+  <rect x="186" y="74" width="64" height="35" rx="7" fill="#FFF2C9" stroke="#9F3F00"/>
+  <text x="218" y="97" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#9F3F00">Нет</text>
+  <rect x="2" y="119" width="103" height="35" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="54" y="142" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">море   2</text>
+  <rect x="112" y="119" width="64" height="35" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="144" y="142" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Да</text>
+  <rect x="186" y="119" width="64" height="35" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="218" y="142" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Да</text>
+  <path d="M218 156v12m-4-4 4 4 4-4" fill="none" stroke="#007661" stroke-width="2"/>
+  <text x="178" y="187" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Запись найдена</text>
+</svg>

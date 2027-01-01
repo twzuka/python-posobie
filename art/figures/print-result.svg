@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 73" width="260" height="73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Что попадает на экран</title>
+  <text x="72" y="17" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">Пишу</text>
+  <text x="218" y="17" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">Вижу</text>
+  <rect x="2" y="28" width="141" height="41" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="72" y="54" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#21409C">print(7 * 2)</text>
+  <rect x="181" y="28" width="75" height="41" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="218" y="55" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="18" font-weight="600" fill="#007661">14</text>
+  <path d="M150 49h23" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M169 44l5 5-5 5" fill="none" stroke="#21409C" stroke-width="2"/>
+  <path d="M71 61v3h52v-3" fill="none" stroke="#21409C" stroke-width="1.5"/>
+</svg>

@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="-56 -56 112 112">
-  <rect x="-56" y="-56" width="112" height="112" fill="#fff"/>
-  <circle cx="0" cy="0" r="25" fill="#ffd700"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="136" viewBox="0 0 244 136" stroke-width="2">
+  <title>Одна лампа при двух сигналах</title>
+  <rect x="0" y="0" width="244" height="136" rx="0" fill="var(--surface,#F6F7FE)" stroke="none"/>
+  <path d="M122 12V124" fill="none" stroke="var(--muted,#5A607B)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="60" y="24" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink,#252947)">жёлтый</text>
+  <circle cx="60" cy="68" r="25" fill="#FFD700" stroke="var(--ink,#252947)"/>
+  <text x="60" y="120" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink,#252947)">Горит</text>
+  <text x="184" y="24" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink,#252947)">красный</text>
+  <circle cx="184" cy="68" r="25" fill="#808080" stroke="var(--ink,#252947)"/>
+  <text x="184" y="120" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink,#252947)">Выключена</text>
 </svg>

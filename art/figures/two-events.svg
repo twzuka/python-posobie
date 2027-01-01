@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 215" width="260" height="215" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Что меняет счёт</title>
+  <text x="130" y="17" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">Сначала два очка</text>
+  <rect x="2" y="29" width="256" height="66" rx="7" fill="#DEECFF" stroke="#21409C"/>
+  <text x="130" y="50" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">В игре с паузой</text>
+  <text x="88" y="78" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Прошло 1,5 с</text>
+  <text x="206" y="78" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">2 → 2</text>
+  <rect x="2" y="109" width="256" height="103" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="130" y="132" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">В примере с onclick</text>
+  <text x="88" y="158" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">Промах</text>
+  <text x="206" y="158" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">2 → 2</text>
+  <text x="88" y="188" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#252947">Попадание</text>
+  <text x="206" y="188" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">2 → 3</text>
+</svg>

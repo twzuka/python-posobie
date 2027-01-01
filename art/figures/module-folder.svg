@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 181" width="260" height="181" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Какой файл запускать</title>
+  <path d="M2 28V9Q2 3 8 3H89L104 18H250Q258 18 258 26V177H2Z" fill="#DEECFF" stroke="#21409C" stroke-width="2"/>
+  <text x="130" y="41" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">Одна папка</text>
+  <rect x="15" y="52" width="230" height="54" rx="7" fill="#FFFFFF" stroke="#007661"/>
+  <text x="130" y="74" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#007661">main.py</text>
+  <text x="130" y="95" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Запускаю этот файл</text>
+  <rect x="15" y="115" width="230" height="54" rx="7" fill="#FFFFFF" stroke="#4D27AB"/>
+  <text x="130" y="137" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#4D27AB">gallery.py</text>
+  <text x="130" y="158" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">Здесь описана find_hall</text>
+</svg>

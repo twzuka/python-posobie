@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 126" width="356" height="126" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 129" width="260" height="129" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
   <title>Промежуток между двумя показаниями часов</title>
-  <path d="M12 61H344" stroke="#5A607B" stroke-width="2" fill="none" />
-  <g transform="translate(348 61) rotate(0) scale(1)">
-    <path d="M0 0 -12 -6 -12 6Z" fill="#5A607B" />
-  </g>
-  <path d="M59 61H290" stroke="#007661" stroke-width="8" fill="none" />
-  <circle cx="59" cy="61" r="7" fill="#FFFFFF" stroke="#007661" stroke-width="4" />
-  <circle cx="290" cy="61" r="7" fill="#FFFFFF" stroke="#007661" stroke-width="4" />
-  <text x="59" y="34" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="630" fill="#4D27AB">start</text>
-  <text x="290" y="34" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="630" fill="#4D27AB">finish</text>
-  <path d="M59 78V90H123M290 78V90H229" stroke="#007661" stroke-width="2" fill="none" />
-  <rect x="130" y="70" width="92" height="41" rx="10" fill="#BBF7E8" />
-  <text x="176" y="98" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="22" font-weight="650" fill="#007661">2,4 с</text>
+  <text x="39" y="19" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#4D27AB">start</text>
+  <text x="219" y="19" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#4D27AB">finish</text>
+  <text x="39" y="41" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">time()</text>
+  <text x="219" y="41" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">time()</text>
+  <path d="M6 78h245" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <path d="M247 73l5 5-5 5" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <path d="M39 78H219" fill="none" stroke="#007661" stroke-width="5"/>
+  <path d="M39 49V70" fill="none" stroke="#4D27AB" stroke-width="2"/>
+  <circle cx="39" cy="78" r="6" fill="#FFFFFF" stroke="#007661"/>
+  <path d="M219 49V70" fill="none" stroke="#4D27AB" stroke-width="2"/>
+  <circle cx="219" cy="78" r="6" fill="#FFFFFF" stroke="#007661"/>
+  <text x="92" y="62" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">«ещё»</text>
+  <path d="M92 68v15" fill="none" stroke="#252947" stroke-width="2"/>
+  <text x="162" y="62" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#252947">«стоп»</text>
+  <path d="M162 68v15" fill="none" stroke="#252947" stroke-width="2"/>
+  <path d="M39 91V108H92M219 91V108H166" fill="none" stroke="#007661" stroke-width="2"/>
+  <rect x="96" y="91" width="66" height="34" rx="7" fill="#BBF7E8" stroke="#007661"/>
+  <text x="129" y="114" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="#007661">2,4 с</text>
 </svg>

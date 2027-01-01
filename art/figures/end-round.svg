@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 139" width="260" height="139" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>После обоих шагов</title>
+  <text x="57" y="18" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#5A607B">Финиш</text>
+  <text x="57" y="39" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="15" font-weight="600" fill="#5A607B">200</text>
+  <path d="M57 46V133" fill="none" stroke="#5A607B" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M6 69H108" fill="none" stroke="#AC283E" stroke-width="4"/>
+  <circle cx="108" cy="69" r="7" fill="#AC283E" stroke="none"/>
+  <text x="139" y="75" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#AC283E">201</text>
+  <path d="M6 116H210" fill="none" stroke="#21409C" stroke-width="4"/>
+  <rect x="203" y="109" width="14" height="14" rx="0" fill="#21409C" stroke="none"/>
+  <text x="235" y="122" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#21409C">203</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 78" width="260" height="78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Два шага одного игрока</title>
+  <circle cx="35" cy="32" r="9" fill="#007661" stroke="none"/>
+  <text x="35" y="68" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#252947">−90</text>
+  <path d="M52 32h60" fill="none" stroke="#5A607B" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M108 27l5 5-5 5" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <text x="82" y="19" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">+15</text>
+  <circle cx="130" cy="32" r="9" fill="#007661" stroke="none"/>
+  <text x="130" y="68" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#252947">−75</text>
+  <path d="M147 32h60" fill="none" stroke="#5A607B" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M203 27l5 5-5 5" fill="none" stroke="#5A607B" stroke-width="2"/>
+  <text x="177" y="19" font-family="Golos Text, Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#21409C">+15</text>
+  <circle cx="225" cy="32" r="9" fill="#007661" stroke="none"/>
+  <text x="225" y="68" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="600" fill="#252947">−60</text>
+</svg>
