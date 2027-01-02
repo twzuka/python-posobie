@@ -153,6 +153,8 @@ a.kicker:hover {text-decoration:underline}
 }
 .lesson > .chapter-section > :last-child {margin-bottom:0}
 .chapter-section {min-width:0}
+.lesson .chapter-section>p>strong:first-child {font-weight:700}
+.lesson .chapter-section>p+p:has(>strong:first-child) {margin-top:1.2em}
 .chapter-section>h2,.entry h3 {margin-bottom:15px}
 .ordinal {font-size:.725em; font-weight:630; color:var(--accent); display:inline-block; margin-right:.58em}
 .permalink {display:inline-flex; justify-content:center; vertical-align:middle; min-width:35px; padding:5px; opacity:0; color:var(--muted)}
