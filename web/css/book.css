@@ -427,3 +427,72 @@ html[data-theme=dark] {
 .old-links h2 {margin-bottom:12px}
 .old-links a {display:block; width:fit-content; padding:8px 0}
 
+
+body:has(#home) #toc a,body:has(#home) .brand {min-height:44px}
+/* Только содержание. Размеры уроков и меню остаются общими для книги. */
+main:has(>#home) {--measure:1050px; padding-top:clamp(25px,3vw,50px)}
+#home .book-intro {display:grid; grid-template-columns:1.45fr 1fr; align-items:center; gap:18px}
+#home .python-cover {width:100%; max-width:420px; justify-self:center}
+#home .kicker {color:var(--teal); font-size:.86rem}
+#home h1 {font-size:clamp(2.65rem,4.6vw,4.25rem); margin:13px 0 17px; line-height:1.08}
+#home .book-intro p {font-size:clamp(1.1rem,1.4vw,1.34rem); max-width:45ch; line-height:1.58; text-wrap:pretty}
+#home .resume {width:fit-content; margin-top:12px}
+#home h2 {margin:clamp(32px,3.6vw,54px) 0 22px; font-size:clamp(1.5rem,2.18vw,2rem)}
+#home .book-intro+h2 {margin-top:30px}
+#home .shelf,#home .catalog {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px}
+#home .pick {display:flex; align-items:center; gap:16px; min-height:148px; padding:18px; border-radius:22px; border:1px solid var(--line); color:var(--ink); line-height:1.33; text-decoration:none}
+html[data-theme=dark] #home .pick {background:var(--surface)}
+#home .pick:is(:hover,:focus-visible) {background:var(--tint); border-color:var(--tone)}
+#home .pick img {width:28%; height:auto; flex:none; object-fit:contain}
+#home .pick .winter-cover {aspect-ratio:1.27; object-fit:cover; border-radius:13px}
+#home .pick small {display:block; color:var(--tone); font-size:.87rem; font-weight:600; margin-bottom:7px}
+#home .pick strong {font-size:clamp(1.05rem,1.34vw,1.33rem); letter-spacing:-.012em}
+#home .pick .icon {margin-left:auto; color:var(--accent); width:23px; height:23px}
+#home .catalog {gap:24px clamp(24px,3.6vw,60px)}
+#home .catalog section {border-top:1px solid var(--line); padding-top:19px}
+#home .catalog h3,#home .map-row {display:flex; align-items:center; gap:12px; line-height:1.3; min-height:46px; font-size:1.31rem; letter-spacing:-.02em}
+#home .catalog h3 {margin-bottom:9px}
+#home .map-row {padding:0; border:none; width:100%; text-wrap:balance}
+#home .map-row .icon,#home .catalog h3>.icon {width:37px; height:37px; border-radius:11px; padding:5px; background:var(--tint); color:var(--tone)}
+#home .map-row:is(:hover,:focus-visible) {color:var(--tone); text-decoration:underline}
+#home .catalog :is(ol,ul) {padding:0; list-style:none}
+#home .catalog li a {display:grid; grid-template-columns:24px 1fr 18px; gap:9px; align-items:center; color:var(--ink); min-height:46px; padding:9px 8px; line-height:1.48; border-radius:9px; text-decoration:none}
+#home .catalog li a:is(:hover,:focus-visible) {background:var(--tint); color:var(--tone)}
+#home .catalog li span {font-variant-numeric:tabular-nums; text-align:center; color:var(--muted)}
+#home .catalog li .icon {width:18px; height:18px; color:var(--tone); justify-self:center}
+#home .map-top {border-top:1px solid var(--line); padding:20px 0; margin-top:36px; display:flex; align-items:center; gap:10px; font-weight:560; text-decoration:none}
+#home .map-top .icon {transform:rotate(-90deg)}
+#home .map-top:hover {text-decoration:underline}
+@media (max-width:1160px) {
+  #home .pick {padding:13px; gap:10px; min-height:120px; border-radius:17px}
+  #home .pick img {width:28%}
+  #home .catalog h3,#home .map-row {font-size:1.19rem}
+  #home .catalog {column-gap:26px}
+}
+@media (max-width:759px) {
+  #home .shelf,#home .catalog {grid-template-columns:1fr}
+  #home .shelf {gap:13px}
+  #home h2 {margin-bottom:17px}
+  #home .pick {min-height:109px; gap:13px}
+  #home .pick img {width:29%; max-width:116px}
+  #home .pick small {margin-bottom:5px; font-size:.83rem}
+  #home .catalog li a {padding-inline:3px}
+  #home .catalog h3,#home .map-row {font-size:1.21rem}
+  #home h1 {font-size:clamp(2rem,9.6vw,2.62rem); margin:9px 0 13px}
+  #home .book-intro p {font-size:1.0625rem}
+}
+@media (max-width:570px) {
+  #home .book-intro {grid-template-columns:1fr; gap:14px}
+  #home .python-cover {grid-row:1; width:min(51vw,240px)}
+  #home .kicker {font-size:.79rem}
+  #home .book-intro+h2 {margin-top:26px}
+}
+@media (max-width:365px) {
+  #home .pick .icon {display:none}
+  #home .pick {padding:10px; gap:10px}
+  #home .map-row {font-size:1.08rem; gap:8px}
+}
+@media (max-width:339px) {
+  body:has(#home) .tools .tool {min-width:44px}
+  body:has(#home) .brand {gap:4px; font-size:.9rem}
+}
