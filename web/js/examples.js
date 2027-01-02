@@ -22,7 +22,7 @@
       if(word==='(')depth++;
       if(word===')')depth--;
       if(word.trim()){before=prev;prev=word}
-      return kind?`<span class="tok-${kind}">${E(word)}</span>`:E(word);
+      return kind?`<span class="tok-${kind}">${E(word)}</span>`:E(word)+((word==='(' && next[0]!==')')?'<wbr>':'');
     }).join('');
   }
   function setup(opts){
@@ -59,7 +59,13 @@
     const lines=text.split('\n'),numbered=lines.length>=4;
     // A blank block needs a break to survive native drag selection. Its
     // textContent remains empty, keeping the original string byte for byte.
-    const body=lines.map((line,i)=>`<span class="code-line" data-line="${i+1}">${line?highlight(line):numbered?'<br>':''}</span>`).join('\n');
+    const body=lines.map((line,i)=>{
+      const indent=line.match(/^[ \t]*/)[0];
+      const columns=indent.replace(/\t/g,'    ').length;
+      const start=indent?`<span class="indent">${indent}</span>`:'';
+      const source=line?start+highlight(line.slice(indent.length)):'<br>';
+      return `<span class="code-line" data-line="${i+1}" style="--indent:${columns}ch">${source}</span>`;
+    }).join('\n');
     return `<div class="code-panel${numbered?' numbered':''}"><div class="code-head"><span>${E(filename||'Python')}</span>
       <button type="button" class="copy-code" aria-label="Копировать код${filename?' · '+E(filename):''}">${icon('copy')}<span>Копировать</span></button></div>
       <pre class="source"><code>${body}</code></pre></div>`;
@@ -133,9 +139,11 @@
       if (fig.after==='end')position=container.lastElementChild;
       else if (typeof fig.after==='number')position=container.children[fig.after];
       const inside=fig.svg ? `<div class="plot" role="img" aria-label="${E(fig.alt)}">${fig.svg}${fig.small||''}</div>`:fig.markup;
+      const palette=fig.type==='drawing' && fig.svg.includes('fill="#fff"')
+        ? '<p class="figure-note turtle-palette">В окне Turtle фон белый. Здесь цвета подстроены под тёмную тему.</p>' : '';
       const markup=`<figure class="diagram ${fig.type||''}">
         <figcaption>${E(fig.title)}</figcaption>${inside}
-        ${fig.note?`<p class="figure-note">${fig.note}</p>`:''}</figure>`;
+        ${fig.note?`<p class="figure-note">${fig.note}</p>`:''}${palette}</figure>`;
       if(fig.type==='drawing') {
         // Keep the picture next to its input and program whenever both fit.
         const grid=anchor.querySelector('.source-grid');

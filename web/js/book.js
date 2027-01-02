@@ -320,20 +320,33 @@
 
   const words = pages.words.sections.filter(s=>s.level===3);
   const names = new Map(words.flatMap(s=>s.title.split(' и ').map(n=>[n.toLowerCase(),s])));
+  // Только проверенные формы из объяснений. Имена в программах не меняем.
+  const termForms = new Map(Object.entries({
+    'алгоритмом':'алгоритм', 'среза':'срез', 'итерацией':'итерация',
+    'параметрами':'параметр', 'аргументы':'аргумент', 'линейным':'линейный алгоритм',
+    'экземпляром класса':'экземпляр', 'подпиской':'подписка', 'полями':'поле',
+    'свойствами':'свойство', 'объектно-ориентированным программированием':'ооп',
+    'бесконечным':'бесконечный цикл', 'локальная':'локальная переменная'
+  }));
   function glossary() {
     const offered=new Set();
-    $$('.chapter-section p > code,.chapter-section p > strong',main).forEach(el=>{
+    const selector=current==='ch17' ? '.winter p > code,.winter p > strong'
+                                 : '.chapter-section :is(p,li) > :is(code,strong)';
+    $$(selector,main).forEach(el=>{
+      if(el.closest('a,button,details'))return;
       const key=el.textContent.trim().replace(/\(\)$/,'').toLowerCase();
       // В уроке про расчёт скорости speed и distance — собственные имена,
       // а не одноимённые методы черепашки.
       if(current==='ch11' && (key==='speed'||key==='distance'))return;
-      const def=names.get(key);
-      if(!def||offered.has(def.id)||key.length<2) return;
-      offered.add(def.id);
+      const term=termForms.get(key)||key;
+      const def=names.get(term);
+      // В общей статье два разных понятия, например and и or.
+      if(!def||offered.has(term)||key.length<2) return;
+      offered.add(term);
       const btn=document.createElement('button');
       btn.type='button'; btn.className='word';btn.setAttribute('aria-haspopup','dialog');
       btn.title='Объяснение слова «'+def.title+'»';
-      btn.setAttribute('aria-label',btn.title);
+      btn.setAttribute('aria-label',el.textContent.trim()+' — открыть объяснение');
       el.replaceWith(btn);btn.append(el);
       btn.onclick=()=>{
         $('#definition').textContent=def.title;
@@ -349,6 +362,7 @@
     else if(pid==='ch17') {
       main.innerHTML='<article id="ch17" class="winter"></article>';
       const dispose=WinterBook.mount(byId('ch17'),{codeBlock});
+      glossary();
       if(typeof dispose==='function')cleanup.push(dispose);
     }
     else if(pages[pid]) {
