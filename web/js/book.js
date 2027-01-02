@@ -210,18 +210,91 @@
     if(!saved.length&&decode(location.hash.slice(1))!=='saved')return '';
     return `<section class="old-links"><h2 id="saved" tabindex="-1">Закладки</h2>${saved.join('')||'<p>В этом браузере нет прежних закладок. Нужный раздел можно найти через поиск по книге.</p>'}</section>`;
   }
+  function pythonCover() {
+    return `<svg class="python-cover" aria-hidden="true" viewBox="0 0 440 278" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <linearGradient id="py-case" x2="0.2" y2="1"><stop stop-color="#afacff"/><stop offset="1" stop-color="#7360dd"/></linearGradient>
+        <linearGradient id="py-skin" x2="0.3" y2="1"><stop stop-color="#61d8ff"/><stop offset=".6" stop-color="#399bf5"/><stop offset="1" stop-color="#4264d9"/></linearGradient>
+        <path id="py-spark" d="M0-13Q1-1 12 0Q1 2 0 13Q-2 2-12 0Q-1-1 0-13"/>
+      </defs>
+      <path fill="var(--soft)" d="M42 152C20 88 136 26 243 28c113 2 187 42 166 122-23 86-132 109-240 92C93 230 56 202 42 152Z"/>
+      <ellipse cx="223" cy="245" rx="157" ry="13" fill="var(--soft)"/>
+      <path d="M48 181C-27 112 346-4 389 47c49 57-257 216-334 154" stroke="var(--accent)" stroke-dasharray="4 7" opacity=".6" stroke-width="1.8"/>
+      <use href="#py-spark" x="82" y="48" fill="#ffb623"/><use href="#py-spark" x="403" y="173" fill="#ffac28"/>
+      <use href="#py-spark" x="239" y="28" fill="#39cdb4"/><use href="#py-spark" x="37" y="111" fill="#35c7ad"/>
+      <g stroke="#3d328b" stroke-width="3">
+        <g transform="rotate(-5 204 148)">
+          <rect x="88" y="65" width="224" height="143" rx="15" fill="url(#py-case)"/>
+          <rect x="96" y="65" width="220" height="143" rx="14" fill="#d2d1ff"/>
+          <rect x="107" y="76" width="198" height="120" rx="7" fill="var(--bg)"/>
+          <path d="M108 98H304" stroke="#938fe1" stroke-width="2"/>
+          <g stroke="none"><circle cx="120" cy="87" r="4" fill="#ff7c7b"/><circle cx="133" cy="87" r="4" fill="#ffbd34"/><circle cx="146" cy="87" r="4" fill="#34c697"/></g>
+          <g font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" stroke="none">
+            <text x="122" y="136" fill="var(--ink)"><tspan fill="var(--accent)">print</tspan>(<tspan fill="var(--orange)">7</tspan> * <tspan fill="var(--orange)">2</tspan>)</text>
+            <text x="122" y="173" fill="var(--teal)">14</text>
+          </g>
+          <path d="M156 174h12" stroke="var(--teal)"/>
+          <path d="M88 202h226l42 22v7q0 7-10 7H133q-7 0-14-5L88 210Z" fill="#7260da"/>
+          <path d="M88 202h226l42 22H119Z" fill="#c9c9ff"/>
+          <path d="M129 209h148m-137 6h146" stroke="#8276da" stroke-width="4" stroke-dasharray="9 5"/>
+        </g>
+        <g transform="rotate(-16 63 90)">
+          <rect x="31" y="67" width="62" height="45" rx="11" fill="#6c49dd"/>
+          <path d="m52 82-10 8 10 7m20-15 10 8-10 7m-7-19-7 23" stroke="white" stroke-width="4"/>
+        </g>
+        <g transform="translate(30 0)">
+        <path d="M284 231Q223 258 173 232q-10-5-4-7c25 1 67 1 94-17" fill="#4387ed"/>
+        <path d="M313 111c-49 72 45 67 17 106" stroke-width="46"/>
+        <path d="M313 111c-49 72 45 67 17 106" stroke="#4381ea" stroke-width="40"/>
+        <path d="M306 128c-18 42 53 59 22 85" stroke="#ffe070" stroke-width="16"/>
+        <path d="M371 191c34 5 18 47-15 51-39 6-98 7-118-10-31-29 7-48 38-48 35 0 63 23 95 7Z" fill="url(#py-skin)"/>
+        <path d="M260 203q37-1 69 10t48-1" stroke="#314eb9" stroke-width="4"/>
+        <path d="M260 221q44 15 95 6" stroke="#8cdcfe" stroke-width="5"/>
+        <path d="M302 130c-32 4-48-4-47-23 1-16 17-19 30-27 9-29 53-36 71-15 24 30 4 66-35 69Z" fill="url(#py-skin)"/>
+        <path d="M257 112q4 26 60 19c13-2 21-10 24-20-15-2-22 8-42 8-17 0-29-8-42-7Z" fill="#ffe087" stroke="none"/>
+        <path d="M256 110q34 19 66 4"/>
+        <path d="M267 116l-16 6-9-2m9 2-4 7" stroke="#d94664" stroke-width="3.5"/>
+        <ellipse cx="315" cy="88" rx="12" ry="15" fill="#fff"/>
+        <ellipse cx="312" cy="90" rx="7" ry="10" fill="#292361" stroke="none"/>
+        <circle cx="314" cy="85" r="3" fill="white" stroke="none"/><circle cx="269" cy="102" r="2.6" fill="#302b6b" stroke="none"/>
+        <path d="M307 66q8-6 17-1"/><path d="M333 105h6" stroke="#ffaba4" stroke-width="6"/>
+        <g fill="#ffcc4c" stroke="none"><circle cx="348" cy="84" r="5"/><circle cx="352" cy="97" r="3"/><circle cx="337" cy="176" r="5"/><circle cx="330" cy="165" r="3"/></g>
+      </g>
+      </g>
+      <use href="#py-spark" x="400" y="121" fill="var(--accent)"/><use href="#py-spark" x="73" y="222" fill="#ffb623"/>
+      <g fill="#3ccfb0"><circle cx="54" cy="151" r="6"/><circle cx="385" cy="78" r="4"/></g>
+    </svg>`;
+  }
   function home() {
+    const picks=[
+      ['ch7','Теория',2],
+      ['ch10','Разбор примеров',3],
+      ['ch14','Графика',4],
+      ['ch17','Новогодняя глава',1]
+    ];
     return `<article id="home" class="map">
-      <div class="map-title"><h1>Содержание</h1><span>${modules.length} модулей и выпускной · ${lessons.length} занятий</span></div>
-      <p class="map-intro">Здесь ты найдёшь понятные объяснения Python, примеры кода, наглядные схемы и разборы распространённых ошибок. Выбери нужную тему или вернись к материалу, который изучаешь сейчас.</p>
+      <div class="book-intro">
+        <div><div class="kicker">Программирование на Python</div>
+        <h1>Содержание</h1>
+        <p>Как повторить команду, нарисовать узор или создать свою игру? Выбери тему и посмотри, как работает код.</p></div>
+        ${pythonCover()}
+      </div>
       ${resume()}
-      <div class="map-list">${modules.map(m=>`<a href="#${m.id}" class="map-row mod-${m.n}">
-        <div class="tile">${art(m.n)}${art(m.n,'icon')}</div>
-        <div><div class="kicker">Модуль ${m.n} · ${count(m.lessons.length)}</div>
-        <h2>${E(m.title)}</h2>${m.desc?`<p>${E(m.desc)}</p>`:''}</div>${icon('arrow')}</a>`).join('')}</div>
-      <a class="single-link grad-link" href="#${graduation}">${icon('cap')}<h2>${E(heading(graduation))}</h2>${icon('arrow')}</a>
-      <a class="single-link winter-link" href="#ch17">${icon('snow')}<div><span class="kicker">Специальная глава</span><h2>Новогодний город</h2></div>${icon('arrow')}</a>
+      <h2>Главы для чтения</h2>
+      <div class="shelf">${picks.map(([id,label,n])=>`<a href="#${id}" class="pick mod-${n}${id==='ch17'?' winter-link':''}">
+        ${id==='ch17'?'<img class="winter-cover" src="assets/winter-city/city.png" width="800" height="800" alt="">':art(n)}
+        <span><small>${label}</small><strong>${E(heading(id))}</strong></span>${icon('arrow')}</a>`).join('')}</div>
+      <h2>Все занятия</h2>
+      <div class="catalog">${modules.map(m=>`<section class="mod-${m.n}">
+        <h3><a href="#${m.id}" class="map-row mod-${m.n}">${art(m.n,'icon')}<span>${E(m.title)}</span></a></h3>
+        <ol>${m.lessons.map((id,i)=>`<li><a href="#${id}"><span aria-hidden="true">${i+1}</span>${E(heading(id))}${icon('arrow')}</a></li>`).join('')}</ol>
+      </section>`).join('')}
+      <section class="mod-1"><h3>${icon('cap')}Другие главы</h3>
+        <ul><li><a class="grad-link" href="#${graduation}">${icon('cap')}${E(heading(graduation))}${icon('arrow')}</a></li>
+        <li><a href="#ch17">${icon('snow')}${E(winter.title)}${icon('arrow')}</a></li></ul>
+      </section></div>
       ${oldLinks()}
+      <a class="map-top" href="#home">${icon('arrow')}К началу</a>
     </article>`;
   }
   function modulePage(m) {
